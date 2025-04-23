@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "allowSyntheticDefaultImports": true,
+    "baseUrl": ".", // 设置基准路径
+    "paths": {
+      "@/*": ["src/*"] // 配置路径别名
+    },
+    "jsx": "preserve", // 如果你使用 React 或其他 JSX 语法
+    "strict": true, // 开启严格模式
+    "esModuleInterop": true, // 允许 ES 模块互操作
+    "skipLibCheck": true, // 跳过类型定义文件的检查
+    "lib": ["ESNext", "DOM"] // 指定库文件
+  },
+  "include": ["src/**/*", "vite.config.ts"] // 包含的文件路径
+}
