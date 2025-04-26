@@ -1,6 +1,8 @@
 import Root from "@/pages/Root";
 import Child from "@/pages/Child";
 import { createBrowserRouter } from "react-router-dom";
+import Comprehensive from "@/pages/Comprehensive";
+
 const routers = createBrowserRouter([
   {
     path: "/",
@@ -10,6 +12,11 @@ const routers = createBrowserRouter([
         index: true,
         path: "child",
         element: <Child />,
+      },
+      {
+        index: true,
+        path: "comprehensive",
+        element: <Comprehensive />,
       },
     ],
   },
