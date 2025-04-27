@@ -10,13 +10,12 @@ const routers = createBrowserRouter([
     children: [
       {
         index: true,
-        path: "child",
-        element: <Child />,
-      },
-      {
-        index: true,
         path: "comprehensive",
         element: <Comprehensive />,
+      },
+      {
+        path: "child",
+        element: <Child />,
       },
     ],
   },
