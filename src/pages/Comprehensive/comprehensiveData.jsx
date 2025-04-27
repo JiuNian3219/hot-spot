@@ -155,7 +155,6 @@ const items = [
           width: "1.5rem",
           height: "1.5rem",
           paddingTop: "0.4rem",
-          // marginBottom: "-0.15rem",
           marginRight: "-0.8rem",
           overflow: "visible",
         }}

@@ -2,6 +2,7 @@ import React from "react";
 import { Breadcrumb, Layout, Menu, theme } from "antd";
 import { Outlet } from "react-router";
 import { items } from "./RootData";
+import IconFont from "@/component/IconFont";
 const { Header, Content, Footer } = Layout;
 
 export default function Root() {
@@ -18,10 +19,16 @@ export default function Root() {
           alignItems: "center",
           justifyContent: "center",
           marginBottom: "1rem",
+          boxShadow:
+            "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px",
         }}>
-        <div className="demo-logo" style={{ color: "black" }}>
-          logo
-        </div>
+        <IconFont
+          icon={"#icon-S"}
+          className={"icon-S"}
+          width={"1.5rem"}
+          height={"1.5rem"}
+          viewBox={"0 0 100 100"}
+        />
         <Menu
           theme="light"
           mode="horizontal"
