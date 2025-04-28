@@ -1,5 +1,5 @@
 import React from "react";
-import { Breadcrumb, Layout, Menu, theme } from "antd";
+import { Breadcrumb, Layout, Menu, theme, Flex } from "antd";
 import { Outlet } from "react-router";
 import { items } from "./RootData";
 import IconFont from "@/component/IconFont";
@@ -45,8 +45,9 @@ export default function Root() {
         style={{
           display: "flex",
           justifyContent: "center",
-          alignItems: "center",
+          alignItems: "start",
           padding: "0 48px",
+          minHeight: "60rem",
         }}>
         {/* <div
           style={{
