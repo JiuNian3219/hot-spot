@@ -2,6 +2,12 @@ import { Link } from "react-router";
 import { SITES } from "@/component/Common/commonData";
 import IconFont from "@/component/IconFont";
 import { AllSite } from "@/component/AllSite";
+import { WeiBo } from "@/component/WeiBo";
+import { ZhiHu } from "@/component/ZhiHu";
+import { ITHome } from "@/component/ITHome";
+import { TxNews } from "@/component/TxNews";
+import { BdTieBa } from "@/component/BdTieBa";
+import { Dy } from "@/component/Dy";
 const items = [
   {
     key: SITES.allSite,
@@ -155,7 +161,6 @@ const items = [
           width: "1.5rem",
           height: "1.5rem",
           paddingTop: "0.4rem",
-          // marginBottom: "-0.15rem",
           marginRight: "-0.8rem",
           overflow: "visible",
         }}
@@ -188,6 +193,18 @@ const getComponentByTab = (tab) => {
   switch (tab) {
     case SITES.allSite:
       return <AllSite />;
+    case SITES.xlWeiBo:
+      return <WeiBo />;
+    case SITES.zh:
+      return <ZhiHu />;
+    case SITES.itZhiJia:
+      return <ITHome />;
+    case SITES.txXinWen:
+      return <TxNews />;
+    case SITES.bdTieBa:
+      return <BdTieBa />;
+    case SITES.dy:
+      return <Dy />;
     default:
       return <AllSite />;
   }
