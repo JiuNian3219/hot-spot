@@ -17,7 +17,7 @@ export function AllSiteCard({ item = {}, style = {} }) {
       </div>
       <Flex flex={12}>
         <Flex flex={3} vertical={true}>
-          <a href={item.link} title={item.title}>
+          <a href={item.url} title={item.title}>
             <div
               style={{
                 display: "none", // 使用 display: none 来隐藏
@@ -59,7 +59,7 @@ export function AllSiteCard({ item = {}, style = {} }) {
             </div>
           </Flex>
         </Flex>
-        <a href={item.link}>
+        <a href={item.url}>
           <div>
             <div
               style={{

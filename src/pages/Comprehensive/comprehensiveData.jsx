@@ -8,6 +8,12 @@ import { ITHome } from "@/component/ITHome";
 import { TxNews } from "@/component/TxNews";
 import { BdTieBa } from "@/component/BdTieBa";
 import { Dy } from "@/component/Dy";
+import { SSPai } from "@/component/SSPai";
+import { PPXinWen } from "@/component/PPXinWen";
+import { ThirtySixKr } from "@/component/ThirtysixKr";
+import FXBaoGao from "@/component/FXBaoGao";
+import { DCDi } from "@/component/DCDi";
+import { XFZuo } from "@/component/XFZuo";
 const items = [
   {
     key: SITES.allSite,
@@ -205,6 +211,18 @@ const getComponentByTab = (tab) => {
       return <BdTieBa />;
     case SITES.dy:
       return <Dy />;
+    case SITES.ssPai:
+      return <SSPai />;
+    case SITES.ppXinWen:
+      return <PPXinWen />;
+    case SITES["36kr"]:
+      return <ThirtySixKr />;
+    case SITES.fxBaoGao:
+      return <FXBaoGao />;
+    case SITES.dcDi:
+      return <DCDi />;
+    case SITES.xfZuo:
+      return <XFZuo />;
     default:
       return <AllSite />;
   }
