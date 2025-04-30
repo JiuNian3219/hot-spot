@@ -4,15 +4,15 @@ const items = [
   { key: "newest", label: "最新" },
   {
     key: "today",
-    label: "今日",
+    label: "日榜",
   },
   {
     key: "theWeek",
-    label: "本周",
+    label: "周榜",
   },
   {
     key: "theMonth",
-    label: "本月",
+    label: "月榜",
   },
 ];
 

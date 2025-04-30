@@ -15,22 +15,29 @@ const SITES = Object.freeze({
 });
 
 const SITES_URL = Object.freeze({
-  fxBaoGao: "fxBaoGao", // 发现报告
+  allSite: "",
+  fxBaoGao: "https://www.fxbaogao.com/", // 发现报告 日榜，周榜，月榜
   txXinWen: {
     hotSpot: "https://news.qq.com/",
     hotQuestion: "https://news.qq.com/ch/qa",
-  }, // 腾讯新闻
+  }, // 腾讯新闻， 热搜，热问
   xlWeiBo:
     "https://m.weibo.cn/p/106003type=25&t=3&disable_hot=1&filter_type=realtimehot", // 新浪微博，热搜
-  bdTieBa: "https://tieba.baidu.com/hottopic/browse/topicList?res_type=1", // 百度贴吧
+  bdTieBa: "https://tieba.baidu.com/hottopic/browse/topicList?res_type=1", // 百度贴吧, 热议榜
   dy: "https://www.douyin.com/hot", // 抖音, 热榜
-  ssPai: "ssPai", //少数派
-  ppXinWen: "ppXinWen", //澎湃新闻
+  ssPai: "https://sspai.com/", //少数派, 最新最热
+  ppXinWen: "https://www.thepaper.cn/", //澎湃新闻,热榜
   zh: "https://www.zhihu.com/hot", //知乎,热榜
-  dcDi: "dcDi", //懂车帝
+  dcDi: "https://www-hl.dongchedi.com/search?keyword=%E7%83%AD%E6%90%9C%E6%A6%9C&currTab=1&city_name=%E8%90%8D%E4%B9%A1&search_mode=common", //懂车帝， 热搜榜
   itZhiJia: "https://it.ithome.com/", //IT之家 最新，日榜，周榜，月榜
-  xfZuo: "xFZuo", //小饭桌
-  "36kr": "36kr", //36氪
+  xfZuo: "https://www.xfz.cn/", //小饭桌
+  "36kr": {
+    newsFlashes: "https://www.36kr.com/newsflashes/catalog/0",
+    webNews: "https://www.36kr.com/information/web_news/latest/",
+    hotRenQi: "https://www.36kr.com/hot-list/renqi/2025-04-29/1",
+    hotZongHe: "https://www.36kr.com/hot-list/zonghe/2025-04-29/1",
+    hotShouCang: "https://www.36kr.com/hot-list/shoucang/2025-04-29/1",
+  }, //36氪
 });
 
 export { SITES, SITES_URL };
