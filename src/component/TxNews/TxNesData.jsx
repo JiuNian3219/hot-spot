@@ -11,4 +11,11 @@ const items = [
   },
 ];
 
-export { items };
+const TABS = {
+  hotSpot: "hotSpot",
+  hotQuestion: "hotQuestion",
+};
+
+const PAGE_SIZE = 10;
+
+export { items, TABS, PAGE_SIZE };

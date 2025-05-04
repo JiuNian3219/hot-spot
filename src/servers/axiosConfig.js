@@ -1,6 +1,7 @@
-import { message } from "antd";
+// import { message } from "antd";
 import axios from "axios";
 import { ERROR_MESSAGE, ERROR_TYPE } from "./constants";
+import message from "@/store/modules/messageStore";
 
 const instance = axios.create({
   baseURL: "http://127.0.0.1:5000",
@@ -50,7 +51,7 @@ instance.interceptors.request.use((config) => {
 instance.interceptors.request.use(
   (config) => {
     if (isRepeatRequest(config)) {
-      return new Promise(() => { });
+      return new Promise(() => {});
     }
     addRequestQueue(config);
     const token = localStorage.getItem("token");
@@ -76,7 +77,7 @@ instance.interceptors.response.use(
       msg: msg || ERROR_MESSAGE[500],
       type: ERROR_TYPE.SERVER,
       status: response.status,
-    })
+    });
   },
   (error) => {
     let errorMessage = ERROR_MESSAGE[500];

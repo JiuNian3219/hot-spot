@@ -1,11 +1,16 @@
 import { Tabs, Menu, Flex } from "antd";
-import { items, getComponentByTab } from "./comprehensiveData";
-import { useLocation } from "react-router";
+import {
+  items,
+  getComponentByTab,
+  getHotRankingsByTab,
+} from "./comprehensiveData";
+import { useLoaderData, useLocation } from "react-router";
 
 export default function Comprehensive() {
   // TODO根据tab选择不同的site
-  const location = useLocation();
-  const tab = new URLSearchParams(location.search).get("tab") || "allSite";
+  // const location = useLocation();
+  // const tab = new URLSearchParams(location.search).get("tab") || "allSite";
+  const { tab, initData } = useLoaderData();
 
   return (
     <Flex vertical={true} style={{ width: "50rem" }} gap={"0.5rem"}>
@@ -20,7 +25,7 @@ export default function Comprehensive() {
         defaultActiveKey="allSite"
         items={items}
       />
-      {getComponentByTab(tab)}
+      {getComponentByTab(tab, initData)}
     </Flex>
   );
 }

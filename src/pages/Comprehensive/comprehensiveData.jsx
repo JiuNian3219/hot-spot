@@ -14,6 +14,13 @@ import { ThirtySixKr } from "@/component/ThirtysixKr";
 import FXBaoGao from "@/component/FXBaoGao";
 import { DCDi } from "@/component/DCDi";
 import { XFZuo } from "@/component/XFZuo";
+import {
+  getFxbaogaoDaily,
+  getQQnewsHotPage,
+  getQQnewsTop,
+} from "@/servers/crawler";
+const PAGE_SIZE = 10;
+
 const items = [
   {
     key: SITES.allSite,
@@ -193,9 +200,10 @@ const items = [
 /**
  * 根据tab获得对应的component
  * @param {String} tab
+ * @param {String} hotRankings - 对应初始数据
  * @returns {JSX.Element} - 返回对应的组件
  */
-const getComponentByTab = (tab) => {
+const getComponentByTab = (tab, initData) => {
   switch (tab) {
     case SITES.allSite:
       return <AllSite />;
@@ -206,7 +214,7 @@ const getComponentByTab = (tab) => {
     case SITES.itZhiJia:
       return <ITHome />;
     case SITES.txXinWen:
-      return <TxNews />;
+      return <TxNews initData={initData} />;
     case SITES.bdTieBa:
       return <BdTieBa />;
     case SITES.dy:
@@ -218,7 +226,7 @@ const getComponentByTab = (tab) => {
     case SITES["36kr"]:
       return <ThirtySixKr />;
     case SITES.fxBaoGao:
-      return <FXBaoGao />;
+      return <FXBaoGao initHotRankings={initData.initHotData.items} />;
     case SITES.dcDi:
       return <DCDi />;
     case SITES.xfZuo:
@@ -228,4 +236,45 @@ const getComponentByTab = (tab) => {
   }
 };
 
-export { items, getComponentByTab };
+/**
+ * 根据tab获得对应的component,的初始列表数据
+ * @param {String} tab
+ * @returns {Array} - 返回对应的列表数据
+ */
+const getHotRankingsByTab = async (tab) => {
+  switch (tab) {
+    case SITES.allSite:
+      return [];
+    case SITES.xlWeiBo:
+      return [];
+    case SITES.zh:
+      return <ZhiHu />;
+    case SITES.itZhiJia:
+      return <ITHome />;
+    case SITES.txXinWen:
+      return {
+        initHotData: await getQQnewsHotPage(1, PAGE_SIZE),
+        hotRankingsTop: await getQQnewsTop(),
+      };
+    case SITES.bdTieBa:
+      return <BdTieBa />;
+    case SITES.dy:
+      return <Dy />;
+    case SITES.ssPai:
+      return <SSPai />;
+    case SITES.ppXinWen:
+      return <PPXinWen />;
+    case SITES["36kr"]:
+      return <ThirtySixKr />;
+    case SITES.fxBaoGao:
+      return { initHotData: { items: await getFxbaogaoDaily() } };
+    case SITES.dcDi:
+      return <DCDi />;
+    case SITES.xfZuo:
+      return <XFZuo />;
+    default:
+      return {};
+  }
+};
+
+export { items, getComponentByTab, getHotRankingsByTab };
