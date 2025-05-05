@@ -1,4 +1,3 @@
-import { getFxbaogaoDaily } from "@/servers/crawler";
 import { SITES } from "@/component/Common/commonData";
 import { useLocation } from "react-router";
 import { getHotRankingsByTab } from "./comprehensiveData";

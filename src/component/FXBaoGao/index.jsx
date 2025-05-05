@@ -5,9 +5,7 @@ import FXBaoGaoCard from "./FXBaoGaoCard";
 import { SITES_URL } from "../Common/commonData";
 import InfiniteScroll from "react-infinite-scroll-component";
 import {
-  getFxbaogaoDaily,
-  getFxbaogaoMonthly,
-  getFxbaogaoWeekly,
+  fxbaogao
 } from "@/servers/crawler";
 
 export default function FXBaoGao({ initHotRankings }) {
@@ -30,11 +28,11 @@ export default function FXBaoGao({ initHotRankings }) {
       try {
         let newData;
         if (tab === TABS.today) {
-          newData = await getFxbaogaoDaily({ signal: abortController.signal });
+          newData = await fxbaogao.getDaily({ signal: abortController.signal });
         } else if (tab === TABS.theWeek) {
-          newData = await getFxbaogaoWeekly({ signal: abortController.signal });
+          newData = await fxbaogao.getWeekly({ signal: abortController.signal });
         } else if (tab === TABS.theMonth) {
-          newData = await getFxbaogaoMonthly({
+          newData = await fxbaogao.getMonthly({
             signal: abortController.signal,
           });
         }

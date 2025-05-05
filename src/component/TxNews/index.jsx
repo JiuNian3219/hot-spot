@@ -1,10 +1,10 @@
-import { Tabs, Flex, Divider, List, Skeleton, message } from "antd";
-import { useState, useRef, useEffect } from "react";
+import { qqnews } from "@/servers/crawler";
+import { Divider, Flex, message, Skeleton, Tabs } from "antd";
+import { useEffect, useRef, useState } from "react";
+import InfiniteScroll from "react-infinite-scroll-component";
+import { SITES_URL } from "../Common/commonData";
 import { items, PAGE_SIZE, TABS } from "./TxNesData";
 import { TxNewsCard } from "./TxNewsCard";
-import { SITES_URL } from "../Common/commonData";
-import InfiniteScroll from "react-infinite-scroll-component";
-import { getQQnewsHotPage, getQQnewsHotQaPage } from "@/servers/crawler";
 
 // TODO 根据不同的tab处理不同的数据传入card展示, 置顶以及一些icon
 export function TxNews({ initData }) {
@@ -25,12 +25,12 @@ export function TxNews({ initData }) {
         let newData;
         if (tab === TABS.hotSpot) {
           page.current = 1;
-          newData = await getQQnewsHotPage(page.current, PAGE_SIZE);
+          newData = await qqnews.getHotPage(page.current, PAGE_SIZE);
           pageTotal.current = newData.total;
           console.log(newData);
         } else if (tab === TABS.hotQuestion) {
           page.current = 1;
-          newData = await getQQnewsHotQaPage(page.current, PAGE_SIZE);
+          newData = await qqnews.getHotQaPage(page.current, PAGE_SIZE);
           pageTotal.current = newData.total;
         }
         // 阻止相同渲染
@@ -60,9 +60,9 @@ export function TxNews({ initData }) {
       let newData;
       page.current += 1;
       if (tab === TABS.hotSpot) {
-        newData = await getQQnewsHotPage(page.current, PAGE_SIZE);
+        newData = await qqnews.getHotPage(page.current, PAGE_SIZE);
       } else if (tab === TABS.hotQuestion) {
-        newData = await getQQnewsHotQaPage(page.current, PAGE_SIZE);
+        newData = await qqnews.getHotQaPage(page.current, PAGE_SIZE);
       }
       // 阻止相同渲染
       if (newData?.items === hotRankings) return;

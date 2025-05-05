@@ -15,9 +15,8 @@ import FXBaoGao from "@/component/FXBaoGao";
 import { DCDi } from "@/component/DCDi";
 import { XFZuo } from "@/component/XFZuo";
 import {
-  getFxbaogaoDaily,
-  getQQnewsHotPage,
-  getQQnewsTop,
+  fxbaogao,
+  qqnews
 } from "@/servers/crawler";
 const PAGE_SIZE = 10;
 
@@ -253,8 +252,8 @@ const getHotRankingsByTab = async (tab) => {
       return <ITHome />;
     case SITES.txXinWen:
       return {
-        initHotData: await getQQnewsHotPage(1, PAGE_SIZE),
-        hotRankingsTop: await getQQnewsTop(),
+        initHotData: await qqnews.getHotPage(1, PAGE_SIZE),
+        hotRankingsTop: await qqnews.getTop(),
       };
     case SITES.bdTieBa:
       return <BdTieBa />;
@@ -267,7 +266,7 @@ const getHotRankingsByTab = async (tab) => {
     case SITES["36kr"]:
       return <ThirtySixKr />;
     case SITES.fxBaoGao:
-      return { initHotData: { items: await getFxbaogaoDaily() } };
+      return { initHotData: { items: await fxbaogao.getDaily() } };
     case SITES.dcDi:
       return <DCDi />;
     case SITES.xfZuo:
