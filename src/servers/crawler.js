@@ -2,10 +2,27 @@ import request from "@/servers/axiosConfig";
 import api from "@/servers/apiConfig";
 
 /**
+ * 分页构造器
+ * @param {string} url 接口地址
+ * @param {number} page 页数
+ * @param {number} pageSize 每页数据量
+ * @returns
+ */
+function pageBuilder(url, page, pageSize) {
+  // 默认每页数据量
+  if (!url) {
+    throw new Error("url 是必要的");
+  }
+  page = page || 1;
+  pageSize = pageSize || 10;
+  return request(url, { params: { page, page_size: pageSize } });
+}
+
+/**
  * 获取知乎热榜数据
  * @returns 
  */
-export function getZhihuHot() {
+function getZhihuHot() {
   return request(api.zhihu.hot);
 }
 
@@ -15,15 +32,15 @@ export function getZhihuHot() {
  * @param {number} pageSize 每页数据量
  * @returns 
  */
-export function getZhihuHotPage(page, pageSize) {
-  return request(api.zhihu.hotPage, { params: { page, page_size: pageSize } });
+function getZhihuHotPage(page, pageSize) {
+  return pageBuilder(api.zhihu.hotPage, page, pageSize);
 }
 
 /**
  * 获取懂车帝热榜数据
  * @returns 
  */
-export function getDongchediHot() {
+function getDongchediHot() {
   return request(api.dongchedi.hot);
 }
 
@@ -31,7 +48,7 @@ export function getDongchediHot() {
  * 获取发现报告日榜数据
  * @returns 
  */
-export function getFxbaogaoDaily() {
+function getFxbaogaoDaily() {
   return request(api.fxbaogao.daily);
 }
 
@@ -39,7 +56,7 @@ export function getFxbaogaoDaily() {
  * 获取发现报告周榜数据
  * @returns 
  */
-export function getFxbaogaoWeekly() {
+function getFxbaogaoWeekly() {
   return request(api.fxbaogao.weekly);
 }
 
@@ -47,7 +64,7 @@ export function getFxbaogaoWeekly() {
  * 获取发现报告月榜数据
  * @returns 
  */
-export function getFxbaogaoMonthly() {
+function getFxbaogaoMonthly() {
   return request(api.fxbaogao.monthly);
 }
 
@@ -55,7 +72,7 @@ export function getFxbaogaoMonthly() {
  * 获取腾讯新闻置顶数据
  * @returns 
  */
-export function getQQnewsTop() {
+function getQQnewsTop() {
   return request(api.qqnews.top);
 }
 
@@ -63,7 +80,7 @@ export function getQQnewsTop() {
  * 获取腾讯新闻热榜数据
  * @returns 
  */
-export function getQQnewsHot() {
+function getQQnewsHot() {
   return request(api.qqnews.hot);
 }
 
@@ -73,15 +90,15 @@ export function getQQnewsHot() {
  * @param {number} pageSize 每页数据量
  * @returns 
  */
-export function getQQnewsHotPage(page, pageSize) {
-  return request(api.qqnews.hotPage, { params: { page, page_size: pageSize } });
+function getQQnewsHotPage(page, pageSize) {
+  return pageBuilder(api.qqnews.hotPage, page, pageSize);
 }
 
 /**
  * 获取腾讯新闻热问数据
  * @returns 
  */
-export function getQQnewsHotQa() {
+function getQQnewsHotQa() {
   return request(api.qqnews.hotQa);
 }
 
@@ -91,15 +108,15 @@ export function getQQnewsHotQa() {
  * @param {number} pageSize 每页数据量
  * @returns 
  */
-export function getQQnewsHotQaPage(page, pageSize) {
-  return request(api.qqnews.hotQaPage, { params: { page, page_size: pageSize } });
+function getQQnewsHotQaPage(page, pageSize) {
+  return pageBuilder(api.qqnews.hotQaPage, page, pageSize);
 }
 
 /**
  * 获取少数派最新数据
  * @returns 
  */
-export function getSspaiLatest() {
+function getSspaiLatest() {
   return request(api.sspai.latest);
 }
 
@@ -109,15 +126,15 @@ export function getSspaiLatest() {
  * @param {number} pageSize 每页数据量
  * @returns 
  */
-export function getSspaiLatestPage(page, pageSize) {
-  return request(api.sspai.latestPage, { params: { page, page_size: pageSize } });
+function getSspaiLatestPage(page, pageSize) {
+  return pageBuilder(api.sspai.latestPage, page, pageSize);
 }
 
 /**
  * 获取少数派推荐数据
  * @returns 
  */
-export function getSspaiRecommend() {
+function getSspaiRecommend() {
   return request(api.sspai.recommend);
 }
 
@@ -127,15 +144,15 @@ export function getSspaiRecommend() {
  * @param {number} pageSize 每页数据量
  * @returns 
  */
-export function getSspaiRecommendPage(page, pageSize) {
-  return request(api.sspai.recommendPage, { params: { page, page_size: pageSize } });
+function getSspaiRecommendPage(page, pageSize) {
+  return pageBuilder(api.sspai.recommendPage, page, pageSize);
 }
 
 /**
  * 获取小饭桌热点数据
  * @returns 
  */
-export function getXfzHot() {
+function getXfzHot() {
   return request(api.xfz.hot);
 }
 
@@ -145,15 +162,15 @@ export function getXfzHot() {
  * @param {number} pageSize 每页数据量
  * @returns 
  */
-export function getXfzHotPage(page, pageSize) {
-  return request(api.xfz.hotPage, { params: { page, page_size: pageSize } });
+function getXfzHotPage(page, pageSize) {
+  return pageBuilder(api.xfz.hotPage, page, pageSize);
 }
 
 /**
  * 获取小饭桌最新数据 
  * @returns 
  */
-export function getXfzLatest() {
+function getXfzLatest() {
   return request(api.xfz.latest);
 }
 
@@ -163,15 +180,16 @@ export function getXfzLatest() {
  * @param {number} pageSize 每页数据量
  * @returns 
  */
-export function getXfzLatestPage(page, pageSize) {
-  return request(api.xfz.latestPage, { params: { page, page_size: pageSize } });
+function getXfzLatestPage(page, pageSize) {
+  return pageBuilder(api.xfz.latestPage, page, pageSize);
+
 }
 
 /**
  * 获取澎湃新闻热榜数据
  * @returns 
  */
-export function getThepaperHot() {
+function getThepaperHot() {
   return request(api.thepaper.hot);
 }
 
@@ -181,16 +199,15 @@ export function getThepaperHot() {
  * @param {number} pageSize 
  * @returns 
  */
-export function getThepaperHotPage(page, pageSize) {
-  return request(api.thepaper.hotPage, { params: { page, page_size: pageSize } });
+function getThepaperHotPage(page, pageSize) {
+  return pageBuilder(api.thepaper.hotPage, page, pageSize);
 }
 
-// 以下接口暂未支持
 /**
  * 获取微博置顶数据
  * @returns 
  */
-export function getWeiboTop() {
+function getWeiboTop() {
   return request(api.weibo.top);
 }
 
@@ -198,7 +215,7 @@ export function getWeiboTop() {
  * 获取微博热榜数据
  * @returns 
  */
-export function getWeiboHot() {
+function getWeiboHot() {
   return request(api.weibo.hot);
 }
 
@@ -206,7 +223,7 @@ export function getWeiboHot() {
  * 获取36氪快讯数据
  * @returns 
  */
-export function getKrFlash() {
+function getKr36Flash() {
   return request(api.kr.flash);
 }
 
@@ -216,15 +233,15 @@ export function getKrFlash() {
  * @param {number} pageSize 每页数据量
  * @returns 
  */
-export function getKrFlashPage(page, pageSize) {
-  return request(api.kr.flashPage, { params: { page, page_size: pageSize } });
+function getKr36FlashPage(page, pageSize) {
+  return pageBuilder(api.kr.flashPage, page, pageSize);
 }
 
 /**
  * 获取36氪最新数据
  * @returns 
  */
-export function getKrLatest() {
+function getKr36Latest() {
   return request(api.kr.latest);
 }
 
@@ -234,15 +251,15 @@ export function getKrLatest() {
  * @param {number} pageSize 每页数据量
  * @returns 
  */
-export function getKrLatestPage(page, pageSize) {
-  return request(api.kr.latestPage, { params: { page, page_size: pageSize } });
+function getKr36LatestPage(page, pageSize) {
+  return pageBuilder(api.kr.latestPage, page, pageSize);
 }
 
 /**
  * 获取36氪综合数据
  * @returns 
  */
-export function getKrZonghe() {
+function getKr36Zonghe() {
   return request(api.kr.zonghe);
 }
 
@@ -252,15 +269,15 @@ export function getKrZonghe() {
  * @param {number} pageSize 每页数据量
  * @returns 
  */
-export function getKrZonghePage(page, pageSize) {
-  return request(api.kr.zonghePage, { params: { page, page_size: pageSize } });
+function getKr36ZonghePage(page, pageSize) {
+  return pageBuilder(api.kr.zonghePage, page, pageSize);
 }
 
 /**
  * 获取36氪热点数据
  * @returns 
  */
-export function getKrHot() {
+function getKr36Hot() {
   return request(api.kr.hot);
 }
 
@@ -270,15 +287,15 @@ export function getKrHot() {
  * @param {number} pageSize 每页数据量
  * @returns 
  */
-export function getKrHotPage(page, pageSize) {
-  return request(api.kr.hotPage, { params: { page, page_size: pageSize } });
+function getKr36HotPage(page, pageSize) {
+  return pageBuilder(api.kr.hotPage, page, pageSize);
 }
 
 /**
  * 获取36氪收藏数据
  * @returns 
  */
-export function getKrBookmark() {
+function getKr36Bookmark() {
   return request(api.kr.bookmark);
 }
 
@@ -288,15 +305,15 @@ export function getKrBookmark() {
  * @param {number} pageSize 每页数据量
  * @returns 
  */
-export function getKrBookmarkPage(page, pageSize) {
-  return request(api.kr.bookmarkPage, { params: { page, page_size: pageSize } });
+function getKr36BookmarkPage(page, pageSize) {
+  return pageBuilder(api.kr.bookmarkPage, page, pageSize);
 }
 
 /**
  * 获取IT之家最新数据
  * @returns 
  */
-export function getIthomeLatest() {
+function getIthomeLatest() {
   return request(api.ithome.latest);
 }
 
@@ -306,15 +323,15 @@ export function getIthomeLatest() {
  * @param {number} pageSize 每页数据量
  * @returns 
  */
-export function getIthomeLatestPage(page, pageSize) {
-  return request(api.ithome.latestPage, { params: { page, page_size: pageSize } });
+function getIthomeLatestPage(page, pageSize) {
+  return pageBuilder(api.ithome.latestPage, page, pageSize);
 }
 
 /**
  * 获取IT之家热评榜数据
  * @returns
  */
-export function getIthomeHot() {
+function getIthomeHot() {
   return request(api.ithome.hot);
 }
 
@@ -322,7 +339,7 @@ export function getIthomeHot() {
  * 获取IT之家日榜数据
  * @returns
  */
-export function getIthomeDaily() {
+function getIthomeDaily() {
   return request(api.ithome.daily);
 }
 
@@ -330,7 +347,7 @@ export function getIthomeDaily() {
  * 获取IT之家周榜数据
  * @returns
  */
-export function getIthomeWeekly() {
+function getIthomeWeekly() {
   return request(api.ithome.weekly);
 }
 
@@ -338,7 +355,7 @@ export function getIthomeWeekly() {
  * 获取IT之家月榜数据
  * @returns
  */
-export function getIthomeMonthly() {
+function getIthomeMonthly() {
   return request(api.ithome.monthly);
 }
 
@@ -346,7 +363,7 @@ export function getIthomeMonthly() {
  * 获取百度贴吧热议榜数据
  * @returns
  */
-export function getTiebaHot() {
+function getTiebaHot() {
   return request(api.tieba.hot);
 }
 
@@ -356,15 +373,15 @@ export function getTiebaHot() {
  * @param {number} pageSize 每页数据量
  * @returns 
  */
-export function getTiebaHotPage(page, pageSize) {
-  return request(api.tieba.hotPage, { params: { page, page_size: pageSize } });
+function getTiebaHotPage(page, pageSize) {
+  return pageBuilder(api.tieba.hotPage, page, pageSize);
 }
 
 /**
  * 获取抖音热榜数据
  * @returns
  */
-export function getDouyinHot() {
+function getDouyinHot() {
   return request(api.douyin.hot);
 }
 
@@ -374,8 +391,121 @@ export function getDouyinHot() {
  * @param {number} pageSize 每页数据量
  * @returns 
  */
-export function getDouyinHotPage(page, pageSize) {
-  return request(api.douyin.hotPage, { params: { page, page_size: pageSize } });
+function getDouyinHotPage(page, pageSize) {
+  return pageBuilder(api.douyin.hotPage, page, pageSize);
 }
 
+/**
+ * 获取知乎数据
+ */
+export const zhihu = {
+  getHot: getZhihuHot,
+  getHotPage: getZhihuHotPage,
+}
 
+/**
+ * 获取懂车帝数据
+ */
+export const dongchedi = {
+  getHot: getDongchediHot,
+}
+
+/**
+ * 获取发现报告数据
+ */
+export const fxbaogao = {
+  getDaily: getFxbaogaoDaily,
+  getWeekly: getFxbaogaoWeekly,
+  getMonthly: getFxbaogaoMonthly,
+}
+
+/**
+ * 获取腾讯新闻数据
+ */
+export const qqnews = {
+  getTop: getQQnewsTop,
+  getHot: getQQnewsHot,
+  getHotPage: getQQnewsHotPage,
+  getHotQa: getQQnewsHotQa,
+  getHotQaPage: getQQnewsHotQaPage,
+}
+
+/**
+ * 获取少数派数据
+ */
+export const sspai = {
+  getLatest: getSspaiLatest,
+  getLatestPage: getSspaiLatestPage,
+  getRecommend: getSspaiRecommend,
+  getRecommendPage: getSspaiRecommendPage,
+}
+
+/**
+ * 获取小饭桌数据
+ */
+export const xfz = {
+  getHot: getXfzHot,
+  getHotPage: getXfzHotPage,
+  getLatest: getXfzLatest,
+  getLatestPage: getXfzLatestPage,
+}
+
+/**
+ * 获取澎湃新闻数据
+ */
+export const thepaper = {
+  getHot: getThepaperHot,
+  getHotPage: getThepaperHotPage,
+}
+
+/**
+ * 获取微博数据
+ */
+export const weibo = {
+  getTop: getWeiboTop,
+  getHot: getWeiboHot,
+}
+
+/**
+ * 获取36氪数据
+ */
+export const kr36 = {
+  getFlash: getKr36Flash,
+  getFlashPage: getKr36FlashPage,
+  getLatest: getKr36Latest,
+  getLatestPage: getKr36LatestPage,
+  getZonghe: getKr36Zonghe,
+  getZonghePage: getKr36ZonghePage,
+  getHot: getKr36Hot,
+  getHotPage: getKr36HotPage,
+  getBookmark: getKr36Bookmark,
+  getBookmarkPage: getKr36BookmarkPage,
+}
+
+/**
+ * 获取IT之家数据
+ */
+export const ithome = {
+  getLatest: getIthomeLatest,
+  getLatestPage: getIthomeLatestPage,
+  getHot: getIthomeHot,
+  getDaily: getIthomeDaily,
+  getWeekly: getIthomeWeekly,
+  getMonthly: getIthomeMonthly,
+}
+
+/**
+ * 获取百度贴吧数据
+ */
+export const tieba = {
+  getHot: getTiebaHot,
+  getHotPage: getTiebaHotPage,
+}
+
+/**
+ * 获取抖音数据
+ */
+export const douyin = {
+  getHot: getDouyinHot,
+  getHotPage: getDouyinHotPage,
+}
