@@ -4,9 +4,7 @@ import { items, TABS } from "./FXBaoGaoData";
 import FXBaoGaoCard from "./FXBaoGaoCard";
 import { SITES_URL } from "../Common/commonData";
 import InfiniteScroll from "react-infinite-scroll-component";
-import {
-  fxbaogao
-} from "@/servers/crawler";
+import { fxbaogao } from "@/servers/crawler";
 
 export default function FXBaoGao({ initHotRankings }) {
   const [messageApi, contextHolder] = message.useMessage();
@@ -14,28 +12,27 @@ export default function FXBaoGao({ initHotRankings }) {
   const onChange = (key) => {
     setTab(key);
   };
-  const hotRankings = useRef(initHotRankings);
+  // 发现报告做了一点反爬，处理后乱序
+  const hotRankings = useRef(initHotRankings.sort((a, b) => a.order - b.order));
   const [showHotRankings, setShowHotRankings] = useState(
-    initHotRankings.slice(0, 20)
+    hotRankings.current.slice(0, 20)
   );
-  console.log(initHotRankings, hotRankings.current.length);
 
   useEffect(() => {
     let isMounted = true;
-    const abortController = new AbortController();
 
     const fetchData = async () => {
       try {
         let newData;
         if (tab === TABS.today) {
-          newData = await fxbaogao.getDaily({ signal: abortController.signal });
+          newData = await fxbaogao.getDaily();
         } else if (tab === TABS.theWeek) {
-          newData = await fxbaogao.getWeekly({ signal: abortController.signal });
+          newData = await fxbaogao.getWeekly();
         } else if (tab === TABS.theMonth) {
-          newData = await fxbaogao.getMonthly({
-            signal: abortController.signal,
-          });
+          newData = await fxbaogao.getMonthly();
         }
+        // 反扒后乱序，正序
+        newData.sort((a, b) => a.order - b.order);
         // 阻止相同渲染
         if (newData === hotRankings) return;
         if (isMounted && newData) {
@@ -43,7 +40,7 @@ export default function FXBaoGao({ initHotRankings }) {
           setShowHotRankings(newData.slice(0, 20));
         }
       } catch (error) {
-        if (isMounted && error.name !== "AbortError") {
+        if (isMounted) {
           const errorMessage = {
             [TABS.today]: "日榜信息获取失败",
             [TABS.theWeek]: "周榜信息获取失败",
@@ -58,7 +55,6 @@ export default function FXBaoGao({ initHotRankings }) {
 
     return () => {
       isMounted = false;
-      abortController.abort();
     };
   }, [tab, messageApi]);
 
@@ -99,9 +95,10 @@ export default function FXBaoGao({ initHotRankings }) {
         }
         scrollableTarget="scrollableDiv">
         <Flex vertical={true}>
-          {showHotRankings.map((_, i) => (
+          {showHotRankings.map((v, i) => (
             <div key={tab + i}>
               <FXBaoGaoCard
+                item={v}
                 style={{
                   borderRadius: `${
                     i === showHotRankings.length && "0 0 0.3rem 0.3rem"

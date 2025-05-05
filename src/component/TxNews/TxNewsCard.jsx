@@ -1,20 +1,14 @@
 import { Flex, Image, Typography, Skeleton } from "antd";
 const { Text, Title } = Typography;
-import IconFont from "../IconFont";
-import React from "react";
+import { useState } from "react";
 
 export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
-  const [imageLoading, setImageLoading] = React.useState(true);
+  const [imageLoading, setImageLoading] = useState(true);
 
   // 响应式图片尺寸
   const imageStyle = {
     xs: { height: "108.9px", width: "185.9px" },
     md: { height: 73, width: 109 },
-  };
-
-  // 响应式布局配置
-  const responsiveProps = {
-    vertical: false,
   };
 
   return (
@@ -30,50 +24,35 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
         ...style,
       }}>
       {/* 内容区域 */}
-      <Flex flex={1} {...responsiveProps}>
+      <Flex flex={1} vertical={false}>
         {/* 图片 (响应式显示) */}
         <a href={item.url} target="_blank" rel="noopener noreferrer">
-          {item.extra_content?.photo_url ? (
-            <>
-              {/* 图片加载动画 */}
-              {imageLoading && (
-                <Skeleton.Avatar
-                  active
-                  style={{
-                    ...imageStyle.xs,
-                    marginRight: "1rem",
-                    minWidth: imageStyle.xs.width,
-                  }}
-                  shape="square"
-                />
-              )}
-              {/* 实际图片 */}
-              <Image
-                src={item.extra_content?.photo_url}
-                alt="新闻配图"
-                style={{
-                  ...imageStyle.xs,
-                  marginRight: "1rem",
-                  display: imageLoading ? "none" : "block",
-                  "@media (min-width: 768px)": imageStyle.md,
-                }}
-                preview={false}
-                onLoad={() => setImageLoading(false)}
-                onError={() => setImageLoading(false)}
-              />
-            </>
-          ) : (
-            <IconFont
-              icon={"#icon-zhaobudaotupian"}
-              className={"icon-zhaobudaotupian"}
-              height={"108.9px"}
-              width={"185.9px"}
-              viewBox={"0 0 185.9 108.9"}
+          {/* 图片加载动画 */}
+          {imageLoading && item.extra_content?.photo_url && (
+            <Skeleton.Avatar
+              active
               style={{
+                ...imageStyle.xs,
                 marginRight: "1rem",
+                minWidth: imageStyle.xs.width,
               }}
+              shape="square"
             />
           )}
+          {/* 实际图片 */}
+          <Image
+            src={item.extra_content?.photo_url}
+            alt="新闻配图"
+            style={{
+              ...imageStyle.xs,
+              marginRight: "1rem",
+              display: imageLoading ? "none" : "block",
+              "@media (min-width: 768px)": imageStyle.md,
+            }}
+            preview={false}
+            onLoad={() => setImageLoading(false)}
+            onError={() => setImageLoading(false)}
+          />
         </a>
 
         {/* 文字内容 */}
@@ -86,38 +65,44 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
             width: "100%",
             "@media (min-width: 768px)": { minHeight: 100 },
           }}>
-          <Flex vertical style={{ minHeight: "5rem", maxHeight: "5rem" }}>
+          <Flex vertical style={{ maxHeight: "5rem" }}>
             {/* 标题 (响应式大小) */}
-            <Title
-              level={5}
-              ellipsis={{ rows: 2, expandable: true }}
-              style={{
-                maxWidth: "36rem",
-                margin: 0,
-                fontSize: "1rem",
-                "@media (min-width: 768px)": {
-                  fontSize: "1.1rem",
-                },
-              }}>
-              <a href={item.url} target="_blank" rel="noopener noreferrer">
+            <a
+              className="content-link"
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer">
+              <Title
+                className="content"
+                level={5}
+                ellipsis={{ rows: 2, expandable: true }}
+                style={{
+                  maxWidth: item.extra_content?.photo_url ? "36rem" : "50rem",
+                  margin: 0,
+                  fontSize: "1rem",
+                  "@media (min-width: 768px)": {
+                    fontSize: "1.1rem",
+                  },
+                }}>
                 {item.title}
-              </a>
-            </Title>
+              </Title>
 
-            {/* 简介 (仅移动端显示) */}
-            <Typography.Paragraph
-              type="secondary"
-              ellipsis={{
-                rows: item.title.length > 35 ? 1 : 2,
-              }}
-              style={{
-                maxWidth: "36rem",
-                marginTop: ".5rem",
-                minHeight: "2rem",
-                marginBottom: 0,
-              }}>
-              {item.extra_content?.intro || item.extra_content?.answer}
-            </Typography.Paragraph>
+              {/* 简介 (仅移动端显示) */}
+              <Typography.Paragraph
+                className="content"
+                type="secondary"
+                ellipsis={{
+                  rows: item.title.length > 35 ? 1 : 2,
+                }}
+                style={{
+                  maxWidth: item.extra_content?.photo_url ? "36rem" : "50rem",
+                  marginTop: ".5rem",
+                  minHeight: "2rem",
+                  marginBottom: 0,
+                }}>
+                {item.extra_content?.intro || item.extra_content?.answer}
+              </Typography.Paragraph>
+            </a>
           </Flex>
 
           {/* 互动数据 */}

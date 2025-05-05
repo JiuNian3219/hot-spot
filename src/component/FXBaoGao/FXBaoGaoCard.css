@@ -1,0 +1,56 @@
+/* ReportCard.css */
+.report-card {
+  --shadow-default: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.1);
+
+  background-color: white;
+  box-shadow: var(--shadow-default);
+  border-radius: 8px;
+  padding: 16px;
+  transition: box-shadow 0.25s ease-out, transform 0.25s ease-out;
+}
+
+.report-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.report-title {
+  margin: 0;
+  font-size: 1rem !important;
+  font-weight: 600;
+}
+
+/* 基础链接样式 */
+.report-link {
+  color: #262626;
+  transition: all 0.2s;
+  display: inline-block;
+}
+
+/* 悬停状态 */
+.report-link:hover {
+  color: #1890ff;
+}
+
+/* 访问后状态 */
+.report-link.visited {
+  color: #8c8c8c !important;
+}
+
+.order-badge {
+  min-width: 32px;
+  height: 32px;
+  background-color: #f0f7ff;
+  border-radius: 50%;
+  color: #1890ff;
+  font-weight: 600px;
+  flex-shrink: 0;
+}
+
+.author-link {
+  color: #595959 !important;
+}
+.author-link:hover {
+  color: #1890ff !important;
+}

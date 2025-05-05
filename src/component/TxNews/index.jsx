@@ -6,7 +6,6 @@ import { SITES_URL } from "../Common/commonData";
 import { items, PAGE_SIZE, TABS } from "./TxNesData";
 import { TxNewsCard } from "./TxNewsCard";
 
-// TODO 根据不同的tab处理不同的数据传入card展示, 置顶以及一些icon
 export function TxNews({ initData }) {
   const [messageApi, contextHolder] = message.useMessage();
   const [tab, setTab] = useState("hotSpot");
