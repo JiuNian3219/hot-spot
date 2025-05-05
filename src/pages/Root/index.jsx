@@ -1,5 +1,6 @@
 import React from "react";
 import { Breadcrumb, Layout, Menu, theme, Flex } from "antd";
+// import message from "@/store/modules/messageStore";
 import { Outlet } from "react-router";
 import { items } from "./RootData";
 import IconFont from "@/component/IconFont";
@@ -60,6 +61,7 @@ export default function Root() {
             padding: 24,
             borderRadius: borderRadiusLG,
           }}> */}
+        {/* <button onClick={() => message.success("hello")}></button> */}
         <Outlet />
         {/* </div> */}
       </Content>

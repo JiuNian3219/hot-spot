@@ -1,4 +1,4 @@
-import { getSome } from "@/servers/child";
+// import { getSome } from "@/servers/child";
 export default function Child() {
   const getSomeThing = async () => {
     try {
@@ -12,7 +12,7 @@ export default function Child() {
     <div>
       <header>子页面</header>
       <section>
-        <button onClick={getSomeThing}>get SomeThing</button>
+        {/* <button onClick={getSomeThing}>get SomeThing</button> */}
       </section>
     </div>
   );

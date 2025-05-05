@@ -15,4 +15,10 @@ const items = [
   },
 ];
 
-export { items };
+const TABS = Object.freeze({
+  today: "today",
+  theWeek: "theWeek",
+  theMonth: "theMonth",
+});
+
+export { items, TABS };
