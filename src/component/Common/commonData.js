@@ -40,4 +40,18 @@ const SITES_URL = Object.freeze({
   }, //36氪
 });
 
-export { SITES, SITES_URL };
+/**
+ * 原地按order字段排序（升序）
+ * @param {Array} data - 要排序的数组
+ */
+function sortByOrder(data) {
+  if (!Array.isArray(data)) return [];
+
+  // 使用slice()创建新数组避免严格模式警告
+  return data.sort((a, b) => {
+    const orderA = Number(a?.order) || 0;
+    const orderB = Number(b?.order) || 0;
+    return orderA - orderB;
+  });
+}
+export { SITES, SITES_URL, sortByOrder };

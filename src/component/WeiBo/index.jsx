@@ -1,22 +1,29 @@
 import { Flex, Divider, Skeleton } from "antd";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { items } from "./WeiBoData";
 import { WeiBoCard } from "./WeiBoCard";
 import InfiniteScroll from "react-infinite-scroll-component";
-import { SITES_URL } from "../Common/commonData";
+import { SITES_URL, sortByOrder } from "../Common/commonData";
 // TODO需要配置图片，需要数据完善
-export function WeiBo() {
-  const [data, setData] = useState(Array.from({ length: 20 }));
+export function WeiBo({ initData }) {
+  const hotRankings = useRef(sortByOrder(initData.initHotData.items));
+  const [showHotRankings, setShowHotRankings] = useState(
+    hotRankings.current.slice(0, 20)
+  );
 
-  const fetchMoreData = () => {
-    setTimeout(() => {
-      setData(data.concat(Array.from({ length: 20 })));
-    }, 1500);
+  const loaderMoreData = () => {
+    setShowHotRankings(
+      showHotRankings.concat(
+        hotRankings.slice(showHotRankings.length, showHotRankings.length + 20)
+      )
+    );
   };
+  console.log(initData);
 
   return (
     <div>
       <WeiBoCard
+        item={initData.hotRankingsTop[0]}
         style={{
           borderRadius: "0.3rem 0.3rem 0 0",
         }}
@@ -24,9 +31,9 @@ export function WeiBo() {
       <Divider style={{ margin: "0" }} />
 
       <InfiniteScroll
-        dataLength={data.length}
-        next={() => fetchMoreData()}
-        hasMore={data.length < 50}
+        dataLength={showHotRankings.length}
+        next={() => loaderMoreData()}
+        hasMore={showHotRankings.length < hotRankings.length}
         loader={<Skeleton avatar paragraph={{ rows: 1 }} active />}
         endMessage={
           <a target="_blank" href={SITES_URL.xlWeiBo}>
@@ -35,11 +42,14 @@ export function WeiBo() {
         }
         scrollableTarget="scrollableDiv">
         <Flex vertical={true}>
-          {data.map((_, i) => (
+          {showHotRankings.map((v, i) => (
             <div key={"热搜" + i}>
               <WeiBoCard
+                item={v}
                 style={{
-                  borderRadius: `${i === data.length && "0 0 0.3rem 0.3rem"}`,
+                  borderRadius: `${
+                    i === showHotRankings.length && "0 0 0.3rem 0.3rem"
+                  }`,
                 }}
               />
               <Divider style={{ margin: "0" }} />

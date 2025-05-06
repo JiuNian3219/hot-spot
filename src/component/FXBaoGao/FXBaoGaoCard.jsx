@@ -19,8 +19,8 @@ export default function FXBaoGaoCard({ item = {}, style = {} }) {
 
       {/* 主要内容区域（右侧） */}
       <Flex vertical flex={1} style={{ overflow: "hidden" }}>
-        <Link href={item.url} target="_blank" class="report-link">
-          <h2 className="report-title">{item.title}</h2>
+        <Link href={item.url} target="_blank" className="report-link">
+          <Title className="report-title">{item.title}</Title>
         </Link>
 
         {/* </Text> */}

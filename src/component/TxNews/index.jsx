@@ -2,7 +2,7 @@ import { qqnews } from "@/servers/crawler";
 import { Divider, Flex, message, Skeleton, Tabs } from "antd";
 import { useEffect, useRef, useState } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
-import { SITES_URL } from "../Common/commonData";
+import { SITES_URL, sortByOrder } from "../Common/commonData";
 import { items, PAGE_SIZE, TABS } from "./TxNesData";
 import { TxNewsCard } from "./TxNewsCard";
 
@@ -14,7 +14,9 @@ export function TxNews({ initData }) {
   };
   const page = useRef(1);
   const pageTotal = useRef(initData.initHotData.total);
-  const [hotRankings, setHotRankings] = useState(initData.initHotData.items);
+  const [hotRankings, setHotRankings] = useState(
+    sortByOrder(initData.initHotData.items)
+  );
 
   useEffect(() => {
     let isMounted = true;
@@ -26,12 +28,12 @@ export function TxNews({ initData }) {
           page.current = 1;
           newData = await qqnews.getHotPage(page.current, PAGE_SIZE);
           pageTotal.current = newData.total;
-          console.log(newData);
         } else if (tab === TABS.hotQuestion) {
           page.current = 1;
           newData = await qqnews.getHotQaPage(page.current, PAGE_SIZE);
           pageTotal.current = newData.total;
         }
+        sortByOrder(newData);
         // 阻止相同渲染
         if (newData?.items === hotRankings) return;
         if (isMounted && newData) {
@@ -63,6 +65,7 @@ export function TxNews({ initData }) {
       } else if (tab === TABS.hotQuestion) {
         newData = await qqnews.getHotQaPage(page.current, PAGE_SIZE);
       }
+      sortByOrder(newData);
       // 阻止相同渲染
       if (newData?.items === hotRankings) return;
       if (newData) {

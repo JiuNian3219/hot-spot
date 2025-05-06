@@ -1,6 +1,7 @@
 import { Flex, Image, Typography, Skeleton } from "antd";
 const { Text, Title } = Typography;
 import { useState } from "react";
+import "./TxNewsCard.css";
 
 export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
   const [imageLoading, setImageLoading] = useState(true);
@@ -47,7 +48,7 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
               ...imageStyle.xs,
               marginRight: "1rem",
               display: imageLoading ? "none" : "block",
-              "@media (min-width: 768px)": imageStyle.md,
+              "@media (minWidth: 768px)": imageStyle.md,
             }}
             preview={false}
             onLoad={() => setImageLoading(false)}
@@ -63,7 +64,7 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
             overflow: "hidden",
             minHeight: 120,
             width: "100%",
-            "@media (min-width: 768px)": { minHeight: 100 },
+            "@media (minWidth: 768px)": { minHeight: 100 },
           }}>
           <Flex vertical style={{ maxHeight: "5rem" }}>
             {/* 标题 (响应式大小) */}
@@ -73,14 +74,14 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
               target="_blank"
               rel="noopener noreferrer">
               <Title
-                className="content"
+                className="title"
                 level={5}
                 ellipsis={{ rows: 2, expandable: true }}
                 style={{
                   maxWidth: item.extra_content?.photo_url ? "36rem" : "50rem",
                   margin: 0,
                   fontSize: "1rem",
-                  "@media (min-width: 768px)": {
+                  "@media (minWidth: 768px)": {
                     fontSize: "1.1rem",
                   },
                 }}>
@@ -89,7 +90,6 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
 
               {/* 简介 (仅移动端显示) */}
               <Typography.Paragraph
-                className="content"
                 type="secondary"
                 ellipsis={{
                   rows: item.title.length > 35 ? 1 : 2,

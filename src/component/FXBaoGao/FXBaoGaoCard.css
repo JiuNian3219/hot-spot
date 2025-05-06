@@ -16,25 +16,21 @@
 }
 
 .report-title {
-  margin: 0;
+  margin: 0 !important;
   font-size: 1rem !important;
   font-weight: 600;
-}
-
-/* 基础链接样式 */
-.report-link {
   color: #262626;
   transition: all 0.2s;
   display: inline-block;
 }
 
 /* 悬停状态 */
-.report-link:hover {
+.report-link:hover .report-title {
   color: #1890ff;
 }
 
 /* 访问后状态 */
-.report-link.visited {
+.report-link:visited .report-title {
   color: #8c8c8c !important;
 }
 

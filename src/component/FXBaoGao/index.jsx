@@ -2,7 +2,7 @@ import { Tabs, Flex, Divider, List, Skeleton, message } from "antd";
 import { useEffect, useState, useRef } from "react";
 import { items, TABS } from "./FXBaoGaoData";
 import FXBaoGaoCard from "./FXBaoGaoCard";
-import { SITES_URL } from "../Common/commonData";
+import { SITES_URL, sortByOrder } from "../Common/commonData";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { fxbaogao } from "@/servers/crawler";
 
@@ -12,8 +12,7 @@ export default function FXBaoGao({ initHotRankings }) {
   const onChange = (key) => {
     setTab(key);
   };
-  // 发现报告做了一点反爬，处理后乱序
-  const hotRankings = useRef(initHotRankings.sort((a, b) => a.order - b.order));
+  const hotRankings = useRef(sortByOrder(initHotRankings));
   const [showHotRankings, setShowHotRankings] = useState(
     hotRankings.current.slice(0, 20)
   );
@@ -31,8 +30,7 @@ export default function FXBaoGao({ initHotRankings }) {
         } else if (tab === TABS.theMonth) {
           newData = await fxbaogao.getMonthly();
         }
-        // 反扒后乱序，正序
-        newData.sort((a, b) => a.order - b.order);
+        sortByOrder(newData);
         // 阻止相同渲染
         if (newData === hotRankings) return;
         if (isMounted && newData) {

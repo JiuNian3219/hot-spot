@@ -1,15 +1,8 @@
 import { Tabs, Menu, Flex } from "antd";
-import {
-  items,
-  getComponentByTab,
-  getHotRankingsByTab,
-} from "./comprehensiveData";
+import { items, getComponentByTab } from "./comprehensiveData";
 import { useLoaderData, useLocation } from "react-router";
 
 export default function Comprehensive() {
-  // TODO根据tab选择不同的site
-  // const location = useLocation();
-  // const tab = new URLSearchParams(location.search).get("tab") || "allSite";
   const { tab, initData } = useLoaderData();
 
   return (

@@ -1,6 +1,6 @@
 import { SITES } from "@/component/Common/commonData";
 import { useLocation } from "react-router";
-import { getHotRankingsByTab } from "./comprehensiveData";
+import { getInitHotDataByTab } from "./comprehensiveData";
 
 // 根据tab获取数据
 export default async function loader({ request }) {
@@ -8,9 +8,12 @@ export default async function loader({ request }) {
   const tab = url.searchParams.get("tab") || "";
   let initData;
   try {
-    initData = await getHotRankingsByTab(tab);
+    initData = await getInitHotDataByTab(tab);
   } catch (e) {
-    initData = {};
+    initData = {
+      initHotData: {},
+      hotRankingsTop: [],
+    };
   }
 
   return { tab, initData };

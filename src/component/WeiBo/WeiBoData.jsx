@@ -15,4 +15,10 @@ const items = [
   },
 ];
 
-export { items };
+const LABEL = Object.freeze({
+  热: "hot",
+  新: "new",
+  沸: "hotter",
+});
+
+export { items, LABEL };

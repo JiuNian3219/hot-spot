@@ -14,10 +14,7 @@ import { ThirtySixKr } from "@/component/ThirtysixKr";
 import FXBaoGao from "@/component/FXBaoGao";
 import { DCDi } from "@/component/DCDi";
 import { XFZuo } from "@/component/XFZuo";
-import {
-  fxbaogao,
-  qqnews
-} from "@/servers/crawler";
+import { fxbaogao, qqnews, weibo } from "@/servers/crawler";
 const PAGE_SIZE = 10;
 
 const items = [
@@ -207,7 +204,7 @@ const getComponentByTab = (tab, initData) => {
     case SITES.allSite:
       return <AllSite />;
     case SITES.xlWeiBo:
-      return <WeiBo />;
+      return <WeiBo initData={initData} />;
     case SITES.zh:
       return <ZhiHu />;
     case SITES.itZhiJia:
@@ -240,12 +237,15 @@ const getComponentByTab = (tab, initData) => {
  * @param {String} tab
  * @returns {Array} - 返回对应的列表数据
  */
-const getHotRankingsByTab = async (tab) => {
+const getInitHotDataByTab = async (tab) => {
   switch (tab) {
     case SITES.allSite:
       return [];
     case SITES.xlWeiBo:
-      return [];
+      return {
+        initHotData: { items: await weibo.getHot() },
+        hotRankingsTop: await weibo.getTop(),
+      };
     case SITES.zh:
       return <ZhiHu />;
     case SITES.itZhiJia:
@@ -276,4 +276,4 @@ const getHotRankingsByTab = async (tab) => {
   }
 };
 
-export { items, getComponentByTab, getHotRankingsByTab };
+export { items, getComponentByTab, getInitHotDataByTab };

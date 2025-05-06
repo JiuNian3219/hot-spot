@@ -1,28 +1,34 @@
 import { Flex } from "antd";
+import { LABEL } from "./WeiBoData";
+import "./WeiBoCard.css";
 
 export function WeiBoCard({ item = {}, style = {} }) {
   return (
-    <a href={`${item.url}`}>
+    <a href={item.url} className="weibo-card-link">
       <Flex
         justify="space-between"
         align="center"
-        style={{
-          backgroundColor: "white",
-          boxShadow:
-            "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px",
-          ...style,
-        }}>
-        <Flex>
-          {/* 需要替换成图片order,label */}
-          <div>order{item.order}</div>
-          <div>content{item.content}</div>
-          <div>label</div>
-        </Flex>
-        <Flex>
-          <div>
-            <span>热度值: {item.hot}number</span>
+        className="weibo-card"
+        style={style}>
+        {/* 左侧内容区 */}
+        <Flex justify="start" align="center" gap="middle" flex={9}>
+          <div className="order-badge">{item.order}</div>
+          <div className="title" title={item.title}>
+            {item.title}
           </div>
+          {item.extra_content?.label && (
+            <div className={`label ${LABEL[item.extra_content.label]}`}>
+              {item.extra_content.label}
+            </div>
+          )}
         </Flex>
+
+        {/* 右侧热度区 */}
+        {item.extra_content?.hot && (
+          <Flex flex={1.5} className="hot-value">
+            <span>热度值: {item.extra_content?.hot}</span>
+          </Flex>
+        )}
       </Flex>
     </a>
   );
