@@ -1,6 +1,6 @@
 import { Tabs, Flex, Divider, List, Skeleton, message } from "antd";
 import { useEffect, useState, useRef } from "react";
-import { items, TABS } from "./FXBaoGaoData";
+import { items, PAGE_SIZE, TABS } from "./FXBaoGaoData";
 import FXBaoGaoCard from "./FXBaoGaoCard";
 import { SITES_URL, sortByOrder } from "../Common/commonData";
 import InfiniteScroll from "react-infinite-scroll-component";
@@ -14,7 +14,7 @@ export default function FXBaoGao({ initHotRankings }) {
   };
   const hotRankings = useRef(sortByOrder(initHotRankings));
   const [showHotRankings, setShowHotRankings] = useState(
-    hotRankings.current.slice(0, 20)
+    hotRankings.current.slice(0, PAGE_SIZE)
   );
 
   useEffect(() => {
@@ -35,7 +35,7 @@ export default function FXBaoGao({ initHotRankings }) {
         if (newData === hotRankings) return;
         if (isMounted && newData) {
           hotRankings.current = newData;
-          setShowHotRankings(newData.slice(0, 20));
+          setShowHotRankings(hotRankings.current.slice(0, PAGE_SIZE));
         }
       } catch (error) {
         if (isMounted) {
@@ -57,9 +57,12 @@ export default function FXBaoGao({ initHotRankings }) {
   }, [tab, messageApi]);
 
   const loaderMoreData = () => {
-    setShowHotRankings(
-      showHotRankings.concat(
-        hotRankings.slice(showHotRankings.length, showHotRankings.length + 20)
+    setShowHotRankings((prev) =>
+      prev.concat(
+        hotRankings.slice(
+          showHotRankings.length,
+          showHotRankings.length + PAGE_SIZE
+        )
       )
     );
   };
@@ -83,7 +86,7 @@ export default function FXBaoGao({ initHotRankings }) {
       />
       <InfiniteScroll
         dataLength={showHotRankings.length}
-        next={() => loaderMoreData()}
+        next={loaderMoreData}
         hasMore={showHotRankings.length < hotRankings.current.length}
         loader={<Skeleton avatar paragraph={{ rows: 1 }} active />}
         endMessage={
@@ -99,7 +102,7 @@ export default function FXBaoGao({ initHotRankings }) {
                 item={v}
                 style={{
                   borderRadius: `${
-                    i === showHotRankings.length && "0 0 0.3rem 0.3rem"
+                    i === showHotRankings.length - 1 && "0 0 0.3rem 0.3rem"
                   }`,
                 }}
               />

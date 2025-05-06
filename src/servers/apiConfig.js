@@ -1,9 +1,7 @@
 // 该文件用于配置接口的路径和请求方式
 export default {
   // 请求方式 + 请求路径
-  user: {
-
-  },
+  user: {},
   zhihu: {
     hot: "GET /zhihu/hot",
     hotPage: "GET /zhihu/hot/page",
@@ -45,7 +43,7 @@ export default {
     hot: "GET /weibo/hot",
   },
   kr: {
-    flash: "GET /kr36/flash", 
+    flash: "GET /kr36/flash",
     flashPage: "GET /kr36/flash/page",
     latest: "GET /kr36/latest",
     latestPage: "GET /kr36/latest/page",
@@ -65,11 +63,11 @@ export default {
     monthly: "GET /ithome/monthly",
   },
   tieba: {
-    hot: "GET /tieba/hot",
-    hotPage: "GET /tieba/hot/page",
+    hot: "GET /baidutieba/hot",
+    hotPage: "GET /baidutieba/hot/page",
   },
   douyin: {
     hot: "GET /douyin/hot",
     hotPage: "GET /douyin/hot/page",
-  }
-}
+  },
+};

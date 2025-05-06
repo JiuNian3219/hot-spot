@@ -1,25 +1,33 @@
 import { Flex, Divider, Skeleton } from "antd";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { items } from "./DCDiData";
 import { DCDiCard } from "./DCDiCard";
 import InfiniteScroll from "react-infinite-scroll-component";
-import { SITES_URL } from "../Common/commonData";
-// TODO需要配置图片，需要数据完善
-export function DCDi() {
-  const [data, setData] = useState(Array.from({ length: 20 }));
+import { PAGE_SIZE, SITES_URL, sortByOrder } from "../Common/commonData";
 
-  const fetchMoreData = () => {
-    setTimeout(() => {
-      setData(data.concat(Array.from({ length: 20 })));
-    }, 1500);
+export function DCDi({ initHotRankings }) {
+  const hotRankings = useRef(sortByOrder(initHotRankings));
+  const [showHotRankings, setShowHotRankings] = useState(
+    hotRankings.current.slice(0, PAGE_SIZE)
+  );
+
+  const loaderMoreData = () => {
+    setShowHotRankings((prev) =>
+      prev.concat(
+        hotRankings.slice(
+          showHotRankings.length,
+          showHotRankings.length + PAGE_SIZE
+        )
+      )
+    );
   };
 
   return (
     <div>
       <InfiniteScroll
-        dataLength={data.length}
-        next={() => fetchMoreData()}
-        hasMore={data.length < 50}
+        dataLength={showHotRankings.length}
+        next={loaderMoreData}
+        hasMore={showHotRankings.length < hotRankings.length}
         loader={<Skeleton avatar paragraph={{ rows: 1 }} active />}
         endMessage={
           <a target="_blank" href={SITES_URL.dcDi}>
@@ -28,11 +36,14 @@ export function DCDi() {
         }
         scrollableTarget="scrollableDiv">
         <Flex vertical={true}>
-          {data.map((_, i) => (
+          {showHotRankings.map((v, i) => (
             <div key={"热搜" + i}>
               <DCDiCard
+                item={v}
                 style={{
-                  borderRadius: `${i === data.length && "0 0 0.3rem 0.3rem"}`,
+                  borderRadius: `${
+                    i === showHotRankings.length - 1 && "0 0 0.3rem 0.3rem"
+                  }`,
                 }}
               />
               <Divider style={{ margin: "0" }} />

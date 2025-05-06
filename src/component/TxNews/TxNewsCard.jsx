@@ -2,8 +2,10 @@ import { Flex, Image, Typography, Skeleton } from "antd";
 const { Text, Title } = Typography;
 import { useState } from "react";
 import "./TxNewsCard.css";
+import IconFont from "../IconFont";
 
 export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
+  console.log("tx", item);
   const [imageLoading, setImageLoading] = useState(true);
 
   // 响应式图片尺寸
@@ -19,7 +21,6 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
         backgroundColor: "white",
         height: "8.5rem",
         padding: 16,
-        borderRadius: 8,
         boxShadow:
           "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px",
         ...style,
@@ -112,12 +113,24 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
             style={{ marginTop: ".5rem" }}>
             <Flex gap={16}>
               {tab === "hotSpot" && (
-                <MetaItem icon="🔥" value={item.extra_content?.hot} />
+                <MetaItem
+                  icon="#icon-dianzan"
+                  value={item.extra_content?.hot}
+                />
               )}
-              <MetaItem icon="👍" value={item.extra_content?.likes} />
-              <MetaItem icon="💬" value={item.extra_content?.comment_count} />
+              <MetaItem
+                icon="#icon-shoucang"
+                value={item.extra_content?.likes}
+              />
+              <MetaItem
+                icon="#icon-pinglun"
+                value={item.extra_content?.comment_count}
+              />
               {tab === "hotSpot" && (
-                <MetaItem icon="↗️" value={item.extra_content?.share_count} />
+                <MetaItem
+                  icon="#icon-zhuanfa"
+                  value={item.extra_content?.share_count}
+                />
               )}
             </Flex>
 
@@ -137,7 +150,12 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
 // 辅助组件 - 元信息项
 const MetaItem = ({ icon, value }) => (
   <Flex gap={4} align="center">
-    <span>{icon}</span>
+    <IconFont
+      icon={icon}
+      width={"1.5rem"}
+      height={"1.5rem"}
+      viewBox={"0 0 100 100"}
+    />
     <Text type="secondary" style={{ fontSize: 12 }}>
       {value || 0}
     </Text>

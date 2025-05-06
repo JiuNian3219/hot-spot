@@ -1,8 +1,9 @@
 import { Flex } from "antd";
 import { LABEL } from "./WeiBoData";
+import { getOrderIcon } from "../Common/commonData";
 import "./WeiBoCard.css";
 
-export function WeiBoCard({ item = {}, style = {} }) {
+export function WeiBoCard({ item = {}, style = {}, top = false }) {
   return (
     <a href={item.url} className="weibo-card-link">
       <Flex
@@ -12,7 +13,7 @@ export function WeiBoCard({ item = {}, style = {} }) {
         style={style}>
         {/* 左侧内容区 */}
         <Flex justify="start" align="center" gap="middle" flex={9}>
-          <div className="order-badge">{item.order}</div>
+          <div className="order-badge">{getOrderIcon(item.order, top)}</div>
           <div className="title" title={item.title}>
             {item.title}
           </div>

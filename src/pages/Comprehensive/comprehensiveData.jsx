@@ -14,7 +14,18 @@ import { ThirtySixKr } from "@/component/ThirtysixKr";
 import FXBaoGao from "@/component/FXBaoGao";
 import { DCDi } from "@/component/DCDi";
 import { XFZuo } from "@/component/XFZuo";
-import { fxbaogao, qqnews, weibo } from "@/servers/crawler";
+import {
+  fxbaogao,
+  qqnews,
+  weibo,
+  tieba,
+  douyin,
+  sspai,
+  thepaper,
+  zhihu,
+  dongchedi,
+  ithome,
+} from "@/servers/crawler";
 const PAGE_SIZE = 10;
 
 const items = [
@@ -206,25 +217,25 @@ const getComponentByTab = (tab, initData) => {
     case SITES.xlWeiBo:
       return <WeiBo initData={initData} />;
     case SITES.zh:
-      return <ZhiHu />;
+      return <ZhiHu initData={initData} />;
     case SITES.itZhiJia:
-      return <ITHome />;
+      return <ITHome initData={initData} />;
     case SITES.txXinWen:
       return <TxNews initData={initData} />;
     case SITES.bdTieBa:
-      return <BdTieBa />;
+      return <BdTieBa initData={initData} />;
     case SITES.dy:
-      return <Dy />;
+      return <Dy initData={initData} />;
     case SITES.ssPai:
-      return <SSPai />;
+      return <SSPai initData={initData} />;
     case SITES.ppXinWen:
-      return <PPXinWen />;
+      return <PPXinWen initData={initData} />;
     case SITES["36kr"]:
       return <ThirtySixKr />;
     case SITES.fxBaoGao:
       return <FXBaoGao initHotRankings={initData.initHotData.items} />;
     case SITES.dcDi:
-      return <DCDi />;
+      return <DCDi initHotRankings={initData.initHotData.items} />;
     case SITES.xfZuo:
       return <XFZuo />;
     default:
@@ -247,28 +258,42 @@ const getInitHotDataByTab = async (tab) => {
         hotRankingsTop: await weibo.getTop(),
       };
     case SITES.zh:
-      return <ZhiHu />;
+      return {
+        initHotData: await zhihu.getHotPage(1, PAGE_SIZE),
+      };
     case SITES.itZhiJia:
-      return <ITHome />;
+      return {
+        initHotData: await ithome.getLatestPage(1, PAGE_SIZE),
+      };
     case SITES.txXinWen:
       return {
         initHotData: await qqnews.getHotPage(1, PAGE_SIZE),
         hotRankingsTop: await qqnews.getTop(),
       };
     case SITES.bdTieBa:
-      return <BdTieBa />;
+      return {
+        initHotData: await tieba.getHotPage(1, PAGE_SIZE),
+      };
     case SITES.dy:
-      return <Dy />;
+      return {
+        initHotData: await douyin.getHotPage(1, PAGE_SIZE),
+      };
     case SITES.ssPai:
-      return <SSPai />;
+      return {
+        initHotData: await sspai.getRecommendPage(1, PAGE_SIZE),
+      };
     case SITES.ppXinWen:
-      return <PPXinWen />;
+      return {
+        initHotData: await thepaper.getHotPage(1, PAGE_SIZE),
+      };
     case SITES["36kr"]:
       return <ThirtySixKr />;
     case SITES.fxBaoGao:
       return { initHotData: { items: await fxbaogao.getDaily() } };
     case SITES.dcDi:
-      return <DCDi />;
+      return {
+        initHotData: { items: await dongchedi.getHot() },
+      };
     case SITES.xfZuo:
       return <XFZuo />;
     default:

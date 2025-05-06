@@ -1,3 +1,4 @@
+import IconFont from "@/component/IconFont";
 const SITES = Object.freeze({
   allSite: "allSite", // 全站
   fxBaoGao: "fxBaoGao", // 发现报告
@@ -40,6 +41,9 @@ const SITES_URL = Object.freeze({
   }, //36氪
 });
 
+// 通常页数大小
+const PAGE_SIZE = 10;
+
 /**
  * 原地按order字段排序（升序）
  * @param {Array} data - 要排序的数组
@@ -54,4 +58,21 @@ function sortByOrder(data) {
     return orderA - orderB;
   });
 }
-export { SITES, SITES_URL, sortByOrder };
+
+/**
+ * 将前三名和置顶换成图标
+ * @param {string} order -排名前三名换图标
+ * @param {boolean} top 是否是置顶
+ * @returns number or icon
+ */
+const getOrderIcon = (order, top) => {
+  if (top) return <IconFont icon={"#icon-zhiding"} />;
+
+  const ORDER = {
+    1: <IconFont icon={"#icon-tongyong-di"} className={"icon-tongyong-di"} />,
+    2: <IconFont icon={"#icon-tongyong-di1"} className={"icon-tongyong-di1"} />,
+    3: <IconFont icon={"#icon-tongyong-di2"} className={"icon-tongyong-di2"} />,
+  };
+  return ORDER[order] ?? order;
+};
+export { SITES, SITES_URL, PAGE_SIZE, sortByOrder, getOrderIcon };

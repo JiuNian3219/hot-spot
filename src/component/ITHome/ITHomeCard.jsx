@@ -1,72 +1,83 @@
-import { Flex } from "antd";
-
-// TODO 时间和评论数icon
+import { Flex, Typography } from "antd";
+import { ClockCircleOutlined, MessageOutlined } from "@ant-design/icons";
 export function ITHomeCard({ item = {}, style = {} }) {
+  const { Text } = Typography;
+
   return (
     <Flex
       style={{
         backgroundColor: "white",
         boxShadow:
           "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px",
+        borderRadius: "8px",
+        overflow: "hidden",
         ...style,
-      }}>
-      <a href={item.url}>
-        <div>
-          <div
-            style={{
-              display: "none", // 使用 display: none 来隐藏
-              md: {
-                // 媒体查询，当屏幕宽度大于 768px 时显示
-                display: "block",
-              },
-            }}>
-            <img src={item.photo_url} alt="图片" />
-          </div>
-          <div
-            style={{
-              display: "block", // 默认显示
-              md: {
-                // 媒体查询，当屏幕宽度大于 768px 时隐藏
-                display: "none",
-              },
-            }}>
-            <img src={item.photo_url} alt="图片" />
-          </div>
-        </div>
+      }}
+      gap={16}>
+      {/* Image section - responsive display */}
+      <a href={item.url} style={{ flexShrink: 0 }}>
+        <img
+          src={item.extra_content?.photo_url}
+          alt={item.title}
+          style={{
+            display: "none",
+            width: "120px",
+            height: "80px",
+            objectFit: "cover",
+            "@media (min-width: 768px)": {
+              display: "block",
+            },
+          }}
+        />
+        <img
+          src={item.extra_content?.photo_url}
+          alt={item.title}
+          style={{
+            display: "block",
+            width: "100%",
+            height: "auto",
+            maxHeight: "160px",
+            objectFit: "cover",
+            "@media (min-width: 768px)": {
+              display: "none",
+            },
+          }}
+        />
       </a>
-      <Flex flex={12}>
-        <Flex flex={3} vertical={true}>
-          <a href={item.url} title={item.title}>
-            <div
-              style={{
-                display: "none", // 使用 display: none 来隐藏
-                md: {
-                  // 媒体查询，当屏幕宽度大于 768px 时显示
-                  display: "block",
-                },
-              }}>
-              <h2>{item.title}标题</h2>
-            </div>
-            <div
-              style={{
-                display: "block", // 默认显示
-                md: {
-                  // 媒体查询，当屏幕宽度大于 768px 时隐藏
-                  display: "none",
-                },
-              }}>
-              <h2 style={{ margin: "0" }}>{item.title}标题</h2>
-            </div>
-          </a>
-          <Flex flex={1}>
-            <div>
-              {/* <img src="" alt="图片" /> */}
-              <span>{item.created_at}创建时间</span>
-            </div>
-            <div>
-              {/* <img src="" alt="图片" /> */}
-              <span>{item.comment_count}评论数</span>
-            </div>
+
+      {/* Content section */}
+      <Flex vertical flex={1} style={{ padding: "12px 12px 12px 0" }}>
+        {/* Title - responsive styling */}
+        <a href={item.url} style={{ textDecoration: "none", color: "inherit" }}>
+          <h2
+            style={{
+              margin: 0,
+              fontSize: "16px",
+              lineHeight: 1.4,
+              fontWeight: 500,
+              marginBottom: "8px",
+              "@media (min-width: 768px)": {
+                fontSize: "18px",
+                marginBottom: "12px",
+              },
+            }}>
+            {item.title}
+          </h2>
+        </a>
+
+        {/* Meta information */}
+        <Flex gap={16} style={{ fontSize: "12px", color: "#666" }}>
+          <Flex align="center" gap={4}>
+            <ClockCircleOutlined style={{ marginRight: 4 }} />
+            <Text type="secondary" style={{ fontSize: 12 }}>
+              {item.extra_content?.created_at}
+            </Text>
+          </Flex>
+          <Flex align="center" gap={4}>
+            <MessageOutlined style={{ color: "#666", fontSize: 14 }} />
+            <Text type="secondary" style={{ fontSize: 12 }}>
+              {item.extra_content?.comment_count}
+            </Text>
           </Flex>
         </Flex>
       </Flex>

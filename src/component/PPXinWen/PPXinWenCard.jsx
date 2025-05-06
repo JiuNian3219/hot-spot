@@ -1,6 +1,7 @@
 import { Flex } from "antd";
 
 export function PPXinWenCard({ item = {}, style = {} }) {
+  console.log(item);
   return (
     <Flex
       style={{
@@ -20,7 +21,11 @@ export function PPXinWenCard({ item = {}, style = {} }) {
                   display: "block",
                 },
               }}>
-              <img src={item.imageUrl} alt="图片" />
+              <img
+                src={item.extra_content.photo_url}
+                target="_blank"
+                alt="图片"
+              />
             </div>
             <div
               style={{
@@ -30,7 +35,11 @@ export function PPXinWenCard({ item = {}, style = {} }) {
                   display: "none",
                 },
               }}>
-              <img src={item.imageUrl} alt="图片" />
+              <img
+                target="_blank"
+                src={item.extra_content.photo_url}
+                alt="图片"
+              />
             </div>
             <img src={item.icon_url} style={{ position: "absolute" }} />
           </div>
@@ -58,33 +67,23 @@ export function PPXinWenCard({ item = {}, style = {} }) {
               <h2 style={{ margin: "0" }}>{item.title}标题</h2>
             </div>
           </a>
-          <div
-            style={{
-              display: "block", // 默认显示
-              md: {
-                // 媒体查询，当屏幕宽度大于 768px 时隐藏
-                display: "none",
-              },
-            }}>
-            <p style={{ margin: 0 }}>{item.intro}内容</p>
-          </div>
           <Flex flex={1} justify="space-between">
             <Flex>
               {/* // TODO 需要更正 */}
               <div>
-                <span>时间{item.created_at}</span>
+                <span>{item.extra_content.created_at}</span>
                 <span> · </span>
               </div>
               <div>
-                <span>点赞{item.likes}</span>
+                <span>{item.extra_content.likes}</span>
                 <span> · </span>
               </div>
               <div>
-                <span>评论{item.comment_count}</span>
+                <span>{item.extra_content.comment_count}</span>
               </div>
             </Flex>
             <Flex style={{ overflow: "hidden", width: "5rem" }}>
-              {item?.keywords?.map((k) => {
+              {item.extra_content.keywords?.map((k) => {
                 <a key={k + "keywords"} href={k.url} target="_blank">
                   <div>
                     <span>#</span>

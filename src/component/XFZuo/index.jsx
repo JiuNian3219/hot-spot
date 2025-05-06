@@ -51,7 +51,9 @@ export function XFZuo() {
             <div key={tab + i}>
               <XFZuoCard
                 style={{
-                  borderRadius: `${i === data.length && "0 0 0.3rem 0.3rem"}`,
+                  borderRadius: `${
+                    i === data.length - 1 && "0 0 0.3rem 0.3rem"
+                  }`,
                 }}
               />
               <Divider style={{ margin: "0" }} />

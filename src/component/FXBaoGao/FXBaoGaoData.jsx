@@ -21,4 +21,5 @@ const TABS = Object.freeze({
   theMonth: "theMonth",
 });
 
-export { items, TABS };
+const PAGE_SIZE = 10;
+export { items, TABS, PAGE_SIZE };

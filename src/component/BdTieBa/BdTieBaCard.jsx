@@ -1,6 +1,20 @@
-import { Flex } from "antd";
+import { Flex, Image } from "antd";
+import React from "react";
+import { useState } from "react";
 
 export function BdTieBaCard({ item = {}, style = {} }) {
+  console.log(item);
+  const [imageLoading, setImageLoading] = useState(true);
+  // 响应式样式
+  const desktopOnly = {
+    display: "block",
+    "@media (maxWidth: 768px)": { display: "none" },
+  };
+  const mobileOnly = {
+    display: "none",
+    "@media (maxWidth: 768px)": { display: "block" },
+  };
+
   return (
     <Flex
       style={{
@@ -9,73 +23,38 @@ export function BdTieBaCard({ item = {}, style = {} }) {
           "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px",
         ...style,
       }}>
-      <div
-        style={{
-          flex: "1",
-        }}>
-        order
-      </div>
-      <Flex flex={12}>
-        <a href={item.link}>
-          <div>
-            <div
-              style={{
-                display: "none", // 使用 display: none 来隐藏
-                md: {
-                  // 媒体查询，当屏幕宽度大于 768px 时显示
-                  display: "block",
-                },
-              }}>
-              <img src={item.imageUrl} alt="图片" />
-            </div>
-            <div
-              style={{
-                display: "block", // 默认显示
-                md: {
-                  // 媒体查询，当屏幕宽度大于 768px 时隐藏
-                  display: "none",
-                },
-              }}>
-              <img src={item.imageUrl} alt="图片" />
-            </div>
-          </div>
+      <div style={{ flex: 1 }}>order</div>
+      <Flex flex={16}>
+        <a href={item.url}>
+          {/* {item.extra_content.photo_url}
+          {item.extra_content.intro} */}
+          <img
+            src="http://tiebapic.baidu.com/forum/whfpf%3D84%2C88%2C40%3Bq%3D90/sign=ac3f9bc8d72397ddd62ccb443fbf8a83/574e9258d109b3de558546478abf6c81800a4ce3.jpg?tbpicau=2025-05-17-05_9770cbc34bc6ed35bcf0d14f191bba42"
+            referrer="no-referrer"
+            alt="图片"
+            style={{
+              marginRight: "1rem",
+              display: imageLoading ? "none" : "block",
+            }}
+            onLoad={() => setImageLoading(false)}
+            onError={() => setImageLoading(false)}
+          />
         </a>
-        <Flex flex={3} vertical={true}>
-          <a href={item.link} title={item.title}>
-            <div
-              style={{
-                display: "none", // 使用 display: none 来隐藏
-                md: {
-                  // 媒体查询，当屏幕宽度大于 768px 时显示
-                  display: "block",
-                },
-              }}>
-              <h2>{item.title}标题</h2>
-            </div>
-            <div
-              style={{
-                display: "block", // 默认显示
-                md: {
-                  // 媒体查询，当屏幕宽度大于 768px 时隐藏
-                  display: "none",
-                },
-              }}>
-              <h2 style={{ margin: "0" }}>{item.title}标题</h2>
-            </div>
+        <Flex flex={8} vertical>
+          <a href={item.url} title={item.title}>
+            <h2 style={{ ...desktopOnly, margin: 0 }}>{item.title}</h2>
+            <h2 style={{ ...mobileOnly, margin: 0 }}>{item.title}</h2>
           </a>
           <div
             style={{
-              display: "block", // 默认显示
-              md: {
-                // 媒体查询，当屏幕宽度大于 768px 时隐藏
-                display: "none",
-              },
+              margin: 0,
+              textOverflow: "ellipsis",
             }}>
-            <p style={{ margin: 0 }}>{item.intro}内容</p>
+            {item.extra_content.intro}
           </div>
         </Flex>
-        <Flex vertical={true}>
-          <span>{item.hot}</span>
+        <Flex vertical>
+          <span>{item.extra_content.hot}</span>
           <span>热度</span>
         </Flex>
       </Flex>
