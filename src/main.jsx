@@ -9,11 +9,11 @@ import MessageStore from "./store/modules/messageStore";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <RouterProvider router={routers}>
-      {/* <Provider store={store}> */}
-      {/* <MessageStore /> */}
-      <Root />
-      {/* </Provider> */}
-    </RouterProvider>
+    <Provider store={store}>
+      <RouterProvider router={routers}>
+        {/* <MessageStore /> */}
+        <Root />
+      </RouterProvider>
+    </Provider>
   </StrictMode>
 );

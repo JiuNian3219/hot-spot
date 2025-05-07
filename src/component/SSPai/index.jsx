@@ -77,10 +77,11 @@ export function SSPai({ initData }) {
       if (newData) {
         setHotRankings((prev) => prev.concat(newData?.items));
       }
+      pageTotal.current = newData.total;
     } catch (error) {
       const errorMessage = {
-        [TABS.recommend]: "加载推荐信息获取失败",
-        [TABS.hottest]: "加载最热信息获取失败",
+        [TABS.recommend]: "推荐信息加载失败",
+        [TABS.hottest]: "最热信息加载失败",
       }[tab];
       messageApi.error(errorMessage);
     }

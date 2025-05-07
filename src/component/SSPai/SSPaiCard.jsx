@@ -4,6 +4,7 @@ import {
   LikeOutlined,
   MessageOutlined,
 } from "@ant-design/icons";
+import { formatNumberToWan } from "../Common/commonData";
 
 const { Text, Title } = Typography;
 
@@ -131,13 +132,13 @@ export function SSPaiCard({ item = {}, style = {} }) {
             <Flex align="center" gap={4}>
               <LikeOutlined style={{ color: "#666", fontSize: 14 }} />
               <Text type="secondary" style={{ fontSize: 12 }}>
-                {item.extra_content.likes}
+                {formatNumberToWan(item.extra_content.likes)}
               </Text>
             </Flex>
             <Flex align="center" gap={4}>
               <MessageOutlined style={{ color: "#666", fontSize: 14 }} />
               <Text type="secondary" style={{ fontSize: 12 }}>
-                {item.extra_content.comment_count}
+                {formatNumberToWan(item.extra_content.comment_count)}
               </Text>
             </Flex>
           </Flex>

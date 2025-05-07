@@ -1,8 +1,15 @@
 import { configureStore } from "@reduxjs/toolkit";
 import messageStore from "./modules/messageStore";
+import userSettingReducer from "./modules/userSettingStore";
 
 const store = configureStore({
-  reducer: {},
+  reducer: {
+    userSetting: userSettingReducer,
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: false,
+    }),
 });
 
 store.message = messageStore.message;

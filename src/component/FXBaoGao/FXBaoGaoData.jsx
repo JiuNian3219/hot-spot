@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { processImageUrl } from "../Common/commonData";
 
 const items = [
   {
@@ -21,5 +21,24 @@ const TABS = Object.freeze({
   theMonth: "theMonth",
 });
 
+// 获取发现报告icon
+const formatOrderToIcon = {
+  1: processImageUrl(
+    "https://static.fxbaogao.com/pub/static/1647239519102.png"
+  ),
+  2: processImageUrl(
+    "https://static.fxbaogao.com/pub/static/1647239562568.png"
+  ),
+  3: processImageUrl(
+    "https://static.fxbaogao.com/pub/static/1647239592800.png"
+  ),
+  4: processImageUrl(
+    "https://static.fxbaogao.com/pub/static/1647239596003.png"
+  ),
+  5: processImageUrl(
+    "https://static.fxbaogao.com/pub/static/1647239598546.png"
+  ),
+};
+
 const PAGE_SIZE = 10;
-export { items, TABS, PAGE_SIZE };
+export { items, TABS, PAGE_SIZE, formatOrderToIcon };

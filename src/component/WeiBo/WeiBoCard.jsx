@@ -2,6 +2,7 @@ import { Flex } from "antd";
 import { LABEL } from "./WeiBoData";
 import { getOrderIcon } from "../Common/commonData";
 import "./WeiBoCard.css";
+import { formatNumberToWan } from "../Common/commonData";
 
 export function WeiBoCard({ item = {}, style = {}, top = false }) {
   return (
@@ -27,7 +28,7 @@ export function WeiBoCard({ item = {}, style = {}, top = false }) {
         {/* 右侧热度区 */}
         {item.extra_content?.hot && (
           <Flex flex={1.5} className="hot-value">
-            <span>热度值: {item.extra_content?.hot}</span>
+            <span>热度值: {formatNumberToWan(item.extra_content?.hot)}</span>
           </Flex>
         )}
       </Flex>

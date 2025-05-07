@@ -3,7 +3,7 @@ import { Divider, Flex, message, Skeleton, Tabs } from "antd";
 import { useEffect, useRef, useState } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { SITES_URL, sortByOrder } from "../Common/commonData";
-import { items, PAGE_SIZE, TABS } from "./TxNesData";
+import { items, PAGE_SIZE, TABS } from "./TxNewsData";
 import { TxNewsCard } from "./TxNewsCard";
 
 export function TxNews({ initData }) {
@@ -101,7 +101,7 @@ export function TxNews({ initData }) {
       />
       {tab === "hotSpot" && (
         <>
-          <TxNewsCard tab={tab} item={initData.hotRankingsTop[0]} />
+          <TxNewsCard tab={tab} item={initData?.hotRankingsTop[0]} />
           <Divider style={{ margin: "0" }} />
         </>
       )}

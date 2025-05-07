@@ -1,26 +1,93 @@
-import { Tabs, Flex, Divider, List, Skeleton } from "antd";
-import { useState } from "react";
-import { items } from "./XFZuoData";
+import { Tabs, Flex, Divider, List, Skeleton, message } from "antd";
+import { useState, useRef, useEffect } from "react";
+import { items, TABS } from "./XFZuoData";
 import { XFZuoCard } from "./XFZuoCard";
-import { SITES_URL } from "../Common/commonData";
+import { SITES_URL, sortByOrder } from "../Common/commonData";
 import InfiniteScroll from "react-infinite-scroll-component";
+import { xfz } from "@/servers/crawler";
+import { PAGE_SIZE } from "../Common/commonData";
 
-// TODO 根据不同的tab处理不同的数据传入card展示
-export function XFZuo() {
+export function XFZuo({ initData }) {
+  const [messageApi, contextHolder] = message.useMessage();
   const [tab, setTab] = useState("hotSpot");
   const onChange = (key) => {
     setTab(key);
   };
-  const [data, setData] = useState(Array.from({ length: 20 }));
+  const page = useRef(1);
+  const pageTotal = useRef(initData.initHotData.total);
+  const [hotRankings, setHotRankings] = useState(
+    sortByOrder(initData.initHotData.items) || []
+  );
 
-  const fetchMoreData = () => {
-    setTimeout(() => {
-      setData(data.concat(Array.from({ length: 20 })));
-    }, 1500);
+  useEffect(() => {
+    let isMounted = true;
+
+    const fetchData = async () => {
+      try {
+        let newData;
+        page.current = 1;
+        if (tab === TABS.hotSpot) {
+          newData = await xfz.getHotPage(page.current, PAGE_SIZE);
+        } else if (tab === TABS.news) {
+          newData = await xfz.getLatestPage(page.current, PAGE_SIZE);
+        }
+        pageTotal.current = newData.total;
+        sortByOrder(newData?.items);
+        // 阻止相同渲染
+        if (
+          newData?.items === hotRankings.slice(-PAGE_SIZE, hotRankings.length)
+        )
+          return;
+        if (isMounted && newData) {
+          setHotRankings(newData?.items || []);
+        }
+        console.log("newDAta", tab, newData);
+      } catch (error) {
+        console.log(error);
+        if (isMounted) {
+          const errorMessage = {
+            [TABS.hotSpot]: "热点信息获取失败",
+            [TABS.news]: "最新资讯获取失败",
+          }[tab];
+          messageApi.error(errorMessage);
+        }
+      }
+    };
+    fetchData();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [tab, messageApi]);
+
+  const fetchMoreData = async () => {
+    try {
+      let newData;
+      page.current += 1;
+      if (tab === TABS.hotSpot) {
+        newData = await xfz.getHotPage(page.current, PAGE_SIZE);
+      } else if (tab === TABS.news) {
+        newData = await xfz.getLatestPage(page.current, PAGE_SIZE);
+      }
+      sortByOrder(newData.items);
+      // 阻止相同渲染
+      if (newData?.items === hotRankings.slice(-PAGE_SIZE, hotRankings.length))
+        return;
+      if (newData) {
+        setHotRankings((prev) => prev.concat(newData?.items));
+      }
+    } catch (error) {
+      const errorMessage = {
+        [TABS.hotSpot]: "热点信息加载失败",
+        [TABS.news]: "最新资讯加载失败",
+      }[tab];
+      messageApi.error(errorMessage);
+    }
   };
 
   return (
     <div>
+      {contextHolder}
       <Divider style={{ margin: "0" }} />
       <Tabs
         defaultActiveKey="hotSpot"
@@ -36,9 +103,9 @@ export function XFZuo() {
         }}
       />
       <InfiniteScroll
-        dataLength={data.length}
-        next={() => fetchMoreData()}
-        hasMore={data.length < 100}
+        dataLength={hotRankings.length}
+        next={fetchMoreData}
+        hasMore={hotRankings.length < pageTotal.current}
         loader={<Skeleton avatar paragraph={{ rows: 1 }} active />}
         endMessage={
           <a target="_blank" href={SITES_URL.xfZuo}>
@@ -47,12 +114,13 @@ export function XFZuo() {
         }
         scrollableTarget="scrollableDiv">
         <Flex vertical={true}>
-          {data.map((_, i) => (
+          {hotRankings.map((v, i) => (
             <div key={tab + i}>
               <XFZuoCard
+                item={v}
                 style={{
                   borderRadius: `${
-                    i === data.length - 1 && "0 0 0.3rem 0.3rem"
+                    i === hotRankings.length - 1 && "0 0 0.3rem 0.3rem"
                   }`,
                 }}
               />

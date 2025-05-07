@@ -25,23 +25,25 @@ import {
   zhihu,
   dongchedi,
   ithome,
+  xfz,
+  kr36,
 } from "@/servers/crawler";
 const PAGE_SIZE = 10;
 
 const items = [
-  {
-    key: SITES.allSite,
-    label: <Link to={`/comprehensive?tab=${SITES.allSite}`}>全站</Link>,
-    icon: (
-      <IconFont
-        icon={"#icon-S"}
-        className={"icon-S"}
-        width={"1.5rem"}
-        height={"1.5rem"}
-        viewBox={"-20 -25 100 100"}
-      />
-    ),
-  },
+  // {
+  //   key: SITES.allSite,
+  //   label: <Link to={`/comprehensive?tab=${SITES.allSite}`}>全站</Link>,
+  //   icon: (
+  //     <IconFont
+  //       icon={"#icon-S"}
+  //       className={"icon-S"}
+  //       width={"1.5rem"}
+  //       height={"1.5rem"}
+  //       viewBox={"-20 -25 100 100"}
+  //     />
+  //   ),
+  // },
   {
     key: SITES.fxBaoGao,
     label: <Link to={`/comprehensive?tab=${SITES.fxBaoGao}`}>发现报告</Link>,
@@ -212,8 +214,8 @@ const items = [
  */
 const getComponentByTab = (tab, initData) => {
   switch (tab) {
-    case SITES.allSite:
-      return <AllSite />;
+    // case SITES.allSite:
+    //   return <AllSite />;
     case SITES.xlWeiBo:
       return <WeiBo initData={initData} />;
     case SITES.zh:
@@ -231,15 +233,16 @@ const getComponentByTab = (tab, initData) => {
     case SITES.ppXinWen:
       return <PPXinWen initData={initData} />;
     case SITES["36kr"]:
-      return <ThirtySixKr />;
+      return <ThirtySixKr initData={initData} />;
     case SITES.fxBaoGao:
       return <FXBaoGao initHotRankings={initData.initHotData.items} />;
     case SITES.dcDi:
       return <DCDi initHotRankings={initData.initHotData.items} />;
     case SITES.xfZuo:
-      return <XFZuo />;
+      return <XFZuo initData={initData} />;
     default:
-      return <AllSite />;
+      return <WeiBo initData={initData} />;
+    // return <AllSite />;
   }
 };
 
@@ -250,8 +253,8 @@ const getComponentByTab = (tab, initData) => {
  */
 const getInitHotDataByTab = async (tab) => {
   switch (tab) {
-    case SITES.allSite:
-      return [];
+    // case SITES.allSite:
+    //   return [];
     case SITES.xlWeiBo:
       return {
         initHotData: { items: await weibo.getHot() },
@@ -287,7 +290,9 @@ const getInitHotDataByTab = async (tab) => {
         initHotData: await thepaper.getHotPage(1, PAGE_SIZE),
       };
     case SITES["36kr"]:
-      return <ThirtySixKr />;
+      return {
+        initHotData: await kr36.getFlashPage(1, PAGE_SIZE),
+      };
     case SITES.fxBaoGao:
       return { initHotData: { items: await fxbaogao.getDaily() } };
     case SITES.dcDi:
@@ -295,7 +300,9 @@ const getInitHotDataByTab = async (tab) => {
         initHotData: { items: await dongchedi.getHot() },
       };
     case SITES.xfZuo:
-      return <XFZuo />;
+      return {
+        initHotData: await xfz.getHotPage(1, PAGE_SIZE),
+      };
     default:
       return {};
   }

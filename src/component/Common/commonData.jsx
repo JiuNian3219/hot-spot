@@ -75,4 +75,48 @@ const getOrderIcon = (order, top) => {
   };
   return ORDER[order] ?? order;
 };
-export { SITES, SITES_URL, PAGE_SIZE, sortByOrder, getOrderIcon };
+
+/**
+ * 代理突破图片防盗链封锁
+ * @param {string} url
+ * @returns {string} 封装后的url通过代理访问
+ */
+const processImageUrl = (url) => {
+  return "https://images.weserv.nl/?url=" + url;
+};
+
+/**
+ * 安全的除法,保留指定小数
+ * @param {number} a 被除数
+ * @param {number} b  除数
+ * @param {number} decimals 保留位数
+ * @returns 运算后
+ */
+function safeDivide(a, b, decimals = 1) {
+  if (b === 0) return NaN; // 或返回0/Infinity/其他默认值
+  const factor = 10 ** decimals;
+  return Math.round((a / b) * factor) / factor;
+}
+
+/**
+ * 处理number数据转成万为单位
+ * @param {string} number 处理的数据
+ * @returns 处理后的string
+ */
+const formatNumberToWan = (number) => {
+  const unit = 10 * 1000;
+  let result = number;
+  if (Number(number) > unit) {
+    result = String(safeDivide(Number(number), unit)) + "万";
+  }
+  return result;
+};
+export {
+  SITES,
+  SITES_URL,
+  PAGE_SIZE,
+  sortByOrder,
+  getOrderIcon,
+  processImageUrl,
+  formatNumberToWan,
+};

@@ -6,9 +6,9 @@ import InfiniteScroll from "react-infinite-scroll-component";
 import { SITES_URL, sortByOrder } from "../Common/commonData";
 
 export function WeiBo({ initData }) {
-  const hotRankings = useRef(sortByOrder(initData.initHotData.items));
+  const hotRankings = useRef(sortByOrder(initData.initHotData?.items) || []);
   const [showHotRankings, setShowHotRankings] = useState(
-    hotRankings.current.slice(0, PAGE_SIZE)
+    hotRankings.current?.slice(0, PAGE_SIZE)
   );
 
   const loaderMoreData = () => {
@@ -25,7 +25,9 @@ export function WeiBo({ initData }) {
   return (
     <div>
       <WeiBoCard
-        item={initData.hotRankingsTop[0]}
+        item={
+          Array.isArray(initData.hotRankingsTop) && initData.hotRankingsTop[0]
+        }
         style={{
           borderRadius: "0.3rem 0.3rem 0 0",
         }}

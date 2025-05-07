@@ -14,33 +14,25 @@
   box-shadow: var(--shadow-hover);
 }
 
-.report-title {
-  margin: 0 !important;
+.report-link:link .report-title {
+  margin: 0;
   font-size: 1rem !important;
   font-weight: 600;
-  color: #262626;
+  color: #262626 !important;
   transition: all 0.2s;
   display: inline-block;
 }
 
-/* 悬停状态 */
-.report-link:hover .report-title {
-  color: #1890ff;
-}
-
 /* 访问后状态 */
 .report-link:visited .report-title {
+  will-change: color; /* 触发GPU加速 */
+  backface-visibility: hidden;
   color: #8c8c8c !important;
 }
 
-.order-badge {
-  min-width: 32px;
-  height: 32px;
-  background-color: #f0f7ff;
-  border-radius: 50%;
-  color: #1890ff;
-  font-weight: 600px;
-  flex-shrink: 0;
+/* 悬停状态 */
+.report-link:hover .report-title {
+  color: #1890ff !important;
 }
 
 .author-link {

@@ -1,4 +1,7 @@
-import { Flex } from "antd";
+import { Flex, Image, Typography } from "antd";
+import { processImageUrl, formatNumberToWan } from "../Common/commonData";
+
+const { Text, Title } = Typography;
 
 export function PPXinWenCard({ item = {}, style = {} }) {
   console.log(item);
@@ -8,89 +11,94 @@ export function PPXinWenCard({ item = {}, style = {} }) {
         backgroundColor: "white",
         boxShadow:
           "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px",
+        borderRadius: 8,
+        padding: 12,
         ...style,
       }}>
-      <Flex flex={12}>
-        <a href={item.url}>
+      <Flex gap={12} style={{ width: "100%" }}>
+        {/* 图片部分 */}
+        <a href={item.url} style={{ flexShrink: 0 }}>
           <div style={{ position: "relative" }}>
-            <div
+            <Image
+              src={processImageUrl(item?.extra_content?.photo_url)}
               style={{
-                display: "none", // 使用 display: none 来隐藏
-                md: {
-                  // 媒体查询，当屏幕宽度大于 768px 时显示
-                  display: "block",
-                },
-              }}>
+                width: "100%",
+                height: "auto",
+                maxWidth: 186,
+                aspectRatio: "16/9",
+                borderRadius: 4,
+              }}
+              preview={false}
+              alt="新闻图片"
+            />
+            {item.icon_url && (
               <img
-                src={item.extra_content.photo_url}
-                target="_blank"
-                alt="图片"
+                src={item.icon_url}
+                style={{
+                  position: "absolute",
+                  bottom: 8,
+                  right: 8,
+                  width: 24,
+                  height: 24,
+                }}
+                alt="来源图标"
               />
-            </div>
-            <div
-              style={{
-                display: "block", // 默认显示
-                md: {
-                  // 媒体查询，当屏幕宽度大于 768px 时隐藏
-                  display: "none",
-                },
-              }}>
-              <img
-                target="_blank"
-                src={item.extra_content.photo_url}
-                alt="图片"
-              />
-            </div>
-            <img src={item.icon_url} style={{ position: "absolute" }} />
+            )}
           </div>
         </a>
-        <Flex flex={3} vertical={true}>
-          <a href={item.url} title={item.title}>
-            <div
+
+        {/* 内容部分 */}
+        <Flex justify="space-between" vertical style={{ flex: 1, minWidth: 0 }}>
+          {/* 标题 */}
+          <a href={item.url} style={{ textDecoration: "none" }}>
+            <Title
+              level={5}
+              ellipsis={{ rows: 2 }}
               style={{
-                display: "none", // 使用 display: none 来隐藏
-                md: {
-                  // 媒体查询，当屏幕宽度大于 768px 时显示
-                  display: "block",
-                },
+                margin: 0,
+                fontSize: "clamp(14px, 4vw, 16px)", // 响应式字体大小
               }}>
-              <h2>{item.title}标题</h2>
-            </div>
-            <div
-              style={{
-                display: "block", // 默认显示
-                md: {
-                  // 媒体查询，当屏幕宽度大于 768px 时隐藏
-                  display: "none",
-                },
-              }}>
-              <h2 style={{ margin: "0" }}>{item.title}标题</h2>
-            </div>
+              {item.title}
+            </Title>
           </a>
-          <Flex flex={1} justify="space-between">
-            <Flex>
-              {/* // TODO 需要更正 */}
-              <div>
-                <span>{item.extra_content.created_at}</span>
-                <span> · </span>
-              </div>
-              <div>
-                <span>{item.extra_content.likes}</span>
-                <span> · </span>
-              </div>
-              <div>
-                <span>{item.extra_content.comment_count}</span>
-              </div>
+
+          {/* 元信息 */}
+          <Flex
+            justify="space-between"
+            align="flex-end"
+            style={{ marginTop: 8 }}
+            wrap="wrap"
+            gap={8}>
+            {/* 日期和互动数据 */}
+            <Flex gap={8} style={{ color: "#666", fontSize: 12 }}>
+              <Text type="secondary">{item.extra_content.created_at}</Text>
+              <Text type="secondary">·</Text>
+              <Text type="secondary">
+                {formatNumberToWan(item.extra_content.likes)}点赞
+              </Text>
+              <Text type="secondary">·</Text>
+              <Text type="secondary">
+                {formatNumberToWan(item.extra_content.comment_count)}评论
+              </Text>
             </Flex>
-            <Flex style={{ overflow: "hidden", width: "5rem" }}>
-              {item.extra_content.keywords?.map((k) => {
-                <a key={k + "keywords"} href={k.url} target="_blank">
-                  <div>
-                    <span>#</span>
-                    <span>{k.name}</span>
-                  </div>
-                </a>;
-              })}
+
+            {/* 关键词标签 */}
+            <Flex gap={8} wrap="wrap" style={{ maxWidth: "100%" }}>
+              {item.extra_content.keywords?.map((k, i) => (
+                <a
+                  key={i + "keywords"}
+                  href={k.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    color: "#1677ff",
+                    fontSize: 12,
+                    textDecoration: "none",
+                    whiteSpace: "nowrap",
+                  }}>
+                  #{k.name}
+                </a>
+              ))}
             </Flex>
           </Flex>
         </Flex>

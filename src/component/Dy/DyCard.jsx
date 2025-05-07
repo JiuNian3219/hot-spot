@@ -1,4 +1,5 @@
 import { Flex, Typography } from "antd";
+import { formatNumberToWan } from "../Common/commonData";
 
 const { Text, Title } = Typography;
 
@@ -91,7 +92,7 @@ export function DyCard({ item = {}, style = {} }) {
           {/* 热度 */}
           <Flex vertical align="start" justify="center">
             <Text strong style={{ color: "#ff4d4f", fontSize: 16 }}>
-              {item.extra_content.hot}
+              {formatNumberToWan(item.extra_content.hot)}
               <Text type="secondary" style={{ fontSize: 16, width: "5rem" }}>
                 热度
               </Text>

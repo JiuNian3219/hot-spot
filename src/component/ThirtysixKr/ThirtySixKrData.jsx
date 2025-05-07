@@ -1,4 +1,7 @@
-import { Link } from "react-router";
+import { kr36 } from "@/servers/crawler";
+import { PAGE_SIZE } from "../Common/commonData";
+import { TSKrNewsFlashesCard } from "./TSKrNewsFlashesCard";
+import { ThirtySixKrCard } from "./ThirtySixKrCard";
 
 const items = [
   {
@@ -23,4 +26,107 @@ const items = [
   },
 ];
 
-export { items };
+const TABS = Object.freeze({
+  newsFlashes: "newsFlashes",
+  webNews: "webNews",
+  hotRenQi: "hotRenQi",
+  hotZongHe: "hotZongHe",
+  hotShouCang: "hotShouCang",
+});
+
+/**
+ * 根据tab, page返回初始分页数据
+ * @param {String} tab
+ * @param {number} page
+ * @returns {Object} 分页数据
+ */
+const getHotDataByTab = async (page, tab) => {
+  switch (tab) {
+    case TABS.newsFlashes:
+      return await kr36.getFlashPage(page, PAGE_SIZE);
+    case TABS.hotRenQi:
+      return await kr36.getHotPage(page, PAGE_SIZE);
+    case TABS.hotShouCang:
+      return await kr36.getBookmarkPage(page, PAGE_SIZE);
+    case TABS.hotZongHe:
+      return await kr36.getZonghePage(page, PAGE_SIZE);
+    case TABS.webNews:
+      return await kr36.getLatestPage(page, PAGE_SIZE);
+  }
+};
+
+const initErrorMessage = {
+  [TABS.hotRenQi]: "人气榜信息获取失败",
+  [TABS.hotShouCang]: "收藏榜信息获取失败",
+  [TABS.hotZongHe]: "综合榜信息获取失败",
+  [TABS.newsFlashes]: "快讯信息获取失败",
+  [TABS.webNews]: "最新资讯信息获取失败",
+};
+
+const loaderErrorMessage = {
+  [TABS.hotRenQi]: "人气榜信息加载失败",
+  [TABS.hotShouCang]: "收藏榜信息加载失败",
+  [TABS.hotZongHe]: "综合榜信息加载失败",
+  [TABS.newsFlashes]: "快讯信息加载失败",
+  [TABS.webNews]: "最新资讯信息加载失败",
+};
+
+const getCardListByTab = (tab, hotRankings) => {
+  const now = new Date();
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const beforeMidnight = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate() - 1
+  );
+
+  const renderDateHeader = (text, zIndex) => (
+    <div
+      key={`${text}Header`}
+      style={{
+        background: "#fff7e8",
+        position: "sticky",
+        top: 0,
+        zIndex,
+        padding: "10px",
+      }}>
+      {text}
+    </div>
+  );
+
+  if (tab !== TABS.newsFlashes) {
+    return hotRankings.map((item, i) => (
+      <ThirtySixKrCard key={`${tab}-${i}`} item={item} tab={tab} />
+    ));
+  }
+
+  const todayCards = [renderDateHeader("今天", 10)];
+  const yesterdayCards = [];
+
+  hotRankings.forEach((item, i) => {
+    const card = <TSKrNewsFlashesCard key={`${tab}-${i}`} item={item} />;
+    if (new Date(item?.extra_content?.created_at) >= midnight) {
+      todayCards.push(card);
+    } else if (new Date(item?.extra_content?.created_at) >= beforeMidnight) {
+      yesterdayCards.push(card);
+    }
+  });
+
+  if (yesterdayCards.length > 0) {
+    yesterdayCards.unshift(renderDateHeader("昨天", 11));
+  }
+  console.log(hotRankings);
+  console.log(todayCards, yesterdayCards);
+  console.log([...todayCards, ...yesterdayCards]);
+
+  return [...todayCards, ...yesterdayCards];
+};
+
+export {
+  items,
+  TABS,
+  initErrorMessage,
+  loaderErrorMessage,
+  getHotDataByTab,
+  getCardListByTab,
+};

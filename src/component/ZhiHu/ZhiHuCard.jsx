@@ -1,5 +1,6 @@
 import { Flex, Typography } from "antd";
 import { FireOutlined } from "@ant-design/icons";
+import { formatNumberToWan } from "../Common/commonData";
 
 const { Text, Title } = Typography;
 
@@ -57,7 +58,7 @@ export function ZhiHuCard({ item = {}, style = {} }) {
           <Flex align="center" gap={4}>
             <FireOutlined style={{ color: "#ff4d4f" }} />
             <Text strong style={{ color: "#ff4d4f" }}>
-              {item.extra_content.hot}
+              {formatNumberToWan(item.extra_content.hot)}
             </Text>
             <Text type="secondary" style={{ fontSize: 12 }}>
               热度
