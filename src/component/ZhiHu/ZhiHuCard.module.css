@@ -1,0 +1,23 @@
+.title-link:visited .title {
+  color: #8c8c8c !important;
+}
+
+.title-link:hover .title {
+  color: #1890ff !important;
+}
+
+.order {
+  width: 24px;
+  height: 24px;
+  background-color: #f0f2f5;
+  border-radius: 4px;
+  color: #666;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.order.order-1,
+.order.order-2,
+.order.order-3 {
+  color: #f77a31;
+}

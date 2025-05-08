@@ -1,14 +1,15 @@
 import { Flex, Image, Typography, Skeleton } from "antd";
 const { Text, Title } = Typography;
 import { useState, useEffect } from "react";
-import "./TxNewsCard.css";
+import styles from "./TxNewsCard.module.css";
 import IconFont from "../IconFont";
-import { formatNumberToWan } from "../Common/commonData";
+import { formatNumberToWan, processImageUrl } from "../Common/commonData";
+import { useSelector } from "react-redux";
 
 export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
-  const target = useSelector((state) => state.useSetting.target);
+  const target = useSelector((state) => state.userSetting.target);
   const isImageEnabled = useSelector(
-    (state) => state.useSetting.isImageEnabled
+    (state) => state.userSetting.isImageEnabled
   );
   const [imageLoading, setImageLoading] = useState(true);
   const [showImage, setShowImage] = useState(false);
@@ -87,13 +88,13 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
           <Flex vertical style={{ maxHeight: "5rem" }}>
             {/* 标题 (响应式大小) */}
             <a
-              className="content-link"
+              className={styles["content-link"]}
               href={item.url}
               target={target}
               rel="noopener noreferrer">
               <Title
                 key={item.url}
-                className="title"
+                className={styles.title}
                 level={5}
                 ellipsis={{ rows: 2, expandable: true }}
                 style={{

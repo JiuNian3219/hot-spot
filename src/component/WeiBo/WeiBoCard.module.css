@@ -4,6 +4,14 @@
   color: inherit;
 }
 
+.weibo-card-link:visited .title {
+  color: #8c8c8c;
+}
+
+.weibo-card-link:hover .title {
+  color: #1890ff;
+}
+
 .weibo-card {
   padding: 12px 16px;
   background-color: white;
@@ -21,6 +29,7 @@
   align-items: center;
   justify-content: center;
   font-weight: bold;
+  color: rgb(242, 109, 95);
 }
 
 .title {

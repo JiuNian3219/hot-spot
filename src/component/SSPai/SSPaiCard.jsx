@@ -1,15 +1,29 @@
-import { Flex, Typography } from "antd";
+import { Flex, Skeleton, Typography } from "antd";
 import {
   ClockCircleOutlined,
-  LikeOutlined,
+  ThunderboltOutlined,
   MessageOutlined,
 } from "@ant-design/icons";
-import { formatNumberToWan } from "../Common/commonData";
+import { formatNumberToWan, processImageUrl } from "../Common/commonData";
+import styles from "./SSPaiCard.module.css";
+import { useSelector } from "react-redux";
+import { useEffect, useState } from "react";
 
 const { Text, Title } = Typography;
 
 export function SSPaiCard({ item = {}, style = {} }) {
-  console.log("ss", item);
+  const target = useSelector((state) => state.userSetting.target);
+  const isImageEnabled = useSelector(
+    (state) => state.userSetting.isImageEnabled
+  );
+  const [imageLoading, setImageLoading] = useState(true);
+  const [showImage, setShowImage] = useState(false);
+
+  // 添加50ms的最低加载延迟防止闪烁
+  useEffect(() => {
+    const timer = setTimeout(() => setShowImage(true), 0.05 * 1000);
+    return () => clearTimeout(timer);
+  });
   return (
     <Flex
       style={{
@@ -27,73 +41,98 @@ export function SSPaiCard({ item = {}, style = {} }) {
       gap={16}
       align="flex-start">
       {/* 左侧图片区域 */}
-      <a
-        href={item.url}
-        target="_blank"
-        style={{ display: "block", flexShrink: 0 }}>
-        <div
-          style={{
-            position: "relative",
-            height: "108.9px",
-            width: "185.9px",
-            borderRadius: 4,
-            overflow: "hidden",
-          }}>
-          <img
-            src={item.extra_content.photo_url}
-            alt={item.title}
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-            }}
-          />
-          {item.extra_content.corner && (
-            <img
-              src={item.extra_content.corner.icon_url}
+      {isImageEnabled && (
+        <a
+          href={item.url}
+          target={target}
+          style={{ display: "block", flexShrink: 0 }}>
+          {showImage && item.extra_content?.photo_url && (
+            <div
               style={{
-                position: "absolute",
-                top: ".5rem",
-                left: ".5rem",
-                width: "auto",
-                height: "1.5rem",
+                position: "relative",
+                height: "108.9px",
+                width: "185.9px",
+                borderRadius: 4,
+                overflow: "hidden",
+                display: imageLoading ? "none" : "block",
+              }}>
+              <img
+                src={item.extra_content?.photo_url || null}
+                alt={item.title}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                }}
+                preview={false}
+                onLoad={() => setImageLoading(false)}
+                onError={() => setImageLoading(false)}
+              />
+              {item.extra_content.corner && (
+                <img
+                  src={item.extra_content.corner?.icon_url || null}
+                  style={{
+                    position: "absolute",
+                    top: ".5rem",
+                    left: ".5rem",
+                    width: "auto",
+                    height: "1.5rem",
+                  }}
+                  alt="图标"
+                />
+              )}
+            </div>
+          )}
+
+          {imageLoading && (
+            <Skeleton.Avatar
+              active
+              style={{
+                height: "108.9px",
+                width: "185.9px",
+                background: "#f0f0f0",
+                borderRadius: 4,
               }}
-              alt="图标"
+              shape="square"
             />
           )}
-        </div>
-      </a>
+        </a>
+      )}
 
       {/* 右侧内容区域 */}
       <Flex vertical flex={1} style={{ height: "100%" }}>
         {/* 标题 */}
-        <a href={item.url} style={{ textDecoration: "none" }}>
+        <a
+          target={target}
+          className={styles["content-link"]}
+          href={item.url}
+          style={{ textDecoration: "none" }}>
           <Title
+            key={item.url}
+            className={styles.title}
             level={5}
             style={{
               margin: 0,
               color: "#222",
-              "&:hover": {
-                color: "#1890ff",
-              },
             }}>
             {item.title}
           </Title>
-        </a>
 
-        {/* 简介 */}
-        <Typography.Paragraph
-          ellipsis={{
-            rows: item.title.length > 35 ? 1 : 2,
-          }}
-          style={{
-            margin: "8px 0",
-            color: "#666",
-            fontSize: 14,
-            minHeight: "2rem",
-          }}>
-          {item.extra_content.intro}
-        </Typography.Paragraph>
+          {/* 简介 */}
+          <Typography.Paragraph
+            ellipsis={{
+              rows: item.title.length > 35 ? 1 : 2,
+            }}
+            style={{
+              margin: "8px 0",
+              color: "#666",
+              fontSize: 14,
+              minHeight: "2rem",
+              maxWidth: item.extra_content?.photo_url ? "35rem" : "50rem",
+            }}>
+            {item.extra_content.intro}
+          </Typography.Paragraph>
+        </a>
 
         {/* 底部信息栏 */}
         <Flex
@@ -104,18 +143,20 @@ export function SSPaiCard({ item = {}, style = {} }) {
           <Flex align="center" gap={8}>
             <a
               href={item.extra_content.authors?.[0]?.url}
-              target="_blank"
+              target={target}
               rel="noopener noreferrer">
               <Flex align="center" gap={6}>
-                <img
-                  src={item.extra_content.authors?.[0]?.photo_url}
-                  alt={item.extra_content.authors?.[0]?.name}
-                  style={{
-                    width: 20,
-                    height: 20,
-                    borderRadius: "50%",
-                  }}
-                />
+                {isImageEnabled && (
+                  <img
+                    src={item.extra_content.authors?.[0]?.photo_url || null}
+                    alt={item.extra_content.authors?.[0]?.name}
+                    style={{
+                      width: 20,
+                      height: 20,
+                      borderRadius: "50%",
+                    }}
+                  />
+                )}
                 <Text style={{ fontSize: 12 }}>
                   {item.extra_content.authors?.[0]?.name}
                 </Text>
@@ -130,7 +171,7 @@ export function SSPaiCard({ item = {}, style = {} }) {
           {/* 互动数据 */}
           <Flex gap={16}>
             <Flex align="center" gap={4}>
-              <LikeOutlined style={{ color: "#666", fontSize: 14 }} />
+              <ThunderboltOutlined style={{ color: "#666", fontSize: 14 }} />
               <Text type="secondary" style={{ fontSize: 12 }}>
                 {formatNumberToWan(item.extra_content.likes)}
               </Text>

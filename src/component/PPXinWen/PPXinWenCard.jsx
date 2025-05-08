@@ -1,10 +1,24 @@
-import { Flex, Image, Typography } from "antd";
+import { Flex, Image, Typography, Skeleton } from "antd";
 import { processImageUrl, formatNumberToWan } from "../Common/commonData";
+import { useSelector } from "react-redux";
+import { useState, useEffect } from "react";
+import styles from "./PPXinWenCard.module.css";
 
 const { Text, Title } = Typography;
 
 export function PPXinWenCard({ item = {}, style = {} }) {
-  console.log(item);
+  const target = useSelector((state) => state.userSetting.target);
+  const isImageEnabled = useSelector(
+    (state) => state.userSetting.isImageEnabled
+  );
+  const [imageLoading, setImageLoading] = useState(true);
+  const [showImage, setShowImage] = useState(false);
+
+  // 添加50ms的最低加载延迟防止闪烁
+  useEffect(() => {
+    const timer = setTimeout(() => setShowImage(true), 0.05 * 1000);
+    return () => clearTimeout(timer);
+  });
   return (
     <Flex
       style={{
@@ -17,43 +31,71 @@ export function PPXinWenCard({ item = {}, style = {} }) {
       }}>
       <Flex gap={12} style={{ width: "100%" }}>
         {/* 图片部分 */}
-        <a href={item.url} style={{ flexShrink: 0 }}>
-          <div style={{ position: "relative" }}>
-            <Image
-              src={processImageUrl(item?.extra_content?.photo_url)}
-              style={{
-                width: "100%",
-                height: "auto",
-                maxWidth: 186,
-                aspectRatio: "16/9",
-                borderRadius: 4,
-              }}
-              preview={false}
-              alt="新闻图片"
-            />
-            {item.icon_url && (
-              <img
-                src={item.icon_url}
+        {isImageEnabled && (
+          <a href={item.url} target={target} style={{ flexShrink: 0 }}>
+            {showImage && item.extra_content?.photo_url && (
+              <div
                 style={{
-                  position: "absolute",
-                  bottom: 8,
-                  right: 8,
-                  width: 24,
-                  height: 24,
+                  position: "relative",
+                  display: imageLoading ? "none" : "block",
+                }}>
+                <Image
+                  src={processImageUrl(item?.extra_content?.photo_url)}
+                  style={{
+                    width: "100%",
+                    height: "auto",
+                    maxWidth: 186,
+                    aspectRatio: "16/9",
+                    borderRadius: 4,
+                  }}
+                  preview={false}
+                  alt="新闻图片"
+                  onLoad={() => setImageLoading(false)}
+                  onError={() => setImageLoading(false)}
+                />
+                {item.icon_url && (
+                  <img
+                    src={processImageUrl(item.icon_url)}
+                    style={{
+                      position: "absolute",
+                      bottom: 8,
+                      right: 8,
+                      width: 24,
+                      height: 24,
+                    }}
+                    alt="来源图标"
+                  />
+                )}
+              </div>
+            )}
+
+            {imageLoading && (
+              <Skeleton.Avatar
+                active
+                style={{
+                  height: "108.9px",
+                  width: "185.9px",
+                  background: "#f0f0f0",
+                  borderRadius: 4,
                 }}
-                alt="来源图标"
+                shape="square"
               />
             )}
-          </div>
-        </a>
+          </a>
+        )}
 
         {/* 内容部分 */}
         <Flex justify="space-between" vertical style={{ flex: 1, minWidth: 0 }}>
           {/* 标题 */}
-          <a href={item.url} style={{ textDecoration: "none" }}>
+          <a
+            href={item.url}
+            className={styles["title-link"]}
+            target={target}
+            style={{ textDecoration: "none" }}>
             <Title
               level={5}
               ellipsis={{ rows: 2 }}
+              className={styles.title}
               style={{
                 margin: 0,
                 fontSize: "clamp(14px, 4vw, 16px)", // 响应式字体大小
@@ -88,7 +130,7 @@ export function PPXinWenCard({ item = {}, style = {} }) {
                 <a
                   key={i + "keywords"}
                   href={k.url}
-                  target="_blank"
+                  target={target}
                   rel="noopener noreferrer"
                   style={{
                     color: "#1677ff",

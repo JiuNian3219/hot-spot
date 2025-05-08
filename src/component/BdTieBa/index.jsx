@@ -7,7 +7,6 @@ import InfiniteScroll from "react-infinite-scroll-component";
 import { tieba } from "@/servers/crawler";
 
 export function BdTieBa({ initData }) {
-  console.log("initTieBa", initData);
   const [messageApi, contextHolder] = message.useMessage();
 
   const page = useRef(1);

@@ -1,6 +1,6 @@
 import { Flex, Typography } from "antd";
 import { formatOrderToIcon } from "./FXBaoGaoData";
-import "./FXBaoGaoCard.css";
+import styles from "./FXBaoGaoCard.module.css";
 import { useSelector } from "react-redux";
 
 const { Text, Link, Title } = Typography;
@@ -9,7 +9,7 @@ export default function FXBaoGaoCard({ item = {}, style = {} }) {
   const target = useSelector((state) => state.userSetting.target);
   return (
     <Flex
-      className="report-card"
+      className={styles["report-card"]}
       style={{
         ...style,
       }}
@@ -27,9 +27,9 @@ export default function FXBaoGaoCard({ item = {}, style = {} }) {
         <Link
           href={item.url}
           target={target}
-          className="report-link"
+          className={styles["report-link"]}
           key={item.url}>
-          <Title className="report-title">{item.title}</Title>
+          <Title className={styles["report-title"]}>{item.title}</Title>
         </Link>
 
         {/* </Text> */}
@@ -41,7 +41,7 @@ export default function FXBaoGaoCard({ item = {}, style = {} }) {
           <Text type="secondary">{item.extra_content?.created_at}</Text>
           {item.extra_content?.authors?.[0] && (
             <Link
-              className="author-link"
+              className={styles["author-link"]}
               href={item.extra_content?.authors[0].url}
               target={target}>
               {item.extra_content?.authors[0].name}

@@ -1,0 +1,16 @@
+.content-link:visited .title {
+  color: #8c8c8c !important;
+}
+
+.content-link:hover .title {
+  color: #1890ff !important;
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500px;
+  color: #333;
+  line-height: 1.4;
+  overflow: hidden;
+}

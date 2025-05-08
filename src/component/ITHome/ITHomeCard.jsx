@@ -2,8 +2,15 @@ import { Flex, Typography, Skeleton, Image } from "antd";
 import { ClockCircleOutlined, MessageOutlined } from "@ant-design/icons";
 import { processImageUrl, formatNumberToWan } from "../Common/commonData";
 import { useState, useEffect } from "react";
+import { useSelector } from "react-redux";
+import styles from "./ITHomeCard.module.css";
+const { Text } = Typography;
+
 export function ITHomeCard({ item = {}, style = {} }) {
-  const { Text } = Typography;
+  const target = useSelector((state) => state.userSetting.target);
+  const isImageEnabled = useSelector(
+    (state) => state.userSetting.isImageEnabled
+  );
   const [imageLoading, setImageLoading] = useState(true);
   const [showImage, setShowImage] = useState(false);
 
@@ -28,38 +35,40 @@ export function ITHomeCard({ item = {}, style = {} }) {
       }}
       gap={16}>
       {/* Image section - responsive display */}
-      <a href={item.url}>
-        {imageLoading && item.extra_content?.photo_url && (
-          <Skeleton.Avatar
-            active
-            style={{
-              height: "108.9px",
-              width: "185.9px",
-              marginRight: "1rem",
-            }}
-            shape="square"
-          />
-        )}
-        {showImage && (
-          <Image
-            src={processImageUrl(item.extra_content?.photo_url)}
-            alt={item.title}
-            style={{
-              height: "108.9px",
-              width: "185.9px",
-              borderRadius: "4px",
-              maxHeight: "160px",
-              objectFit: "cover",
-              display: imageLoading ? "none" : "block",
-              transition: "opacity 0.3s ease-in-out", // 添加平滑过渡效果
-              opacity: imageLoading ? 0 : 1,
-            }}
-            preview={false}
-            onLoad={() => setImageLoading(false)}
-            onError={() => setImageLoading(false)}
-          />
-        )}
-      </a>
+      {isImageEnabled && (
+        <a href={item.url} target={target}>
+          {imageLoading && item.extra_content?.photo_url && (
+            <Skeleton.Avatar
+              active
+              style={{
+                height: "108.9px",
+                width: "185.9px",
+                marginRight: "1rem",
+              }}
+              shape="square"
+            />
+          )}
+          {showImage && (
+            <Image
+              src={processImageUrl(item.extra_content?.photo_url)}
+              alt={item.title}
+              style={{
+                height: "108.9px",
+                width: "185.9px",
+                borderRadius: "4px",
+                maxHeight: "160px",
+                objectFit: "cover",
+                display: imageLoading ? "none" : "block",
+                transition: "opacity 0.3s ease-in-out", // 添加平滑过渡效果
+                opacity: imageLoading ? 0 : 1,
+              }}
+              preview={false}
+              onLoad={() => setImageLoading(false)}
+              onError={() => setImageLoading(false)}
+            />
+          )}
+        </a>
+      )}
 
       {/* Content section */}
       <Flex
@@ -68,19 +77,12 @@ export function ITHomeCard({ item = {}, style = {} }) {
         flex={1}
         style={{ padding: "12px 12px 12px 0" }}>
         {/* Title - responsive styling */}
-        <a href={item.url} style={{ textDecoration: "none", color: "inherit" }}>
-          <h2
-            style={{
-              margin: 0,
-              fontSize: "16px",
-              lineHeight: 1.4,
-              fontWeight: 500,
-              marginBottom: "8px",
-              "@media (min-width: 768px)": {
-                fontSize: "18px",
-                marginBottom: "12px",
-              },
-            }}>
+        <a
+          className={styles["title-link"]}
+          href={item.url}
+          target={target}
+          style={{ textDecoration: "none", color: "inherit" }}>
+          <h2 key={item.url} className={styles.title}>
             {item.title}
           </h2>
         </a>

@@ -28,6 +28,7 @@ import {
   xfz,
   kr36,
 } from "@/servers/crawler";
+import { useSelector } from "react-redux";
 const PAGE_SIZE = 10;
 
 const items = [
@@ -46,7 +47,7 @@ const items = [
   // },
   {
     key: SITES.fxBaoGao,
-    label: <Link to={`/comprehensive?tab=${SITES.fxBaoGao}`}>发现报告</Link>,
+    label: "发现报告",
     icon: (
       <IconFont
         icon={"#icon-weibiaoti-1-05"}
@@ -59,7 +60,7 @@ const items = [
   },
   {
     key: SITES.txXinWen,
-    label: <Link to={`/comprehensive?tab=${SITES.txXinWen}`}>腾讯新闻</Link>,
+    label: "腾讯新闻",
     icon: (
       <IconFont
         icon={"#icon-tengxunxinwen"}
@@ -72,7 +73,7 @@ const items = [
   },
   {
     key: SITES.xlWeiBo,
-    label: <Link to={`/comprehensive?tab=${SITES.xlWeiBo}`}>新浪微博</Link>,
+    label: "新浪微博",
     icon: (
       <IconFont
         icon={"#icon-xinlangweibo"}
@@ -85,7 +86,7 @@ const items = [
   },
   {
     key: SITES.bdTieBa,
-    label: <Link to={`/comprehensive?tab=${SITES.bdTieBa}`}>百度贴吧</Link>,
+    label: "百度贴吧",
     icon: (
       <IconFont
         icon={"#icon-baidutieba"}
@@ -98,7 +99,7 @@ const items = [
   },
   {
     key: SITES.dy,
-    label: <Link to={`/comprehensive?tab=${SITES.dy}`}>抖音</Link>,
+    label: "抖音",
     icon: (
       <IconFont
         icon={"#icon-douyin"}
@@ -111,7 +112,7 @@ const items = [
   },
   {
     key: SITES.ssPai,
-    label: <Link to={`/comprehensive?tab=${SITES.ssPai}`}>少数派</Link>,
+    label: "少数派",
     icon: (
       <IconFont
         icon={"#icon-sspai"}
@@ -124,7 +125,7 @@ const items = [
   },
   {
     key: SITES.ppXinWen,
-    label: <Link to={`/comprehensive?tab=${SITES.ppXinWen}`}>澎湃新闻</Link>,
+    label: "澎湃新闻",
     icon: (
       <IconFont
         icon={"#icon-a_pengpaixinwen"}
@@ -137,7 +138,7 @@ const items = [
   },
   {
     key: SITES.zh,
-    label: <Link to={`/comprehensive?tab=${SITES.zh}`}>知乎</Link>,
+    label: "知乎",
     icon: (
       <IconFont
         icon={"#icon-zhihu"}
@@ -150,7 +151,7 @@ const items = [
   },
   {
     key: SITES.dcDi,
-    label: <Link to={`/comprehensive?tab=${SITES.dcDi}`}>懂车帝</Link>,
+    label: "懂车帝",
     icon: (
       <IconFont
         icon={"#icon-dongchedi"}
@@ -163,7 +164,7 @@ const items = [
   },
   {
     key: SITES.itZhiJia,
-    label: <Link to={`/comprehensive?tab=${SITES.itZhiJia}`}>IT之家</Link>,
+    label: "IT之家",
     icon: (
       <IconFont
         icon={"#icon-itzhijia-copy-copy"}
@@ -176,7 +177,7 @@ const items = [
   },
   {
     key: SITES.xfZuo,
-    label: <Link to={`/comprehensive?tab=${SITES.xfZuo}`}>小饭桌</Link>,
+    label: "小饭桌",
     icon: (
       <img
         style={{
@@ -193,7 +194,7 @@ const items = [
   },
   {
     key: SITES["36kr"],
-    label: <Link to={`/comprehensive?tab=${SITES["36kr"]}`}>36氪</Link>,
+    label: "36氪",
     icon: (
       <IconFont
         icon={"#icon-a-36kr"}
@@ -241,7 +242,7 @@ const getComponentByTab = (tab, initData) => {
     case SITES.xfZuo:
       return <XFZuo initData={initData} />;
     default:
-      return <WeiBo initData={initData} />;
+      return <FXBaoGao initHotRankings={initData.initHotData.items} />;
     // return <AllSite />;
   }
 };
@@ -304,8 +305,23 @@ const getInitHotDataByTab = async (tab) => {
         initHotData: await xfz.getHotPage(1, PAGE_SIZE),
       };
     default:
-      return {};
+      return { initHotData: { items: await fxbaogao.getDaily() } };
   }
 };
 
-export { items, getComponentByTab, getInitHotDataByTab };
+/**
+ * 根据isImageEnable选择是否展示icon
+ */
+function getItems() {
+  const isImageEnabled = useSelector(
+    (state) => state.userSetting.isImageEnabled
+  );
+  return isImageEnabled
+    ? items
+    : items.map((i) => {
+        delete i.icon;
+        return i;
+      });
+}
+
+export { getComponentByTab, getInitHotDataByTab, getItems };

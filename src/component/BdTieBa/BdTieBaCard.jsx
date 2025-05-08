@@ -1,13 +1,27 @@
-import { Flex, Image, Typography } from "antd";
-import React from "react";
+import { Flex, Image, Typography, Skeleton } from "antd";
+import React, { useEffect } from "react";
 import { useState } from "react";
 import { processImageUrl } from "../Common/commonData";
-import "./BdTieBaCard.css";
+import styles from "./BdTieBaCard.module.css";
 import { formatNumberToWan } from "../Common/commonData";
+import { useSelector } from "react-redux";
 const { Text, Title } = Typography;
 
 export function BdTieBaCard({ item = {}, style = {} }) {
+  const target = useSelector((state) => state.userSetting.target);
+  const isImageEnabled = useSelector(
+    (state) => state.userSetting.isImageEnabled
+  );
   const [imageLoading, setImageLoading] = useState(true);
+  const [showImage, setShowImage] = useState(false);
+
+  // 添加50ms的初始加载最低延迟
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowImage(true);
+    }, 0.05 * 1000);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <Flex
@@ -23,57 +37,70 @@ export function BdTieBaCard({ item = {}, style = {} }) {
       gap={16}
       align="flex-start">
       <Flex flex={1} gap={12}>
-        <a href={item.url} style={{ flexShrink: 0 }}>
-          <div
-            style={{
-              position: "relative",
-            }}>
-            <Image
-              src={processImageUrl(item?.extra_content?.photo_url)}
-              alt="帖子图片"
-              style={{
-                height: "84px",
-                width: "88px",
-                objectFit: "cover",
-                borderRadius: 4,
-                display: imageLoading ? "none" : "block",
-              }}
-              preview={false}
-              onLoad={() => setImageLoading(false)}
-              onError={() => setImageLoading(false)}
-            />
-            <Text className={`order order-${item.order}`} d strong>
-              {item.order}
-            </Text>
-          </div>
-          {imageLoading && (
-            <div
-              style={{
-                height: "84px",
-                width: "88px",
-                background: "#f0f0f0",
-                borderRadius: 4,
-              }}
-            />
-          )}
-        </a>
+        {isImageEnabled && (
+          <a href={item.url} target={target} style={{ flexShrink: 0 }}>
+            {showImage && item?.extra_content?.photo_url && (
+              <div
+                style={{
+                  position: "relative",
+                }}>
+                <Image
+                  src={processImageUrl(item?.extra_content?.photo_url)}
+                  alt="帖子图片"
+                  style={{
+                    height: "84px",
+                    width: "88px",
+                    objectFit: "cover",
+                    borderRadius: 4,
+                    display: imageLoading ? "none" : "block",
+                  }}
+                  preview={false}
+                  onLoad={() => setImageLoading(false)}
+                  onError={() => setImageLoading(false)}
+                />
+                <Text
+                  className={`${styles.order} ${styles[`order-${item.order}`]}`}
+                  strong>
+                  {item.order}
+                </Text>
+              </div>
+            )}
+            {imageLoading && (
+              <Skeleton.Avatar
+                active
+                style={{
+                  height: "84px",
+                  width: "88px",
+                  background: "#f0f0f0",
+                  borderRadius: 4,
+                }}
+                shape="square"
+              />
+            )}
+          </a>
+        )}
 
         <Flex vertical style={{ flex: 1, minWidth: 0 }}>
-          <a href={item.url} style={{ textDecoration: "none" }}>
+          <a
+            href={item.url}
+            target={target}
+            style={{ textDecoration: "none" }}
+            className={styles["content-link"]}>
             <Title
+              className={styles.title}
               level={5}
               ellipsis={{ rows: 2 }}
               style={{ margin: 0, lineHeight: 1.3 }}>
               {item.title}
             </Title>
-          </a>
 
-          <Typography.Paragraph
-            type="secondary"
-            ellipsis={{ rows: 2 }}
-            style={{ marginTop: 4, fontSize: 13, maxWidth: "40rem" }}>
-            {item.extra_content.intro}
-          </Typography.Paragraph>
+            <Typography.Paragraph
+              type="secondary"
+              ellipsis={{ rows: 2 }}
+              style={{ marginTop: 4, fontSize: 13, maxWidth: "40rem" }}>
+              {item.extra_content.intro}
+            </Typography.Paragraph>
+          </a>
         </Flex>
 
         <Flex vertical justify="center" align="center" style={{ minWidth: 60 }}>

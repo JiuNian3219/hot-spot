@@ -1,7 +1,10 @@
 import { Flex, Typography, Tag, Divider } from "antd";
+import { useSelector } from "react-redux";
+import styles from "./TSKrNewsFlashesCard.module.css";
 const { Text, Link } = Typography;
 
 export function TSKrNewsFlashesCard({ item = {}, style = {} }) {
+  const target = useSelector((state) => state.userSetting.target);
   return (
     <>
       <Flex
@@ -19,12 +22,14 @@ export function TSKrNewsFlashesCard({ item = {}, style = {} }) {
           </Tag>
           <Link
             href={item.url}
-            target="_blank"
+            target={target}
+            className={styles["content-link"]}
             style={{
               fontSize: 15,
               fontWeight: 500,
               lineHeight: 1.4,
               flex: 1,
+              color: "rgba(0, 0, 0, 0.88) ",
             }}
             ellipsis>
             {item.title}
@@ -46,7 +51,7 @@ export function TSKrNewsFlashesCard({ item = {}, style = {} }) {
           {item.extra_content.origin_link && (
             <Link
               href={item.extra_content.origin_link}
-              target="_blank"
+              target={target}
               type="secondary"
               style={{
                 fontSize: 12,

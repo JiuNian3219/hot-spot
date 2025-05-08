@@ -1,12 +1,18 @@
 import { Flex, Typography } from "antd";
-import { FireOutlined } from "@ant-design/icons";
 import { getOrderIcon } from "../Common/commonData";
+import { useSelector } from "react-redux";
+import styles from "./DCDiCard.module.css";
 
-const { Text, Title } = Typography;
+const { Title } = Typography;
 
 export function DCDiCard({ item = {}, style = {} }) {
+  const target = useSelector((state) => state.userSetting.target);
   return (
-    <a href={item.url} style={{ textDecoration: "none" }}>
+    <a
+      href={item.url}
+      target={target}
+      className={styles["title-link"]}
+      style={{ textDecoration: "none" }}>
       <Flex
         style={{
           backgroundColor: "white",
@@ -42,6 +48,7 @@ export function DCDiCard({ item = {}, style = {} }) {
         <Flex justify="space-between" align="flex-start">
           <Title
             level={5}
+            className={styles.title}
             style={{
               margin: 0,
               color: "#222",

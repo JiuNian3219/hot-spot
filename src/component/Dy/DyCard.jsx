@@ -1,10 +1,12 @@
 import { Flex, Typography } from "antd";
-import { formatNumberToWan } from "../Common/commonData";
-
+import { formatNumberToWan, processImageUrl } from "../Common/commonData";
+import styles from "./DyCard.module.css";
+import { useSelector } from "react-redux";
 const { Text, Title } = Typography;
 
 export function DyCard({ item = {}, style = {} }) {
-  console.log(item);
+  const target = useSelector((state) => state.userSetting.target);
+  const isImageEnabled = useSelector((state) => state.isImageEnabled);
   return (
     <Flex
       style={{
@@ -27,40 +29,41 @@ export function DyCard({ item = {}, style = {} }) {
       <Flex
         justify="center"
         align="center"
-        style={{
-          width: 32,
-          height: 32,
-          backgroundColor: "#f0f2f5",
-          borderRadius: 4,
-          color: "#666",
-          fontWeight: "bold",
-          margin: 12,
-          flexShrink: 0,
-        }}>
+        className={`${styles.order} ${styles[`order-${item.order}`]}`}>
         {item.order}
       </Flex>
 
       {/* 主要内容 */}
       <Flex flex={1} style={{ padding: "12px 12px 12px 0" }} gap={16}>
         {/* 图片 */}
-        <a href={item.url} style={{ display: "block", flexShrink: 0 }}>
-          <img
-            src={item.extra_content?.photo_url}
-            alt={item.title}
-            style={{
-              width: "175px",
-              height: "99px",
-              objectFit: "cover",
-              borderRadius: ".25rem",
-            }}
-          />
-        </a>
+        {isImageEnabled && (
+          <a
+            href={item.url}
+            target={target}
+            style={{ display: "block", flexShrink: 0 }}>
+            <img
+              src={processImageUrl(item.extra_content?.photo_url) || null}
+              alt={item.title}
+              style={{
+                width: "175px",
+                height: "99px",
+                objectFit: "cover",
+                borderRadius: ".25rem",
+              }}
+            />
+          </a>
+        )}
         {/* 文本内容 */}
         <Flex vertical flex={1} gap={8} justify="space-between">
           {/* 标题和标签 */}
           <Flex gap={8} align="center" wrap="wrap">
-            <a href={item.url} style={{ textDecoration: "none" }}>
+            <a
+              href={item.url}
+              target={target}
+              className={styles["title-link"]}
+              style={{ textDecoration: "none" }}>
               <Title
+                className={styles.title}
                 level={5}
                 style={{
                   margin: 0,
@@ -75,15 +78,9 @@ export function DyCard({ item = {}, style = {} }) {
             </a>
             {item.extra_content.label && (
               <Typography.Paragraph
-                style={{
-                  margin: 0,
-                  padding: "2px 8px",
-                  backgroundColor: "#ff4d4f",
-                  color: "white",
-                  borderRadius: 4,
-                  fontSize: 12,
-                  fontWeight: "bold",
-                }}>
+                className={`${styles.label} ${
+                  styles[item.extra_content.label]
+                }`}>
                 {item.extra_content.label}
               </Typography.Paragraph>
             )}

@@ -1,10 +1,13 @@
 import { Flex, Typography } from "antd";
 import { FireOutlined } from "@ant-design/icons";
 import { formatNumberToWan } from "../Common/commonData";
+import { useSelector } from "react-redux";
+import styles from "./ZhiHuCard.module.css";
 
 const { Text, Title } = Typography;
 
 export function ZhiHuCard({ item = {}, style = {} }) {
+  const target = useSelector((state) => state.userSetting.target);
   return (
     <Flex
       style={{
@@ -25,15 +28,7 @@ export function ZhiHuCard({ item = {}, style = {} }) {
       <Flex
         justify="center"
         align="center"
-        style={{
-          width: 24,
-          height: 24,
-          backgroundColor: "#f0f2f5",
-          borderRadius: 4,
-          color: "#666",
-          fontWeight: "bold",
-          flexShrink: 0,
-        }}>
+        className={`${styles.order} ${styles[`order-${item.order}`]}`}>
         {item.order}
       </Flex>
 
@@ -41,15 +36,17 @@ export function ZhiHuCard({ item = {}, style = {} }) {
       <Flex vertical flex={1} style={{ height: "100%" }}>
         {/* 标题和热度 */}
         <Flex justify="space-between" align="flex-start">
-          <a href={item.url} style={{ textDecoration: "none", flex: 1 }}>
+          <a
+            href={item.url}
+            target={target}
+            className={styles["title-link"]}
+            style={{ textDecoration: "none", flex: 1 }}>
             <Title
               level={5}
+              className={styles.title}
               style={{
                 margin: 0,
                 color: "#222",
-                "&:hover": {
-                  color: "#1890ff",
-                },
               }}>
               {item.title}
             </Title>
@@ -60,7 +57,7 @@ export function ZhiHuCard({ item = {}, style = {} }) {
             <Text strong style={{ color: "#ff4d4f" }}>
               {formatNumberToWan(item.extra_content.hot)}
             </Text>
-            <Text type="secondary" style={{ fontSize: 12 }}>
+            <Text type="secondary" style={{}}>
               热度
             </Text>
           </Flex>

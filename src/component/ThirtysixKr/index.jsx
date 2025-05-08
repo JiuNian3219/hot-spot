@@ -93,6 +93,10 @@ export function ThirtySixKr({ initData }) {
         }}
       />
       <InfiniteScroll
+        style={{
+          overflow: "visible" /* 必须设置 */,
+          minHeight: "100vh" /* 建议设置 */,
+        }}
         dataLength={hotRankings.length}
         next={fetchMoreData}
         hasMore={hotRankings.length < pageTotal.current}

@@ -1,7 +1,24 @@
-import { Flex } from "antd";
-
+import { Flex, Skeleton } from "antd";
+import { processImageUrl } from "../Common/commonData";
+import { useSelector } from "react-redux";
+import { useEffect, useState } from "react";
+import styles from "./XFZuoCard.module.css";
 export function XFZuoCard({ item = {}, style = {} }) {
   console.log(item);
+  const target = useSelector((state) => state.userSetting.target);
+  const isImageEnabled = useSelector(
+    (state) => state.userSetting.isImageEnabled
+  );
+  const [imageLoading, setImageLoading] = useState(true);
+  const [showImage, setShowImage] = useState(false);
+
+  // 添加100ms的初始加载最低延迟
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowImage(true);
+    }, 0.1 * 1000);
+    return () => clearTimeout(timer);
+  }, []);
   return (
     <Flex
       style={{
@@ -20,38 +37,62 @@ export function XFZuoCard({ item = {}, style = {} }) {
           flexDirection: { xs: "column", md: "row" },
         }}>
         {/* 图片部分 */}
-        <a
-          href={item.url}
-          style={{
-            flex: { xs: "none", md: "0 0 200px" },
-            position: "relative",
-            height: { xs: "160px", md: "120px" },
-            width: { xs: "100%", md: "200px" },
-          }}>
-          <img
-            src={item.extra_content.photo_url}
-            alt="文章配图"
+        {isImageEnabled && (
+          <a
+            href={item.url}
+            target={target}
+            style={{
+              flex: { xs: "none", md: "0 0 200px" },
+              position: "relative",
+              height: { xs: "160px", md: "120px" },
+              width: { xs: "100%", md: "200px" },
+            }}>
+            {showImage && item.extra_content.photo_url && (
+              <>
+                <img
+                  src={processImageUrl(item.extra_content.photo_url) || null}
+                  alt="文章配图"
+                  style={{
+                    height: "108.9px",
+                    width: "185.9px",
+                    objectFit: "cover",
+                    borderRadius: "4px",
+                    display: imageLoading ? "none" : "block",
+                  }}
+                  onLoad={() => setImageLoading(false)}
+                  onError={() => setImageLoading(false)}
+                />
+                {item.extra_content.icon_url && (
+                  <img
+                    src={processImageUrl(item.extra_content.icon_url) || null}
+                    style={{
+                      position: "absolute",
+                      bottom: "8px",
+                      right: "8px",
+                      width: "24px",
+                      height: "24px",
+                      display: imageLoading ? "none" : "block",
+                    }}
+                    alt="图标"
+                  />
+                )}
+              </>
+            )}
+          </a>
+        )}
+
+        {imageLoading && (
+          <Skeleton.Avatar
+            active
             style={{
               height: "108.9px",
               width: "185.9px",
-              objectFit: "cover",
-              borderRadius: "4px",
+              background: "#f0f0f0",
+              borderRadius: 4,
             }}
+            shape="square"
           />
-          {item.extra_content.icon_url && (
-            <img
-              src={item.extra_content.icon_url}
-              style={{
-                position: "absolute",
-                bottom: "8px",
-                right: "8px",
-                width: "24px",
-                height: "24px",
-              }}
-              alt="图标"
-            />
-          )}
-        </a>
+        )}
 
         {/* 内容部分 */}
         <Flex
@@ -61,14 +102,15 @@ export function XFZuoCard({ item = {}, style = {} }) {
             gap: "8px",
           }}>
           {/* 标题 */}
-          <a href={item.url} style={{ textDecoration: "none" }}>
+          <a
+            href={item.url}
+            target={target}
+            className={styles["content-link"]}
+            style={{ textDecoration: "none" }}>
             <h3
+              className={styles.title}
+              key={item.url}
               style={{
-                margin: 0,
-                fontSize: { xs: "16px", md: "18px" },
-                fontWeight: 500,
-                color: "#333",
-                lineHeight: 1.4,
                 display: "-webkit-box",
                 WebkitLineClamp: 2,
                 WebkitBoxOrient: "vertical",
@@ -76,22 +118,21 @@ export function XFZuoCard({ item = {}, style = {} }) {
               }}>
               {item.title}
             </h3>
-          </a>
 
-          {/* 移动端简介 */}
-          <p
-            style={{
-              margin: 0,
-              fontSize: "14px",
-              color: "#666",
-              lineHeight: 1.5,
-              display: { xs: "block", md: "none" },
-              WebkitLineClamp: 2,
-              WebkitBoxOrient: "vertical",
-              overflow: "hidden",
-            }}>
-            {item.extra_content.intro}
-          </p>
+            {/* 移动端简介 */}
+            <p
+              style={{
+                fontSize: "14px",
+                color: "#666",
+                lineHeight: 1.5,
+                display: { xs: "block", md: "none" },
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: "vertical",
+                overflow: "hidden",
+              }}>
+              {item.extra_content.intro}
+            </p>
+          </a>
 
           {/* 底部信息 */}
           <Flex
@@ -112,7 +153,7 @@ export function XFZuoCard({ item = {}, style = {} }) {
                 <a
                   key={kwd + i}
                   href={kwd?.url}
-                  target="_blank"
+                  target={target}
                   rel="noopener noreferrer"
                   style={{
                     display: "inline-block",
@@ -142,7 +183,7 @@ export function XFZuoCard({ item = {}, style = {} }) {
                   <a
                     key={aut + i}
                     href={aut?.url}
-                    target="_blank"
+                    target={target}
                     rel="noopener noreferrer"
                     style={{
                       fontSize: "12px",
