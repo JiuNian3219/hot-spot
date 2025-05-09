@@ -127,8 +127,8 @@ const items = [
     label: "36氪",
     icon: (
       <IconFont
-        icon={"#icon-dongchedi"}
-        className={"icon-dongchedi"}
+        icon={"#icon-a-36kr"}
+        className={"icon-a-36kr"}
         width={"1.5rem"}
         height={"1.5rem"}
         viewBox={"-20 -25 100 100"}
@@ -298,12 +298,13 @@ const getInitHotDataByTab = async (tab) => {
  */
 function getItems() {
   const { listDisplay } = useUser();
-  return listDisplay == 0
-    ? items
-    : items.map((i) => {
-        delete i.icon;
-        return i;
-      });
+
+  return items.map((item) => {
+    const cloned = { ...item };
+
+    // 根据条件过滤属性
+    return listDisplay === 0 ? cloned : (({ icon, ...rest }) => rest)(cloned);
+  });
 }
 
 export { getComponentByTab, getInitHotDataByTab, getItems };

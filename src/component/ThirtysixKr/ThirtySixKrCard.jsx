@@ -5,11 +5,9 @@ import { useUser } from "@/hook/useUser/useUser";
 const { Text, Title, Paragraph } = Typography;
 
 export function ThirtySixKrCard({ item = {}, style = {}, tab = "webNews" }) {
-  const { openInNewWindow } = useUser();
+  const { openInNewWindow, listDisplay } = useUser();
   const target = openInNewWindow ? "_blank" : "_self";
-  const isImageEnabled = useSelector(
-    (state) => state.userSetting.isImageEnabled
-  );
+  const isImageEnabled = listDisplay === 0 ? true : false;
   const [imageLoader, setImageLoader] = useState(true);
   const [showImage, setShowImage] = useState(false);
 
