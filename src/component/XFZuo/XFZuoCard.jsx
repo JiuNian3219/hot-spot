@@ -44,6 +44,7 @@ export function XFZuoCard({ item = {}, style = {} }) {
               position: "relative",
               height: { xs: "160px", md: "120px" },
               width: { xs: "100%", md: "200px" },
+              display: imageLoading ? "none" : "block",
             }}>
             {showImage && item.extra_content.photo_url && (
               <>
@@ -55,7 +56,6 @@ export function XFZuoCard({ item = {}, style = {} }) {
                     width: "185.9px",
                     objectFit: "cover",
                     borderRadius: "4px",
-                    display: imageLoading ? "none" : "block",
                   }}
                   onLoad={() => setImageLoading(false)}
                   onError={() => setImageLoading(false)}
@@ -83,6 +83,7 @@ export function XFZuoCard({ item = {}, style = {} }) {
           <Skeleton.Avatar
             active
             style={{
+              flex: { xs: "none", md: "0 0 200px" },
               height: "108.9px",
               width: "185.9px",
               background: "#f0f0f0",

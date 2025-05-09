@@ -2,12 +2,14 @@ import { Flex, Typography } from "antd";
 import styles from "./FXBaoGaoCard.module.css";
 import { formatOrderToIcon } from "./FXBaoGaoData";
 import { useUser } from "@/hook/useUser/useUser";
+import ProxyImage from "../Common/ProxyImage/ProxyImage";
 
 const { Text, Link, Title } = Typography;
 
 export default function FXBaoGaoCard({ item = {}, style = {} }) {
   const { openInNewWindow } = useUser();
   const target = openInNewWindow ? "_blank" : "_self";
+
   return (
     <Flex
       className={styles["report-card"]}
@@ -18,9 +20,10 @@ export default function FXBaoGaoCard({ item = {}, style = {} }) {
       align="flex-start">
       {/* 序号展示（左侧） */}
       <Flex justify="center" align="center">
-        <img
-          src={formatOrderToIcon[item.order] || null}
-          style={{ width: "100%", height: "100%", objectFit: "cover" }}></img>
+        <ProxyImage
+          originalUrl={formatOrderToIcon[item.order]}
+          style={{ width: "36px", height: "36px", objectFit: "cover" }}
+        />
       </Flex>
 
       {/* 主要内容区域（右侧） */}

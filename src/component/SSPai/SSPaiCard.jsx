@@ -1,11 +1,11 @@
 import {
-    ClockCircleOutlined,
-    MessageOutlined,
-    ThunderboltOutlined,
+  ClockCircleOutlined,
+  MessageOutlined,
+  ThunderboltOutlined,
 } from "@ant-design/icons";
 import { Flex, Skeleton, Typography } from "antd";
 import { useEffect, useState } from "react";
-import { formatNumberToWan } from "../Common/commonData";
+import { formatNumberToWan, processImageUrl } from "../Common/commonData";
 import styles from "./SSPaiCard.module.css";
 import { useUser } from "@/hook/useUser/useUser";
 
@@ -56,7 +56,7 @@ export function SSPaiCard({ item = {}, style = {} }) {
                 display: imageLoading ? "none" : "block",
               }}>
               <img
-                src={item.extra_content?.photo_url || null}
+                src={processImageUrl(item.extra_content?.photo_url) || null}
                 alt={item.title}
                 style={{
                   width: "100%",
@@ -69,7 +69,9 @@ export function SSPaiCard({ item = {}, style = {} }) {
               />
               {item.extra_content.corner && (
                 <img
-                  src={item.extra_content.corner?.icon_url || null}
+                  src={
+                    processImageUrl(item.extra_content.corner?.icon_url) || null
+                  }
                   style={{
                     position: "absolute",
                     top: ".5rem",
@@ -147,7 +149,11 @@ export function SSPaiCard({ item = {}, style = {} }) {
               <Flex align="center" gap={6}>
                 {isImageEnabled && (
                   <img
-                    src={item.extra_content.authors?.[0]?.photo_url || null}
+                    src={
+                      processImageUrl(
+                        item.extra_content.authors?.[0]?.photo_url
+                      ) || null
+                    }
                     alt={item.extra_content.authors?.[0]?.name}
                     style={{
                       width: 20,

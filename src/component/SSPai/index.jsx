@@ -8,7 +8,6 @@ import { sspai } from "@/servers/crawler";
 import { sortByOrder } from "../Common/commonData";
 import { PAGE_SIZE } from "../Common/commonData";
 
-// TODO 根据不同的tab处理不同的数据传入card展示
 export function SSPai({ initData }) {
   const [messageApi, contextHolder] = message.useMessage();
   const [tab, setTab] = useState("recommend");

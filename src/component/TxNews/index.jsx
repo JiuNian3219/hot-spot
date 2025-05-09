@@ -14,9 +14,7 @@ export function TxNews({ initData }) {
   };
   const page = useRef(1);
   const pageTotal = useRef(initData?.initHotData?.total);
-  const [hotRankings, setHotRankings] = useState(
-    sortByOrder(initData?.initHotData?.items || [])
-  );
+  const hotRankings = useRef(sortByOrder(initData?.initHotData?.items || []));
 
   useEffect(() => {
     let isMounted = true;
@@ -34,11 +32,12 @@ export function TxNews({ initData }) {
         sortByOrder(newData.items);
         // 阻止相同渲染
         if (
-          newData?.items === hotRankings.slice(-PAGE_SIZE, hotRankings.length)
+          newData?.items ===
+          hotRankings.current.slice(-PAGE_SIZE, hotRankings.current.length)
         )
           return;
         if (isMounted && newData) {
-          setHotRankings(newData?.items || []);
+          hotRankings.current = newData?.items || [];
         }
       } catch (error) {
         if (isMounted) {
@@ -68,10 +67,13 @@ export function TxNews({ initData }) {
       }
       sortByOrder(newData.items);
       // 阻止相同渲染
-      if (newData?.items === hotRankings.slice(-PAGE_SIZE, hotRankings.length))
+      if (
+        newData?.items ===
+        hotRankings.current.slice(-PAGE_SIZE, hotRankings.current.length)
+      )
         return;
       if (newData) {
-        setHotRankings((prev) => prev.concat(newData?.items));
+        hotRankings.current.concat(newData?.items);
       }
     } catch (error) {
       const errorMessage = {
@@ -106,9 +108,9 @@ export function TxNews({ initData }) {
         </>
       )}
       <InfiniteScroll
-        dataLength={hotRankings.length}
+        dataLength={hotRankings.current.length}
         next={fetchMoreData}
-        hasMore={hotRankings.length < pageTotal.current}
+        hasMore={hotRankings.current.length < pageTotal.current}
         loader={<Skeleton avatar paragraph={{ rows: 1 }} active />}
         endMessage={
           <a target="_blank" href={SITES_URL.txXinWen[tab]}>
@@ -117,14 +119,14 @@ export function TxNews({ initData }) {
         }
         scrollableTarget="scrollableDiv">
         <Flex vertical={true}>
-          {hotRankings.map((v, i) => (
+          {hotRankings.current.map((v, i) => (
             <div key={tab + i}>
               <TxNewsCard
                 tab={tab}
                 item={v}
                 style={{
                   borderRadius: `${
-                    i === hotRankings.length - 1 && "0 0 0.3rem 0.3rem"
+                    i === hotRankings.current.length - 1 && "0 0 0.3rem 0.3rem"
                   }`,
                 }}
               />

@@ -1,10 +1,10 @@
-import { UserOutlined } from '@ant-design/icons';
+import { UserOutlined } from "@ant-design/icons";
 import { Avatar, Flex, Layout, Menu, theme } from "antd";
 // import message from "@/store/modules/messageStore";
-import IconFont from "@/component/IconFont";
+import IconFont from "@/component/Common/IconFont";
 import { Link, Outlet } from "react-router";
 import { items } from "./RootData";
-import { useUser } from '@/hook/useUser/useUser';
+import { useUser } from "@/hook/useUser/useUser";
 const { Header, Content, Footer } = Layout;
 
 export default function Root() {
@@ -25,7 +25,11 @@ export default function Root() {
           boxShadow:
             "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px",
         }}>
-        <Flex style={{ width: "800px" }} gap={12} align="center" justify="space-between">
+        <Flex
+          style={{ width: "800px" }}
+          gap={12}
+          align="center"
+          justify="space-between">
           <IconFont
             icon={"#icon-S"}
             className={"icon-S"}
@@ -44,8 +48,8 @@ export default function Root() {
               alignItems: "center",
             }}
           />
-          <Link to="/user" >
-            <Avatar size={32} icon={ !isLoggedIn && <UserOutlined/>} >
+          <Link to="/user">
+            <Avatar size={32} icon={!isLoggedIn && <UserOutlined />}>
               {isLoggedIn && currentUser?.email && currentUser?.email[0]}
             </Avatar>
           </Link>

@@ -1,25 +1,15 @@
 import { ClockCircleOutlined, MessageOutlined } from "@ant-design/icons";
-import { Flex, Image, Skeleton, Typography } from "antd";
-import { useEffect, useState } from "react";
-import { formatNumberToWan, processImageUrl } from "../Common/commonData";
+import { Flex, Typography } from "antd";
+import { formatNumberToWan } from "../Common/commonData";
 import styles from "./ITHomeCard.module.css";
 import { useUser } from "@/hook/useUser/useUser";
+import ProxyImage from "../Common/ProxyImage/ProxyImage";
 const { Text } = Typography;
 
 export function ITHomeCard({ item = {}, style = {} }) {
   const { openInNewWindow, listDisplay } = useUser();
   const target = openInNewWindow ? "_blank" : "_self";
   const isImageEnabled = listDisplay === 0 ? true : false;
-  const [imageLoading, setImageLoading] = useState(true);
-  const [showImage, setShowImage] = useState(false);
-
-  // 添加50ms的图片加载延迟显示效果
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowImage(true);
-    }, 0.05 * 1000);
-    return () => clearTimeout(timer);
-  }, []);
 
   return (
     <Flex
@@ -35,37 +25,19 @@ export function ITHomeCard({ item = {}, style = {} }) {
       gap={16}>
       {/* Image section - responsive display */}
       {isImageEnabled && (
-        <a href={item.url} target={target}>
-          {imageLoading && item.extra_content?.photo_url && (
-            <Skeleton.Avatar
-              active
-              style={{
-                height: "108.9px",
-                width: "185.9px",
-                marginRight: "1rem",
-              }}
-              shape="square"
-            />
-          )}
-          {showImage && (
-            <Image
-              src={processImageUrl(item.extra_content?.photo_url)}
-              alt={item.title}
+        <a href={item.url} target={target} key={item.url}>
+          {
+            <ProxyImage
+              originalUrl={item.extra_content?.photo_url}
               style={{
                 height: "108.9px",
                 width: "185.9px",
                 borderRadius: "4px",
                 maxHeight: "160px",
                 objectFit: "cover",
-                display: imageLoading ? "none" : "block",
-                transition: "opacity 0.3s ease-in-out", // 添加平滑过渡效果
-                opacity: imageLoading ? 0 : 1,
               }}
-              preview={false}
-              onLoad={() => setImageLoading(false)}
-              onError={() => setImageLoading(false)}
             />
-          )}
+          }
         </a>
       )}
 

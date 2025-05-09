@@ -1,7 +1,8 @@
 import { Flex, Typography } from "antd";
-import { formatNumberToWan, processImageUrl } from "../Common/commonData";
+import { formatNumberToWan } from "../Common/commonData";
 import styles from "./DyCard.module.css";
 import { useUser } from "@/hook/useUser/useUser";
+import ProxyImage from "../Common/ProxyImage/ProxyImage";
 const { Text, Title } = Typography;
 
 export function DyCard({ item = {}, style = {} }) {
@@ -42,9 +43,8 @@ export function DyCard({ item = {}, style = {} }) {
             href={item.url}
             target={target}
             style={{ display: "block", flexShrink: 0 }}>
-            <img
-              src={processImageUrl(item.extra_content?.photo_url) || null}
-              alt={item.title}
+            <ProxyImage
+              originalUrl={item.extra_content?.photo_url || null}
               style={{
                 width: "175px",
                 height: "99px",
@@ -55,7 +55,7 @@ export function DyCard({ item = {}, style = {} }) {
           </a>
         )}
         {/* 文本内容 */}
-        <Flex flex={1} gap={8} justify="space-between">
+        <Flex vertical flex={1} gap={8} justify="space-between">
           {/* 标题和标签 */}
           <Flex gap={8} align="center" wrap="wrap">
             <a

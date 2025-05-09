@@ -35,7 +35,7 @@ export function BdTieBa({ initData }) {
       <Divider style={{ margin: "0" }} />
       <InfiniteScroll
         dataLength={hotRankings.length}
-        next={() => fetchMoreData()}
+        next={fetchMoreData}
         hasMore={hotRankings.length < initData.initHotData?.total}
         loader={<Skeleton avatar paragraph={{ rows: 1 }} active />}
         endMessage={

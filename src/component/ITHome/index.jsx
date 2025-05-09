@@ -15,9 +15,7 @@ export function ITHome({ initData }) {
   const page = useRef(1);
   const pageTotal = useRef(initData.initHotData?.total);
   const hotRankings = useRef(sortByOrder(initData.initHotData?.items));
-  const [showHotRankings, setShowHotRankings] = useState(
-    hotRankings.current.slice(0, PAGE_SIZE)
-  );
+  const showHotRankings = useRef(hotRankings.current.slice(0, PAGE_SIZE));
 
   useEffect(() => {
     let isMounted = true;
@@ -35,7 +33,7 @@ export function ITHome({ initData }) {
 
           sortByOrder(newData?.items);
           pageTotal.current = newData.total;
-          setShowHotRankings(newData?.items || []);
+          showHotRankings.current = newData?.items || [];
           pageTotal.current = newData.total;
           return;
         }
@@ -48,7 +46,7 @@ export function ITHome({ initData }) {
         if (!isMounted || !newData) return;
         sortByOrder(newData);
         hotRankings.current = newData;
-        setShowHotRankings(hotRankings.current || []);
+        showHotRankings.current = hotRankings.current || [];
         pageTotal.current = hotRankings.current.length;
       } catch (error) {
         if (isMounted) {
@@ -85,7 +83,7 @@ export function ITHome({ initData }) {
         )
           return;
         if (newData) {
-          setShowHotRankings((prev) => prev.concat(newData?.items));
+          showHotRankings.current.concat(newData?.items);
           return;
         }
       }
@@ -94,7 +92,7 @@ export function ITHome({ initData }) {
         showHotRankings.length,
         showHotRankings.length + PAGE_SIZE
       );
-      setShowHotRankings((prev) => prev.concat(newData));
+      showHotRankings.current.concat(newData?.items);
       pageTotal.current += PAGE_SIZE;
     } catch (error) {
       const errorMessage = {
@@ -126,9 +124,9 @@ export function ITHome({ initData }) {
         }}
       />
       <InfiniteScroll
-        dataLength={showHotRankings.length}
+        dataLength={showHotRankings.current.length}
         next={fetchMoreData}
-        hasMore={showHotRankings.length < pageTotal.current}
+        hasMore={showHotRankings.current.length < pageTotal.current}
         loader={<Skeleton avatar paragraph={{ rows: 1 }} active />}
         endMessage={
           <a target="_blank" href={SITES_URL.itZhiJia}>
@@ -137,13 +135,14 @@ export function ITHome({ initData }) {
         }
         scrollableTarget="scrollableDiv">
         <Flex vertical={true}>
-          {showHotRankings?.map((v, i) => (
+          {showHotRankings.current?.map((v, i) => (
             <div key={tab + i}>
               <ITHomeCard
                 item={v}
                 style={{
                   borderRadius: `${
-                    i === showHotRankings.length - 1 && "0 0 0.3rem 0.3rem"
+                    i === showHotRankings.current.length - 1 &&
+                    "0 0 0.3rem 0.3rem"
                   }`,
                 }}
               />

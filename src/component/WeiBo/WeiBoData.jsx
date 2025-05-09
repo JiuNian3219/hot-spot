@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import IconFont from "../IconFont";
+import IconFont from "../Common/IconFont";
 
 const items = [
   {
