@@ -1,21 +1,20 @@
-import { Flex, Skeleton, Typography } from "antd";
 import {
-  ClockCircleOutlined,
-  ThunderboltOutlined,
-  MessageOutlined,
+    ClockCircleOutlined,
+    MessageOutlined,
+    ThunderboltOutlined,
 } from "@ant-design/icons";
-import { formatNumberToWan, processImageUrl } from "../Common/commonData";
-import styles from "./SSPaiCard.module.css";
-import { useSelector } from "react-redux";
+import { Flex, Skeleton, Typography } from "antd";
 import { useEffect, useState } from "react";
+import { formatNumberToWan } from "../Common/commonData";
+import styles from "./SSPaiCard.module.css";
+import { useUser } from "@/hook/useUser/useUser";
 
 const { Text, Title } = Typography;
 
 export function SSPaiCard({ item = {}, style = {} }) {
-  const target = useSelector((state) => state.userSetting.target);
-  const isImageEnabled = useSelector(
-    (state) => state.userSetting.isImageEnabled
-  );
+  const { openInNewWindow, listDisplay } = useUser();
+  const target = openInNewWindow ? "_blank" : "_self";
+  const isImageEnabled = listDisplay === 0 ? true : false;
   const [imageLoading, setImageLoading] = useState(true);
   const [showImage, setShowImage] = useState(false);
 

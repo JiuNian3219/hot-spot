@@ -1,12 +1,13 @@
 import { Flex, Typography } from "antd";
-import { formatOrderToIcon } from "./FXBaoGaoData";
 import styles from "./FXBaoGaoCard.module.css";
-import { useSelector } from "react-redux";
+import { formatOrderToIcon } from "./FXBaoGaoData";
+import { useUser } from "@/hook/useUser/useUser";
 
 const { Text, Link, Title } = Typography;
 
 export default function FXBaoGaoCard({ item = {}, style = {} }) {
-  const target = useSelector((state) => state.userSetting.target);
+  const { openInNewWindow } = useUser();
+  const target = openInNewWindow ? "_blank" : "_self";
   return (
     <Flex
       className={styles["report-card"]}

@@ -1,7 +1,5 @@
-import { Link } from "react-router";
 import { SITES } from "@/component/Common/commonData";
 import IconFont from "@/component/IconFont";
-import { AllSite } from "@/component/AllSite";
 import { WeiBo } from "@/component/WeiBo";
 import { ZhiHu } from "@/component/ZhiHu";
 import { ITHome } from "@/component/ITHome";
@@ -29,35 +27,10 @@ import {
   kr36,
 } from "@/servers/crawler";
 import { useSelector } from "react-redux";
+import { useUser } from "@/hook/useUser/useUser";
 const PAGE_SIZE = 10;
 
 const items = [
-  // {
-  //   key: SITES.allSite,
-  //   label: <Link to={`/comprehensive?tab=${SITES.allSite}`}>全站</Link>,
-  //   icon: (
-  //     <IconFont
-  //       icon={"#icon-S"}
-  //       className={"icon-S"}
-  //       width={"1.5rem"}
-  //       height={"1.5rem"}
-  //       viewBox={"-20 -25 100 100"}
-  //     />
-  //   ),
-  // },
-  {
-    key: SITES.fxBaoGao,
-    label: "发现报告",
-    icon: (
-      <IconFont
-        icon={"#icon-weibiaoti-1-05"}
-        className={"icon-weibiaoti-1-05"}
-        width={"1.5rem"}
-        height={"1.5rem"}
-        viewBox={"-20 -25 100 100"}
-      />
-    ),
-  },
   {
     key: SITES.txXinWen,
     label: "腾讯新闻",
@@ -65,71 +38,6 @@ const items = [
       <IconFont
         icon={"#icon-tengxunxinwen"}
         className={"icon-tengxunxinwen"}
-        width={"1.5rem"}
-        height={"1.5rem"}
-        viewBox={"-20 -25 100 100"}
-      />
-    ),
-  },
-  {
-    key: SITES.xlWeiBo,
-    label: "新浪微博",
-    icon: (
-      <IconFont
-        icon={"#icon-xinlangweibo"}
-        className={"icon-xinlangweibo"}
-        width={"1.5rem"}
-        height={"1.5rem"}
-        viewBox={"-20 -25 100 100"}
-      />
-    ),
-  },
-  {
-    key: SITES.bdTieBa,
-    label: "百度贴吧",
-    icon: (
-      <IconFont
-        icon={"#icon-baidutieba"}
-        className={"icon-baidutieba"}
-        width={"1.5rem"}
-        height={"1.5rem"}
-        viewBox={"-20 -25 100 100"}
-      />
-    ),
-  },
-  {
-    key: SITES.dy,
-    label: "抖音",
-    icon: (
-      <IconFont
-        icon={"#icon-douyin"}
-        className={"icon-douyin"}
-        width={"1.5rem"}
-        height={"1.5rem"}
-        viewBox={"-20 -25 100 100"}
-      />
-    ),
-  },
-  {
-    key: SITES.ssPai,
-    label: "少数派",
-    icon: (
-      <IconFont
-        icon={"#icon-sspai"}
-        className={"icon-sspai"}
-        width={"1.5rem"}
-        height={"1.5rem"}
-        viewBox={"-20 -25 100 100"}
-      />
-    ),
-  },
-  {
-    key: SITES.ppXinWen,
-    label: "澎湃新闻",
-    icon: (
-      <IconFont
-        icon={"#icon-a_pengpaixinwen"}
-        className={"icon-a_pengpaixinwen"}
         width={"1.5rem"}
         height={"1.5rem"}
         viewBox={"-20 -25 100 100"}
@@ -150,8 +58,73 @@ const items = [
     ),
   },
   {
-    key: SITES.dcDi,
-    label: "懂车帝",
+    key: SITES.dy,
+    label: "抖音",
+    icon: (
+      <IconFont
+        icon={"#icon-douyin"}
+        className={"icon-douyin"}
+        width={"1.5rem"}
+        height={"1.5rem"}
+        viewBox={"-20 -25 100 100"}
+      />
+    ),
+  },
+  {
+    key: SITES.xlWeiBo,
+    label: "新浪微博",
+    icon: (
+      <IconFont
+        icon={"#icon-xinlangweibo"}
+        className={"icon-xinlangweibo"}
+        width={"1.5rem"}
+        height={"1.5rem"}
+        viewBox={"-20 -25 100 100"}
+      />
+    ),
+  },
+  {
+    key: SITES.ppXinWen,
+    label: "澎湃新闻",
+    icon: (
+      <IconFont
+        icon={"#icon-a_pengpaixinwen"}
+        className={"icon-a_pengpaixinwen"}
+        width={"1.5rem"}
+        height={"1.5rem"}
+        viewBox={"-20 -25 100 100"}
+      />
+    ),
+  },
+  {
+    key: SITES.bdTieBa,
+    label: "百度贴吧",
+    icon: (
+      <IconFont
+        icon={"#icon-baidutieba"}
+        className={"icon-baidutieba"}
+        width={"1.5rem"}
+        height={"1.5rem"}
+        viewBox={"-20 -25 100 100"}
+      />
+    ),
+  },
+  {
+    key: SITES.ssPai,
+    label: "少数派",
+    icon: (
+      <IconFont
+        icon={"#icon-sspai"}
+        className={"icon-sspai"}
+        width={"1.5rem"}
+        height={"1.5rem"}
+        viewBox={"-20 -25 100 100"}
+      />
+    ),
+  },
+  {
+    key: SITES["36kr"],
+    label: "36氪",
     icon: (
       <IconFont
         icon={"#icon-dongchedi"}
@@ -176,6 +149,19 @@ const items = [
     ),
   },
   {
+    key: SITES.fxBaoGao,
+    label: "发现报告",
+    icon: (
+      <IconFont
+        icon={"#icon-a_pengpaixinwen"}
+        className={"icon-a_pengpaixinwen"}
+        width={"1.5rem"}
+        height={"1.5rem"}
+        viewBox={"-20 -25 100 100"}
+      />
+    ),
+  },
+  {
     key: SITES.xfZuo,
     label: "小饭桌",
     icon: (
@@ -193,12 +179,12 @@ const items = [
     ),
   },
   {
-    key: SITES["36kr"],
-    label: "36氪",
+    key: SITES.dcDi,
+    label: "懂车帝",
     icon: (
       <IconFont
-        icon={"#icon-a-36kr"}
-        className={"icon-a-36kr"}
+        icon={"#icon-dongchedi"}
+        className={"icon-dongchedi"}
         width={"1.5rem"}
         height={"1.5rem"}
         viewBox={"-20 -25 100 100"}
@@ -215,8 +201,6 @@ const items = [
  */
 const getComponentByTab = (tab, initData) => {
   switch (tab) {
-    // case SITES.allSite:
-    //   return <AllSite />;
     case SITES.xlWeiBo:
       return <WeiBo initData={initData} />;
     case SITES.zh:
@@ -242,8 +226,7 @@ const getComponentByTab = (tab, initData) => {
     case SITES.xfZuo:
       return <XFZuo initData={initData} />;
     default:
-      return <FXBaoGao initHotRankings={initData?.initHotData?.items} />;
-    // return <AllSite />;
+      return <TxNews initData={initData} />;
   }
 };
 
@@ -254,8 +237,6 @@ const getComponentByTab = (tab, initData) => {
  */
 const getInitHotDataByTab = async (tab) => {
   switch (tab) {
-    // case SITES.allSite:
-    //   return [];
     case SITES.xlWeiBo:
       return {
         initHotData: { items: await weibo.getHot() },
@@ -305,7 +286,10 @@ const getInitHotDataByTab = async (tab) => {
         initHotData: await xfz.getHotPage(1, PAGE_SIZE),
       };
     default:
-      return { initHotData: { items: await fxbaogao.getDaily() } };
+      return {
+        initHotData: await qqnews.getHotPage(1, PAGE_SIZE),
+        hotRankingsTop: await qqnews.getTop(),
+      };
   }
 };
 
@@ -313,10 +297,8 @@ const getInitHotDataByTab = async (tab) => {
  * 根据isImageEnable选择是否展示icon
  */
 function getItems() {
-  const isImageEnabled = useSelector(
-    (state) => state.userSetting.isImageEnabled
-  );
-  return isImageEnabled
+  const { listDisplay } = useUser();
+  return listDisplay == 0
     ? items
     : items.map((i) => {
         delete i.icon;

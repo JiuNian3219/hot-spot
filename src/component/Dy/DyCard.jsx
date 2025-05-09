@@ -1,12 +1,13 @@
 import { Flex, Typography } from "antd";
 import { formatNumberToWan, processImageUrl } from "../Common/commonData";
 import styles from "./DyCard.module.css";
-import { useSelector } from "react-redux";
+import { useUser } from "@/hook/useUser/useUser";
 const { Text, Title } = Typography;
 
 export function DyCard({ item = {}, style = {} }) {
-  const target = useSelector((state) => state.userSetting.target);
-  const isImageEnabled = useSelector((state) => state.isImageEnabled);
+  const { openInNewWindow, listDisplay } = useUser();
+  const target = openInNewWindow ? "_blank" : "_self";
+  const isImageEnabled = listDisplay === 0 ? true : false;
   return (
     <Flex
       style={{

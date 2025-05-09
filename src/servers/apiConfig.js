@@ -1,7 +1,14 @@
 // 该文件用于配置接口的路径和请求方式
 export default {
   // 请求方式 + 请求路径
-  user: {},
+  user: {
+    code: "POST /user/code",
+    login: "POST /user/login",
+    logout: "POST /user/logout",
+    info: "GET /user/info",
+    subscribe: "PUT /user/subscribe",
+    update: "PUT /user/update",
+  },
   zhihu: {
     hot: "GET /zhihu/hot",
     hotPage: "GET /zhihu/hot/page",

@@ -4,14 +4,13 @@ import { useState } from "react";
 import { processImageUrl } from "../Common/commonData";
 import styles from "./BdTieBaCard.module.css";
 import { formatNumberToWan } from "../Common/commonData";
-import { useSelector } from "react-redux";
+import { useUser } from "@/hook/useUser/useUser";
 const { Text, Title } = Typography;
 
 export function BdTieBaCard({ item = {}, style = {} }) {
-  const target = useSelector((state) => state.userSetting.target);
-  const isImageEnabled = useSelector(
-    (state) => state.userSetting.isImageEnabled
-  );
+  const { listDisplay, openInNewWindow } = useUser();
+  const target = openInNewWindow ? "_blank" : "_self";
+  const isImageEnabled = listDisplay === 0 ? true : false;
   const [imageLoading, setImageLoading] = useState(true);
   const [showImage, setShowImage] = useState(false);
 

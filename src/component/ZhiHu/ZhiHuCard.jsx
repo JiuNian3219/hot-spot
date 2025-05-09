@@ -1,13 +1,14 @@
-import { Flex, Typography } from "antd";
 import { FireOutlined } from "@ant-design/icons";
+import { Flex, Typography } from "antd";
 import { formatNumberToWan } from "../Common/commonData";
-import { useSelector } from "react-redux";
 import styles from "./ZhiHuCard.module.css";
+import { useUser } from "@/hook/useUser/useUser";
 
 const { Text, Title } = Typography;
 
 export function ZhiHuCard({ item = {}, style = {} }) {
-  const target = useSelector((state) => state.userSetting.target);
+  const { openInNewWindow } = useUser();
+  const target = openInNewWindow ? "_blank" : "_self";
   return (
     <Flex
       style={{

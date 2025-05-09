@@ -1,10 +1,11 @@
-import { Flex, Typography, Tag, Divider } from "antd";
-import { useSelector } from "react-redux";
+import { Divider, Flex, Tag, Typography } from "antd";
 import styles from "./TSKrNewsFlashesCard.module.css";
+import { useUser } from "@/hook/useUser/useUser";
 const { Text, Link } = Typography;
 
 export function TSKrNewsFlashesCard({ item = {}, style = {} }) {
-  const target = useSelector((state) => state.userSetting.target);
+  const { openInNewWindow } = useUser();
+  const target = openInNewWindow ? "_blank" : "_self";
   return (
     <>
       <Flex

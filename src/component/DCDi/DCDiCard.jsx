@@ -1,12 +1,13 @@
 import { Flex, Typography } from "antd";
 import { getOrderIcon } from "../Common/commonData";
-import { useSelector } from "react-redux";
 import styles from "./DCDiCard.module.css";
+import { useUser } from "@/hook/useUser/useUser";
 
 const { Title } = Typography;
 
 export function DCDiCard({ item = {}, style = {} }) {
-  const target = useSelector((state) => state.userSetting.target);
+  const { openInNewWindow } = useUser();
+  const target = openInNewWindow ? "_blank" : "_self";
   return (
     <a
       href={item.url}

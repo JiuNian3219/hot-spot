@@ -1,13 +1,12 @@
-import { Flex, Image, Typography, Tag, Divider, Skeleton } from "antd";
-const { Text, Title, Paragraph } = Typography;
-import { formatNumberToWan, processImageUrl } from "../Common/commonData";
-import { useSelector } from "react-redux";
+import { Divider, Flex, Tag, Typography } from "antd";
+import { formatNumberToWan } from "../Common/commonData";
 import styles from "./ThirtySixKrCard.module.css";
-import { TOP_THREE, TABS } from "./ThirtySixKrData";
-import { useEffect, useState } from "react";
+import { useUser } from "@/hook/useUser/useUser";
+const { Text, Title, Paragraph } = Typography;
 
 export function ThirtySixKrCard({ item = {}, style = {}, tab = "webNews" }) {
-  const target = useSelector((state) => state.userSetting.target);
+  const { openInNewWindow } = useUser();
+  const target = openInNewWindow ? "_blank" : "_self";
   const isImageEnabled = useSelector(
     (state) => state.userSetting.isImageEnabled
   );

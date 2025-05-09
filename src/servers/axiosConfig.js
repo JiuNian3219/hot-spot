@@ -1,27 +1,13 @@
 // import { message } from "antd";
 import axios from "axios";
 import { ERROR_MESSAGE, ERROR_TYPE } from "./constants";
-import message from "@/store/modules/messageStore";
+import { message } from "antd";
 
 const instance = axios.create({
-  baseURL: "http://127.0.0.1:5000",
+  baseURL: "http://localhost:5000",
   timeout: 10 * 1000,
+  withCredentials: true,
 });
-
-// 防止短时间重复提交相同请求
-let pendingRequests = [];
-
-const addRequestQueue = (config) => {
-  pendingRequests.push(config);
-};
-
-const removeRequestQueue = (config) => {
-  pendingRequests = pendingRequests.filter((item) => item !== config);
-};
-
-const isRepeatRequest = (config) => {
-  return pendingRequests.includes(config);
-};
 
 // 处理请求参数，讲请求参数中的变量替换为实际值，如：/api/get/{id}，将{id}替换为params中的值
 instance.interceptors.request.use((config) => {
@@ -35,6 +21,7 @@ instance.interceptors.request.use((config) => {
     }
   });
   config.url = url;
+  console.log("Request URL: ", config);
   return config;
 });
 
@@ -48,26 +35,8 @@ instance.interceptors.request.use((config) => {
   return config;
 });
 
-instance.interceptors.request.use(
-  (config) => {
-    if (isRepeatRequest(config)) {
-      return new Promise(() => {});
-    }
-    addRequestQueue(config);
-    const token = localStorage.getItem("token");
-    if (token) {
-      config.headers["Authorization"] = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error) => {
-    return Promise.reject(error);
-  }
-);
-
 instance.interceptors.response.use(
   (response) => {
-    removeRequestQueue(response.config);
     const { data, msg, success } = response.data;
     if (success) {
       return data;
@@ -80,12 +49,16 @@ instance.interceptors.response.use(
     });
   },
   (error) => {
+    console.log("Error: ", error);
     let errorMessage = ERROR_MESSAGE[500];
     if (error.response) {
       switch (error.response.status) {
         case 401:
           errorMessage = ERROR_MESSAGE[401];
-          message.error(ERROR_MESSAGE[401]);
+          message.error(ERROR_MESSAGE[401] + "，正在前往登录页面...");
+          // setTimeout(() => {
+          //   window.location.href = "/user/login";
+          // }, 2000)
           break;
         case 404:
           errorMessage = ERROR_MESSAGE[404];

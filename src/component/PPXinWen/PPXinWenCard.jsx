@@ -1,16 +1,15 @@
-import { Flex, Image, Typography, Skeleton } from "antd";
-import { processImageUrl, formatNumberToWan } from "../Common/commonData";
-import { useSelector } from "react-redux";
-import { useState, useEffect } from "react";
+import { Flex, Image, Skeleton, Typography } from "antd";
+import { useEffect, useState } from "react";
+import { formatNumberToWan, processImageUrl } from "../Common/commonData";
 import styles from "./PPXinWenCard.module.css";
+import { useUser } from "@/hook/useUser/useUser";
 
 const { Text, Title } = Typography;
 
 export function PPXinWenCard({ item = {}, style = {} }) {
-  const target = useSelector((state) => state.userSetting.target);
-  const isImageEnabled = useSelector(
-    (state) => state.userSetting.isImageEnabled
-  );
+  const { openInNewWindow, listDisplay } = useUser();
+  const target = openInNewWindow ? "_blank" : "_self";
+  const isImageEnabled = listDisplay === 0 ? true : false;
   const [imageLoading, setImageLoading] = useState(true);
   const [showImage, setShowImage] = useState(false);
 

@@ -1,16 +1,15 @@
-import { Flex, Typography, Skeleton, Image } from "antd";
 import { ClockCircleOutlined, MessageOutlined } from "@ant-design/icons";
-import { processImageUrl, formatNumberToWan } from "../Common/commonData";
-import { useState, useEffect } from "react";
-import { useSelector } from "react-redux";
+import { Flex, Image, Skeleton, Typography } from "antd";
+import { useEffect, useState } from "react";
+import { formatNumberToWan, processImageUrl } from "../Common/commonData";
 import styles from "./ITHomeCard.module.css";
+import { useUser } from "@/hook/useUser/useUser";
 const { Text } = Typography;
 
 export function ITHomeCard({ item = {}, style = {} }) {
-  const target = useSelector((state) => state.userSetting.target);
-  const isImageEnabled = useSelector(
-    (state) => state.userSetting.isImageEnabled
-  );
+  const { openInNewWindow, listDisplay } = useUser();
+  const target = openInNewWindow ? "_blank" : "_self";
+  const isImageEnabled = listDisplay === 0 ? true : false;
   const [imageLoading, setImageLoading] = useState(true);
   const [showImage, setShowImage] = useState(false);
 
