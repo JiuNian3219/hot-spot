@@ -20,9 +20,9 @@ export function ThirtySixKr({ initData }) {
     setTab(key);
   };
   const page = useRef(1);
-  const pageTotal = useRef(initData.initHotData.total);
+  const pageTotal = useRef(initData.initHotData?.total);
   const [hotRankings, setHotRankings] = useState(
-    sortByOrder(initData.initHotData.items || [])
+    sortByOrder(initData.initHotData?.items || [])
   );
 
   useEffect(() => {
@@ -34,7 +34,7 @@ export function ThirtySixKr({ initData }) {
         page.current = 1;
         newData = await getHotDataByTab(page.current, tab);
         pageTotal.current = newData.total;
-        sortByOrder(newData.items);
+        sortByOrder(newData?.items);
         // 阻止相同渲染
         if (
           newData?.items === hotRankings.slice(-PAGE_SIZE, hotRankings.length)

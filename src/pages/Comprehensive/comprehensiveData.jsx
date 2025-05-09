@@ -236,13 +236,13 @@ const getComponentByTab = (tab, initData) => {
     case SITES["36kr"]:
       return <ThirtySixKr initData={initData} />;
     case SITES.fxBaoGao:
-      return <FXBaoGao initHotRankings={initData.initHotData.items} />;
+      return <FXBaoGao initHotRankings={initData?.initHotData?.items} />;
     case SITES.dcDi:
-      return <DCDi initHotRankings={initData.initHotData.items} />;
+      return <DCDi initHotRankings={initData?.initHotData?.items} />;
     case SITES.xfZuo:
       return <XFZuo initData={initData} />;
     default:
-      return <FXBaoGao initHotRankings={initData.initHotData.items} />;
+      return <FXBaoGao initHotRankings={initData?.initHotData?.items} />;
     // return <AllSite />;
   }
 };

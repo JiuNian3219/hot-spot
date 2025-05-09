@@ -77,12 +77,50 @@ const getOrderIcon = (order, top) => {
 };
 
 /**
- * 代理突破图片防盗链封锁
- * @param {string} url
- * @returns {string} 封装后的url通过代理访问
+ * 智能图片防盗链处理
+ * @param {string} url - 原始图片URL
+ * @param {object} [options] - 配置项
+ * @param {number} [options.timeout=3000] - 测试请求超时(ms)
+ * @param {string} [options.proxy='https://images.weserv.nl/?url='] - 代理服务地址
+ * @returns {Promise<string>} 处理后的URL
  */
-const processImageUrl = (url) => {
-  return "https://images.weserv.nl/?url=" + url;
+const processImageUrl = (url, options = {}) => {
+  const { timeout = 3000, proxy = "https://images.weserv.nl/?url=" } = options;
+
+  // 空URL或已经是代理URL直接返回
+  if (!url || url.startsWith(proxy)) return url;
+
+  (async () => {
+    try {
+      // 创建测试请求
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeout);
+
+      const testRes = await fetch(url, {
+        method: "HEAD",
+        signal: controller.signal,
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+      });
+
+      clearTimeout(timer);
+
+      // 状态码200且Content-Type是图片类型
+      if (
+        testRes.ok &&
+        testRes.headers.get("Content-Type")?.startsWith("image/")
+      ) {
+        return url; // 直接使用原URL
+      }
+    } catch (e) {
+      console.debug(`[ImageProxy] 测试请求失败: ${e.message}`, url);
+    }
+  })();
+
+  // 触发代理
+  const encodedURL = encodeURIComponent(url);
+  console.log(`${proxy}${encodedURL}`);
+  return `${proxy}${encodedURL}`;
 };
 
 /**

@@ -9,7 +9,7 @@ import { PAGE_SIZE } from "../Common/commonData";
 
 export function PPXinWen({ initData }) {
   const [messageApi, contextHolder] = message.useMessage();
-  const pageTotal = useRef(initData.initHotData.total);
+  const pageTotal = useRef(initData.initHotData?.total);
   const page = useRef(1);
   const [hotRankings, setHotRankings] = useState(
     initData.initHotData?.items || []

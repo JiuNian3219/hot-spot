@@ -128,7 +128,7 @@ export function SSPaiCard({ item = {}, style = {} }) {
               color: "#666",
               fontSize: 14,
               minHeight: "2rem",
-              maxWidth: item.extra_content?.photo_url ? "35rem" : "50rem",
+              maxWidth: item.extra_content?.photo_url ? "35rem" : "48m",
             }}>
             {item.extra_content.intro}
           </Typography.Paragraph>

@@ -18,7 +18,7 @@ export default function FXBaoGaoCard({ item = {}, style = {} }) {
       {/* 序号展示（左侧） */}
       <Flex justify="center" align="center">
         <img
-          src={formatOrderToIcon[item.order]}
+          src={formatOrderToIcon[item.order] || null}
           style={{ width: "100%", height: "100%", objectFit: "cover" }}></img>
       </Flex>
 

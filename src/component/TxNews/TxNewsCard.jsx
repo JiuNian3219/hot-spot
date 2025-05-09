@@ -98,7 +98,7 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
                 level={5}
                 ellipsis={{ rows: 2, expandable: true }}
                 style={{
-                  maxWidth: item.extra_content?.photo_url ? "36rem" : "50rem",
+                  maxWidth: item.extra_content?.photo_url ? "36rem" : "48rem",
                   margin: 0,
                   fontSize: "1rem",
                   "@media (minWidth: 768px)": {
@@ -112,10 +112,10 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
               <Typography.Paragraph
                 type="secondary"
                 ellipsis={{
-                  rows: item.title.length > 35 ? 1 : 2,
+                  rows: item.title?.length ? 1 : 2,
                 }}
                 style={{
-                  maxWidth: item.extra_content?.photo_url ? "36rem" : "50rem",
+                  maxWidth: item.extra_content?.photo_url ? "36rem" : "48rem",
                   marginTop: ".5rem",
                   minHeight: "2rem",
                   marginBottom: 0,

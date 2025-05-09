@@ -54,7 +54,7 @@ export function DyCard({ item = {}, style = {} }) {
           </a>
         )}
         {/* 文本内容 */}
-        <Flex vertical flex={1} gap={8} justify="space-between">
+        <Flex flex={1} gap={8} justify="space-between">
           {/* 标题和标签 */}
           <Flex gap={8} align="center" wrap="wrap">
             <a

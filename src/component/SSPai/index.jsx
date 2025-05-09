@@ -16,9 +16,9 @@ export function SSPai({ initData }) {
     setTab(key);
   };
   const page = useRef(1);
-  const pageTotal = useRef(initData.initHotData.total);
+  const pageTotal = useRef(initData.initHotData?.total);
   const [hotRankings, setHotRankings] = useState(
-    sortByOrder(initData.initHotData.items || [])
+    sortByOrder(initData.initHotData?.items || [])
   );
 
   useEffect(() => {
@@ -34,7 +34,7 @@ export function SSPai({ initData }) {
           newData = await sspai.getLatestPage(page.current, PAGE_SIZE);
         }
         pageTotal.current = newData.total;
-        sortByOrder(newData.items);
+        sortByOrder(newData?.items);
         // 阻止相同渲染
         if (
           newData?.items === hotRankings.slice(-PAGE_SIZE, hotRankings.length)
@@ -70,7 +70,7 @@ export function SSPai({ initData }) {
       } else if (tab === TABS.recommend) {
         newData = await sspai.getRecommendPage(page.current, PAGE_SIZE);
       }
-      sortByOrder(newData.items);
+      sortByOrder(newData?.items);
       // 阻止相同渲染
       if (newData?.items === hotRankings.slice(-PAGE_SIZE, hotRankings.length))
         return;

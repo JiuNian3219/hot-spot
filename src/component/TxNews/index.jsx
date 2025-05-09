@@ -13,9 +13,9 @@ export function TxNews({ initData }) {
     setTab(key);
   };
   const page = useRef(1);
-  const pageTotal = useRef(initData.initHotData.total);
+  const pageTotal = useRef(initData?.initHotData?.total);
   const [hotRankings, setHotRankings] = useState(
-    sortByOrder(initData.initHotData.items || [])
+    sortByOrder(initData?.initHotData?.items || [])
   );
 
   useEffect(() => {
@@ -99,9 +99,9 @@ export function TxNews({ initData }) {
             "rgba(0, 0, 0, 0.1) 0px 0px 5px 0px, rgba(0, 0, 0, 0.1) 0px 0px 1px 0px",
         }}
       />
-      {tab === "hotSpot" && (
+      {tab === "hotSpot" && initData?.hotRankingsTop && (
         <>
-          <TxNewsCard tab={tab} item={initData?.hotRankingsTop[0]} />
+          <TxNewsCard tab={tab} item={initData?.hotRankingsTop?.[0]} />
           <Divider style={{ margin: "0" }} />
         </>
       )}

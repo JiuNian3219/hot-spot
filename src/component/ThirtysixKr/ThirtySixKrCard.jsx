@@ -1,17 +1,33 @@
-import { Flex, Image, Typography, Tag, Divider } from "antd";
+import { Flex, Image, Typography, Tag, Divider, Skeleton } from "antd";
 const { Text, Title, Paragraph } = Typography;
 import { formatNumberToWan, processImageUrl } from "../Common/commonData";
 import { useSelector } from "react-redux";
 import styles from "./ThirtySixKrCard.module.css";
+import { TOP_THREE, TABS } from "./ThirtySixKrData";
+import { useEffect, useState } from "react";
 
 export function ThirtySixKrCard({ item = {}, style = {}, tab = "webNews" }) {
   const target = useSelector((state) => state.userSetting.target);
+  const isImageEnabled = useSelector(
+    (state) => state.userSetting.isImageEnabled
+  );
+  const [imageLoader, setImageLoader] = useState(true);
+  const [showImage, setShowImage] = useState(false);
+
+  // 最小延迟防止闪烁
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowImage(true);
+    }, 0.05 * 1000);
+    return () => clearTimeout(timer);
+  });
+
   // 根据tab类型获取右侧显示数据
   const getRightContent = () => {
     const commonStyle = { margin: 0, fontSize: 12, color: "#666" };
 
     switch (tab) {
-      case "webNews":
+      case TABS.webNews:
         return (
           <Flex align="center" gap={4}>
             <Text type="secondary" style={commonStyle}>
@@ -19,7 +35,7 @@ export function ThirtySixKrCard({ item = {}, style = {}, tab = "webNews" }) {
             </Text>
           </Flex>
         );
-      case "hotRenQi":
+      case TABS.hotRenQi:
         return (
           <Flex align="center" gap={4}>
             <Text strong style={{ color: "#ff4d4f" }}>
@@ -30,8 +46,8 @@ export function ThirtySixKrCard({ item = {}, style = {}, tab = "webNews" }) {
             </Text>
           </Flex>
         );
-      case "hotZongHe":
-      case "hotShouCang":
+      case TABS.hotZongHe:
+      case TABS.hotShouCang:
         return (
           <Flex align="center" gap={4}>
             <Text strong style={{ color: "#ff4d4f" }}>
@@ -50,59 +66,96 @@ export function ThirtySixKrCard({ item = {}, style = {}, tab = "webNews" }) {
   return (
     <>
       <Flex
+        gap={12}
         style={{
           backgroundColor: "white",
           boxShadow: "rgba(0, 0, 0, 0.1) 0px 1px 3px 0px",
           overflow: "hidden",
           padding: "12px",
           ...style,
-        }}
-        vertical>
-        {/* <a
-          href={item.url}
-          target={target}
-          style={{ textDecoration: "none", color: "inherit" }}
-          >
-       
-          <div
-            style={{
-              position: "relative",
-              margin: 0,
-              background: "#f5f5f5",
-            }}>
-            <Image
-              src={processImageUrl(item?.extra_content?.photo_url)}
-              alt={item.title}
-              preview={false}
+        }}>
+        {isImageEnabled && (
+          <a
+            href={item.url}
+            target={target}
+            style={{ margin: 0, textDecoration: "none", color: "inherit" }}>
+            <div
               style={{
-                position: "absolute",
-                top: 0,
-                left: 0,
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-              }}
-            />
-            {tab === "webNews" && item.icon_url && (
-              <img
-                src={processImageUrl(item.icon_url) || null}
-                style={{
-                  position: "absolute",
-                  bottom: 8,
-                  right: 8,
-                  width: 24,
-                  height: 24,
-                  borderRadius: "50%",
-                  border: "1px solid #fff",
-                }}
-                alt="来源图标"
-              />
-            )}
-          </div>
-        </a> */}
+                position: "relative",
+                margin: 0,
+                background: "#f5f5f5",
+                height: "108.9px",
+                width: "185.9px",
+              }}>
+              {showImage && (
+                <>
+                  <img
+                    src={item?.extra_content?.photo_url || null}
+                    alt={item.title}
+                    preview={false}
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      height: "108.9px",
+                      width: "185.9px",
+                      objectFit: "cover",
+                      display: imageLoader ? "none" : "block",
+                    }}
+                    onLoad={() => setImageLoader(false)}
+                    onError={() => setImageLoader(false)}
+                  />
+                  {tab === TABS.webNews && item.extra_content.keywords && (
+                    <a
+                      href={item.extra_content?.keywords[0].url}
+                      target={target}
+                      style={{
+                        position: "absolute",
+                        top: 8,
+                        left: 8,
+                        border: "1px solid #fff",
+                        color: "#fff",
+                        backgroundColor: "#373737",
+                        textAlign: "center",
+                        padding: "0 8px",
+                        height: "20px",
+                        lineHeight: "20px",
+                        fontSize: "13px",
+                      }}>
+                      {item.extra_content?.keywords[0].name}
+                    </a>
+                  )}
+                  {tab !== TABS.webNews && [1, 2, 3].includes(item.order) && (
+                    <img
+                      src={TOP_THREE[item.order] || null}
+                      style={{
+                        position: "absolute",
+                        top: "-.6rem",
+                        left: "-.6rem",
+                        width: "60px",
+                        height: "38px",
+                      }}
+                    />
+                  )}
+                  {imageLoader && (
+                    <Skeleton.Avatar
+                      active
+                      style={{
+                        height: "108.9px",
+                        width: "185.9px",
+                        marginRight: "1rem",
+                      }}
+                      shape="square"
+                    />
+                  )}
+                </>
+              )}
+            </div>
+          </a>
+        )}
+        <Flex flex={1} justify="space-between" vertical>
+          {/* 内容区域 */}
 
-        {/* 内容区域 */}
-        <div>
           <a className={styles["content-link"]} target={target} href={item.url}>
             {/* 标题 */}
             <Title
@@ -157,7 +210,7 @@ export function ThirtySixKrCard({ item = {}, style = {}, tab = "webNews" }) {
             {/* 右侧数据 */}
             {getRightContent()}
           </Flex>
-        </div>
+        </Flex>
       </Flex>
       <Divider style={{ margin: "0" }} />
     </>

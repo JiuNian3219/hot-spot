@@ -13,8 +13,8 @@ export function ITHome({ initData }) {
     setTab(key);
   };
   const page = useRef(1);
-  const pageTotal = useRef(initData.initHotData.total);
-  const hotRankings = useRef(sortByOrder(initData.initHotData.items));
+  const pageTotal = useRef(initData.initHotData?.total);
+  const hotRankings = useRef(sortByOrder(initData.initHotData?.items));
   const [showHotRankings, setShowHotRankings] = useState(
     hotRankings.current.slice(0, PAGE_SIZE)
   );
@@ -33,7 +33,7 @@ export function ITHome({ initData }) {
           if (newData?.items === hotRankings.current) return;
           if (!isMounted || !newData) return;
 
-          sortByOrder(newData.items);
+          sortByOrder(newData?.items);
           pageTotal.current = newData.total;
           setShowHotRankings(newData?.items || []);
           pageTotal.current = newData.total;
@@ -77,7 +77,7 @@ export function ITHome({ initData }) {
       // 获得分页数据
       if (tab === TABS.newest) {
         newData = await ithome.getLatestPage(page.current, PAGE_SIZE);
-        sortByOrder(newData.items);
+        sortByOrder(newData?.items);
         // 阻止相同渲染
         if (
           newData?.items ===
