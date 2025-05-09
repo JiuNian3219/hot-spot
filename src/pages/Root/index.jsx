@@ -1,12 +1,14 @@
-import React from "react";
-import { Breadcrumb, Layout, Menu, theme, Flex } from "antd";
+import { UserOutlined } from '@ant-design/icons';
+import { Avatar, Flex, Layout, Menu, theme } from "antd";
 // import message from "@/store/modules/messageStore";
-import { Outlet } from "react-router";
-import { items } from "./RootData";
 import IconFont from "@/component/IconFont";
+import { Link, Outlet } from "react-router";
+import { items } from "./RootData";
+import { useUser } from '@/hook/useUser/useUser';
 const { Header, Content, Footer } = Layout;
 
 export default function Root() {
+  const { isLoggedIn, currentUser } = useUser();
   const {
     token: { colorBgContainer, borderRadiusLG },
   } = theme.useToken();
@@ -23,24 +25,31 @@ export default function Root() {
           boxShadow:
             "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px",
         }}>
-        <IconFont
-          icon={"#icon-S"}
-          className={"icon-S"}
-          width={"1.5rem"}
-          height={"1.5rem"}
-          viewBox={"0 0 100 100"}
-        />
-        <Menu
-          theme="light"
-          mode="horizontal"
-          defaultSelectedKeys={["comprehensive"]}
-          items={items}
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-        />
+        <Flex style={{ width: "800px" }} gap={12} align="center" justify="space-between">
+          <IconFont
+            icon={"#icon-S"}
+            className={"icon-S"}
+            width={"2rem"}
+            height={"2rem"}
+            viewBox={"0 0 100 100"}
+          />
+          <Menu
+            theme="light"
+            mode="horizontal"
+            defaultSelectedKeys={["comprehensive"]}
+            items={items}
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          />
+          <Link to="/user" >
+            <Avatar size={32} icon={ !isLoggedIn && <UserOutlined/>} >
+              {isLoggedIn && currentUser?.email && currentUser?.email[0]}
+            </Avatar>
+          </Link>
+        </Flex>
       </Header>
       <Content
         style={{

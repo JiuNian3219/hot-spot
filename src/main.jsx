@@ -1,19 +1,18 @@
+import '@ant-design/v5-patch-for-react-19';
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router-dom";
-import Root from "@/pages/Root";
 import routers from "@/routers";
-import store from "./store";
+import store , { persistor} from "./store";
 import { Provider } from "react-redux";
-import MessageStore from "./store/modules/messageStore";
+import { PersistGate } from 'redux-persist/integration/react';
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <RouterProvider router={routers}>
-      {/* <Provider store={store}> */}
-      {/* <MessageStore /> */}
-      <Root />
-      {/* </Provider> */}
-    </RouterProvider>
+      <Provider store={store}>
+        <PersistGate loading={null} persistor={persistor}>
+        <RouterProvider router={routers} />
+        </PersistGate>
+      </Provider>
   </StrictMode>
 );

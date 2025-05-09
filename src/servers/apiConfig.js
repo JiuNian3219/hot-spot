@@ -2,7 +2,12 @@
 export default {
   // 请求方式 + 请求路径
   user: {
-
+    code: "POST /user/code",
+    login: "POST /user/login",
+    logout: "POST /user/logout",
+    info: "GET /user/info",
+    subscribe: "PUT /user/subscribe",
+    update: "PUT /user/update",
   },
   zhihu: {
     hot: "GET /zhihu/hot",
@@ -65,8 +70,8 @@ export default {
     monthly: "GET /ithome/monthly",
   },
   tieba: {
-    hot: "GET /tieba/hot",
-    hotPage: "GET /tieba/hot/page",
+    hot: "GET /baidutieba/hot",
+    hotPage: "GET /baidutieba/hot/page",
   },
   douyin: {
     hot: "GET /douyin/hot",

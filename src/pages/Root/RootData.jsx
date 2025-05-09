@@ -10,16 +10,12 @@ const items = [
     label: <Link to={"/comprehensive"}>综合</Link>,
   },
   {
-    key: "community",
-    label: <Link to={"/child"}>社区</Link>,
+    key: "tech",
+    label: <Link to={"/child"}>科技</Link>,
   },
   {
-    key: "finance",
-    label: <Link to={"/child"}>财经</Link>,
-  },
-  {
-    key: "developing",
-    label: <Link to={"/child"}>开发</Link>,
+    key: "entertainment",
+    label: <Link to={"/child"}>娱乐</Link>,
   },
 ];
 

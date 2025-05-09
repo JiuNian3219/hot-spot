@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 import { SITES } from "@/component/Common/commonData";
 import IconFont from "@/component/IconFont";
-import { AllSite } from "@/component/AllSite";
 import { WeiBo } from "@/component/WeiBo";
 import { ZhiHu } from "@/component/ZhiHu";
 import { ITHome } from "@/component/ITHome";
@@ -19,38 +18,51 @@ const PAGE_SIZE = 10;
 
 const items = [
   {
-    key: SITES.allSite,
-    label: <Link to={`/comprehensive?tab=${SITES.allSite}`}>全站</Link>,
-    icon: (
-      <IconFont
-        icon={"#icon-S"}
-        className={"icon-S"}
-        width={"1.5rem"}
-        height={"1.5rem"}
-        viewBox={"-20 -25 100 100"}
-      />
-    ),
-  },
-  {
-    key: SITES.fxBaoGao,
-    label: <Link to={`/comprehensive?tab=${SITES.fxBaoGao}`}>发现报告</Link>,
-    icon: (
-      <IconFont
-        icon={"#icon-weibiaoti-1-05"}
-        className={"icon-weibiaoti-1-05"}
-        width={"1.5rem"}
-        height={"1.5rem"}
-        viewBox={"-20 -25 100 100"}
-      />
-    ),
-  },
-  {
     key: SITES.txXinWen,
     label: <Link to={`/comprehensive?tab=${SITES.txXinWen}`}>腾讯新闻</Link>,
     icon: (
       <IconFont
         icon={"#icon-tengxunxinwen"}
         className={"icon-tengxunxinwen"}
+        width={"1.5rem"}
+        height={"1.5rem"}
+        viewBox={"-20 -25 100 100"}
+      />
+    ),
+  },
+  {
+    key: SITES.zh,
+    label: <Link to={`/comprehensive?tab=${SITES.zh}`}>知乎</Link>,
+    icon: (
+      <IconFont
+        icon={"#icon-zhihu"}
+        className={"icon-zhihu"}
+        width={"1.5rem"}
+        height={"1.5rem"}
+        viewBox={"-20 -25 100 100"}
+      />
+    ),
+  },
+  {
+    key: SITES.ppXinWen,
+    label: <Link to={`/comprehensive?tab=${SITES.ppXinWen}`}>澎湃新闻</Link>,
+    icon: (
+      <IconFont
+        icon={"#icon-a_pengpaixinwen"}
+        className={"icon-a_pengpaixinwen"}
+        width={"1.5rem"}
+        height={"1.5rem"}
+        viewBox={"-20 -25 100 100"}
+      />
+    ),
+  },
+  {
+    key: SITES.dy,
+    label: <Link to={`/comprehensive?tab=${SITES.dy}`}>抖音</Link>,
+    icon: (
+      <IconFont
+        icon={"#icon-douyin"}
+        className={"icon-douyin"}
         width={"1.5rem"}
         height={"1.5rem"}
         viewBox={"-20 -25 100 100"}
@@ -84,19 +96,6 @@ const items = [
     ),
   },
   {
-    key: SITES.dy,
-    label: <Link to={`/comprehensive?tab=${SITES.dy}`}>抖音</Link>,
-    icon: (
-      <IconFont
-        icon={"#icon-douyin"}
-        className={"icon-douyin"}
-        width={"1.5rem"}
-        height={"1.5rem"}
-        viewBox={"-20 -25 100 100"}
-      />
-    ),
-  },
-  {
     key: SITES.ssPai,
     label: <Link to={`/comprehensive?tab=${SITES.ssPai}`}>少数派</Link>,
     icon: (
@@ -110,38 +109,12 @@ const items = [
     ),
   },
   {
-    key: SITES.ppXinWen,
-    label: <Link to={`/comprehensive?tab=${SITES.ppXinWen}`}>澎湃新闻</Link>,
+    key: SITES["36kr"],
+    label: <Link to={`/comprehensive?tab=${SITES["36kr"]}`}>36氪</Link>,
     icon: (
       <IconFont
-        icon={"#icon-a_pengpaixinwen"}
-        className={"icon-a_pengpaixinwen"}
-        width={"1.5rem"}
-        height={"1.5rem"}
-        viewBox={"-20 -25 100 100"}
-      />
-    ),
-  },
-  {
-    key: SITES.zh,
-    label: <Link to={`/comprehensive?tab=${SITES.zh}`}>知乎</Link>,
-    icon: (
-      <IconFont
-        icon={"#icon-zhihu"}
-        className={"icon-zhihu"}
-        width={"1.5rem"}
-        height={"1.5rem"}
-        viewBox={"-20 -25 100 100"}
-      />
-    ),
-  },
-  {
-    key: SITES.dcDi,
-    label: <Link to={`/comprehensive?tab=${SITES.dcDi}`}>懂车帝</Link>,
-    icon: (
-      <IconFont
-        icon={"#icon-dongchedi"}
-        className={"icon-dongchedi"}
+        icon={"#icon-a-36kr"}
+        className={"icon-a-36kr"}
         width={"1.5rem"}
         height={"1.5rem"}
         viewBox={"-20 -25 100 100"}
@@ -179,12 +152,25 @@ const items = [
     ),
   },
   {
-    key: SITES["36kr"],
-    label: <Link to={`/comprehensive?tab=${SITES["36kr"]}`}>36氪</Link>,
+    key: SITES.fxBaoGao,
+    label: <Link to={`/comprehensive?tab=${SITES.fxBaoGao}`}>发现报告</Link>,
     icon: (
       <IconFont
-        icon={"#icon-a-36kr"}
-        className={"icon-a-36kr"}
+        icon={"#icon-weibiaoti-1-05"}
+        className={"icon-weibiaoti-1-05"}
+        width={"1.5rem"}
+        height={"1.5rem"}
+        viewBox={"-20 -25 100 100"}
+      />
+    ),
+  },
+  {
+    key: SITES.dcDi,
+    label: <Link to={`/comprehensive?tab=${SITES.dcDi}`}>懂车帝</Link>,
+    icon: (
+      <IconFont
+        icon={"#icon-dongchedi"}
+        className={"icon-dongchedi"}
         width={"1.5rem"}
         height={"1.5rem"}
         viewBox={"-20 -25 100 100"}
@@ -201,8 +187,6 @@ const items = [
  */
 const getComponentByTab = (tab, initData) => {
   switch (tab) {
-    case SITES.allSite:
-      return <AllSite />;
     case SITES.xlWeiBo:
       return <WeiBo initData={initData} />;
     case SITES.zh:
@@ -228,7 +212,7 @@ const getComponentByTab = (tab, initData) => {
     case SITES.xfZuo:
       return <XFZuo />;
     default:
-      return <AllSite />;
+      return <TxNews initData={initData}/>;
   }
 };
 

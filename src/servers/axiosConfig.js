@@ -1,7 +1,7 @@
 // import { message } from "antd";
 import axios from "axios";
 import { ERROR_MESSAGE, ERROR_TYPE } from "./constants";
-import message from "@/store/modules/messageStore";
+import { message } from "antd";
 
 const instance = axios.create({
   baseURL: "http://127.0.0.1:5000",
@@ -35,11 +35,13 @@ instance.interceptors.request.use((config) => {
     }
   });
   config.url = url;
+  console.log("Request URL: ", config);
   return config;
 });
 
 // 提取请求方法和url
 instance.interceptors.request.use((config) => {
+  console.log("Request: ", config);
   const urlConfig = config.url.split(/\s+/);
   if (urlConfig.length > 1) {
     config.method = urlConfig[0].toLowerCase();
@@ -54,10 +56,6 @@ instance.interceptors.request.use(
       return new Promise(() => {});
     }
     addRequestQueue(config);
-    const token = localStorage.getItem("token");
-    if (token) {
-      config.headers["Authorization"] = `Bearer ${token}`;
-    }
     return config;
   },
   (error) => {
@@ -80,12 +78,16 @@ instance.interceptors.response.use(
     });
   },
   (error) => {
+    console.log("Error: ", error);
     let errorMessage = ERROR_MESSAGE[500];
     if (error.response) {
       switch (error.response.status) {
         case 401:
           errorMessage = ERROR_MESSAGE[401];
-          message.error(ERROR_MESSAGE[401]);
+          message.error(ERROR_MESSAGE[401] + "，正在前往登录页面...");
+          setTimeout(() => {
+            window.location.href = "/user/login";
+          }, 2000)
           break;
         case 404:
           errorMessage = ERROR_MESSAGE[404];
