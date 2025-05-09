@@ -4,13 +4,12 @@ import { useState, useEffect } from "react";
 import styles from "./TxNewsCard.module.css";
 import IconFont from "../IconFont";
 import { formatNumberToWan, processImageUrl } from "../Common/commonData";
-import { useSelector } from "react-redux";
+import { useUser } from "@/hook/useUser/useUser";
 
 export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
-  const target = useSelector((state) => state.userSetting.target);
-  const isImageEnabled = useSelector(
-    (state) => state.userSetting.isImageEnabled
-  );
+  const { openInNewWindow, listDisplay } = useUser();
+  const target = openInNewWindow ? "_blank" : "_self";
+  const isImageEnabled = listDisplay === 0 ? true : false;
   const [imageLoading, setImageLoading] = useState(true);
   const [showImage, setShowImage] = useState(false);
 

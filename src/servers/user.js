@@ -50,7 +50,7 @@ function subscribe(ids) {
  * @param {number} listDisplay - 0: 完整模式, 1: 简约模式
  */
 function updateListDisplay(listDisplay) {
-  return request(api.user.update, { data: { list_display: listDisplay } });
+  return request(api.user.update, { data: { config: { list_display: listDisplay } } });
 }
 
 /**
@@ -58,7 +58,7 @@ function updateListDisplay(listDisplay) {
  * @param {boolean} openInNewWindow - true: 打开新窗口, false: 不打开新窗口
  */
 function updateOpenInNewWindow(openInNewWindow) {
-  return request(api.user.update, { params: { open_in_new_window: openInNewWindow } });
+  return request(api.user.update, { data: { config: {open_in_new_window: openInNewWindow } } });
 }
 
 export const user = {

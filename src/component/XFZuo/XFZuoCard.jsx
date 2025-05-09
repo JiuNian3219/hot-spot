@@ -1,14 +1,12 @@
 import { Flex, Skeleton } from "antd";
-import { processImageUrl } from "../Common/commonData";
-import { useSelector } from "react-redux";
 import { useEffect, useState } from "react";
+import { processImageUrl } from "../Common/commonData";
 import styles from "./XFZuoCard.module.css";
+import { useUser } from "@/hook/useUser/useUser";
 export function XFZuoCard({ item = {}, style = {} }) {
-  console.log(item);
-  const target = useSelector((state) => state.userSetting.target);
-  const isImageEnabled = useSelector(
-    (state) => state.userSetting.isImageEnabled
-  );
+  const { openInNewWindow, listDisplay } = useUser();
+  const target = openInNewWindow ? "_blank" : "_self";
+  const isImageEnabled = listDisplay === 0 ? true : false;
   const [imageLoading, setImageLoading] = useState(true);
   const [showImage, setShowImage] = useState(false);
 
@@ -81,7 +79,7 @@ export function XFZuoCard({ item = {}, style = {} }) {
           </a>
         )}
 
-        {imageLoading && (
+        {isImageEnabled && imageLoading && (
           <Skeleton.Avatar
             active
             style={{

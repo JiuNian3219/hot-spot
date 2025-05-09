@@ -27,6 +27,7 @@ import {
   kr36,
 } from "@/servers/crawler";
 import { useSelector } from "react-redux";
+import { useUser } from "@/hook/useUser/useUser";
 const PAGE_SIZE = 10;
 
 const items = [
@@ -35,8 +36,8 @@ const items = [
     label: "腾讯新闻",
     icon: (
       <IconFont
-        icon={"#icon-douyin"}
-        className={"icon-douyin"}
+        icon={"#icon-tengxunxinwen"}
+        className={"icon-tengxunxinwen"}
         width={"1.5rem"}
         height={"1.5rem"}
         viewBox={"-20 -25 100 100"}
@@ -290,16 +291,14 @@ const getInitHotDataByTab = async (tab) => {
         hotRankingsTop: await qqnews.getTop(),
       };
   }
-};
+}
 
 /**
  * 根据isImageEnable选择是否展示icon
  */
 function getItems() {
-  const isImageEnabled = useSelector(
-    (state) => state.userSetting.isImageEnabled
-  );
-  return isImageEnabled
+  const { listDisplay } = useUser();
+  return listDisplay == 0
     ? items
     : items.map((i) => {
         delete i.icon;

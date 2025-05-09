@@ -1,11 +1,12 @@
-import { Flex, Image, Typography, Tag, Divider } from "antd";
-const { Text, Title, Paragraph } = Typography;
-import { formatNumberToWan, processImageUrl } from "../Common/commonData";
-import { useSelector } from "react-redux";
+import { Divider, Flex, Tag, Typography } from "antd";
+import { formatNumberToWan } from "../Common/commonData";
 import styles from "./ThirtySixKrCard.module.css";
+import { useUser } from "@/hook/useUser/useUser";
+const { Text, Title, Paragraph } = Typography;
 
 export function ThirtySixKrCard({ item = {}, style = {}, tab = "webNews" }) {
-  const target = useSelector((state) => state.userSetting.target);
+  const { openInNewWindow } = useUser();
+  const target = openInNewWindow ? "_blank" : "_self";
   // 根据tab类型获取右侧显示数据
   const getRightContent = () => {
     const commonStyle = { margin: 0, fontSize: 12, color: "#666" };

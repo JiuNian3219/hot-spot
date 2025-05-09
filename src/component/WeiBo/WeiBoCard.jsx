@@ -1,12 +1,12 @@
 import { Flex } from "antd";
-import { LABEL } from "./WeiBoData";
-import { getOrderIcon } from "../Common/commonData";
+import { formatNumberToWan, getOrderIcon } from "../Common/commonData";
 import styles from "./WeiBoCard.module.css";
-import { formatNumberToWan } from "../Common/commonData";
-import { useSelector } from "react-redux";
+import { LABEL } from "./WeiBoData";
+import { useUser } from "@/hook/useUser/useUser";
 
 export function WeiBoCard({ item = {}, style = {}, top = false }) {
-  const target = useSelector((state) => state.userSetting.target);
+  const { openInNewWindow } = useUser();
+  const target = openInNewWindow ? "_blank" : "_self";
 
   return (
     <a href={item.url} target={target} className={styles["weibo-card-link"]}>
