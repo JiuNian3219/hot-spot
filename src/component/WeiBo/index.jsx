@@ -1,32 +1,37 @@
 import { Flex, Divider, Skeleton } from "antd";
 import { useState, useRef } from "react";
-import { items } from "./WeiBoData";
+import { PAGE_SIZE } from "./WeiBoData";
 import { WeiBoCard } from "./WeiBoCard";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { SITES_URL, sortByOrder } from "../Common/commonData";
-// TODO需要配置图片，需要数据完善
+
 export function WeiBo({ initData }) {
-  const hotRankings = useRef(sortByOrder(initData.initHotData.items));
+  const hotRankings = useRef(sortByOrder(initData.initHotData?.items) || []);
   const [showHotRankings, setShowHotRankings] = useState(
-    hotRankings.current.slice(0, 20)
+    hotRankings.current?.slice(0, PAGE_SIZE)
   );
 
   const loaderMoreData = () => {
     setShowHotRankings(
       showHotRankings.concat(
-        hotRankings.slice(showHotRankings.length, showHotRankings.length + 20)
+        hotRankings.slice(
+          showHotRankings.length,
+          showHotRankings.length + PAGE_SIZE
+        )
       )
     );
   };
-  console.log(initData);
 
   return (
     <div>
       <WeiBoCard
-        item={initData.hotRankingsTop[0]}
+        item={
+          Array.isArray(initData.hotRankingsTop) && initData.hotRankingsTop[0]
+        }
         style={{
           borderRadius: "0.3rem 0.3rem 0 0",
         }}
+        top={true}
       />
       <Divider style={{ margin: "0" }} />
 
@@ -48,7 +53,7 @@ export function WeiBo({ initData }) {
                 item={v}
                 style={{
                   borderRadius: `${
-                    i === showHotRankings.length && "0 0 0.3rem 0.3rem"
+                    i === showHotRankings.length - 1 && "0 0 0.3rem 0.3rem"
                   }`,
                 }}
               />

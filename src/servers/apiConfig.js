@@ -50,7 +50,7 @@ export default {
     hot: "GET /weibo/hot",
   },
   kr: {
-    flash: "GET /kr36/flash", 
+    flash: "GET /kr36/flash",
     flashPage: "GET /kr36/flash/page",
     latest: "GET /kr36/latest",
     latestPage: "GET /kr36/latest/page",
@@ -76,5 +76,5 @@ export default {
   douyin: {
     hot: "GET /douyin/hot",
     hotPage: "GET /douyin/hot/page",
-  }
-}
+  },
+};

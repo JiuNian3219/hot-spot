@@ -1,4 +1,3 @@
-import { Link } from "react-router";
 import { SITES } from "@/component/Common/commonData";
 import IconFont from "@/component/IconFont";
 import { WeiBo } from "@/component/WeiBo";
@@ -13,17 +12,31 @@ import { ThirtySixKr } from "@/component/ThirtysixKr";
 import FXBaoGao from "@/component/FXBaoGao";
 import { DCDi } from "@/component/DCDi";
 import { XFZuo } from "@/component/XFZuo";
-import { fxbaogao, qqnews, weibo } from "@/servers/crawler";
+import {
+  fxbaogao,
+  qqnews,
+  weibo,
+  tieba,
+  douyin,
+  sspai,
+  thepaper,
+  zhihu,
+  dongchedi,
+  ithome,
+  xfz,
+  kr36,
+} from "@/servers/crawler";
+import { useSelector } from "react-redux";
 const PAGE_SIZE = 10;
 
 const items = [
   {
     key: SITES.txXinWen,
-    label: <Link to={`/comprehensive?tab=${SITES.txXinWen}`}>腾讯新闻</Link>,
+    label: "腾讯新闻",
     icon: (
       <IconFont
-        icon={"#icon-tengxunxinwen"}
-        className={"icon-tengxunxinwen"}
+        icon={"#icon-douyin"}
+        className={"icon-douyin"}
         width={"1.5rem"}
         height={"1.5rem"}
         viewBox={"-20 -25 100 100"}
@@ -32,7 +45,7 @@ const items = [
   },
   {
     key: SITES.zh,
-    label: <Link to={`/comprehensive?tab=${SITES.zh}`}>知乎</Link>,
+    label: "知乎",
     icon: (
       <IconFont
         icon={"#icon-zhihu"}
@@ -44,21 +57,8 @@ const items = [
     ),
   },
   {
-    key: SITES.ppXinWen,
-    label: <Link to={`/comprehensive?tab=${SITES.ppXinWen}`}>澎湃新闻</Link>,
-    icon: (
-      <IconFont
-        icon={"#icon-a_pengpaixinwen"}
-        className={"icon-a_pengpaixinwen"}
-        width={"1.5rem"}
-        height={"1.5rem"}
-        viewBox={"-20 -25 100 100"}
-      />
-    ),
-  },
-  {
     key: SITES.dy,
-    label: <Link to={`/comprehensive?tab=${SITES.dy}`}>抖音</Link>,
+    label: "抖音",
     icon: (
       <IconFont
         icon={"#icon-douyin"}
@@ -71,7 +71,7 @@ const items = [
   },
   {
     key: SITES.xlWeiBo,
-    label: <Link to={`/comprehensive?tab=${SITES.xlWeiBo}`}>新浪微博</Link>,
+    label: "新浪微博",
     icon: (
       <IconFont
         icon={"#icon-xinlangweibo"}
@@ -83,8 +83,21 @@ const items = [
     ),
   },
   {
+    key: SITES.ppXinWen,
+    label: "澎湃新闻",
+    icon: (
+      <IconFont
+        icon={"#icon-a_pengpaixinwen"}
+        className={"icon-a_pengpaixinwen"}
+        width={"1.5rem"}
+        height={"1.5rem"}
+        viewBox={"-20 -25 100 100"}
+      />
+    ),
+  },
+  {
     key: SITES.bdTieBa,
-    label: <Link to={`/comprehensive?tab=${SITES.bdTieBa}`}>百度贴吧</Link>,
+    label: "百度贴吧",
     icon: (
       <IconFont
         icon={"#icon-baidutieba"}
@@ -97,7 +110,7 @@ const items = [
   },
   {
     key: SITES.ssPai,
-    label: <Link to={`/comprehensive?tab=${SITES.ssPai}`}>少数派</Link>,
+    label: "少数派",
     icon: (
       <IconFont
         icon={"#icon-sspai"}
@@ -110,11 +123,11 @@ const items = [
   },
   {
     key: SITES["36kr"],
-    label: <Link to={`/comprehensive?tab=${SITES["36kr"]}`}>36氪</Link>,
+    label: "36氪",
     icon: (
       <IconFont
-        icon={"#icon-a-36kr"}
-        className={"icon-a-36kr"}
+        icon={"#icon-dongchedi"}
+        className={"icon-dongchedi"}
         width={"1.5rem"}
         height={"1.5rem"}
         viewBox={"-20 -25 100 100"}
@@ -123,7 +136,7 @@ const items = [
   },
   {
     key: SITES.itZhiJia,
-    label: <Link to={`/comprehensive?tab=${SITES.itZhiJia}`}>IT之家</Link>,
+    label: "IT之家",
     icon: (
       <IconFont
         icon={"#icon-itzhijia-copy-copy"}
@@ -135,8 +148,21 @@ const items = [
     ),
   },
   {
+    key: SITES.fxBaoGao,
+    label: "发现报告",
+    icon: (
+      <IconFont
+        icon={"#icon-a_pengpaixinwen"}
+        className={"icon-a_pengpaixinwen"}
+        width={"1.5rem"}
+        height={"1.5rem"}
+        viewBox={"-20 -25 100 100"}
+      />
+    ),
+  },
+  {
     key: SITES.xfZuo,
-    label: <Link to={`/comprehensive?tab=${SITES.xfZuo}`}>小饭桌</Link>,
+    label: "小饭桌",
     icon: (
       <img
         style={{
@@ -152,21 +178,8 @@ const items = [
     ),
   },
   {
-    key: SITES.fxBaoGao,
-    label: <Link to={`/comprehensive?tab=${SITES.fxBaoGao}`}>发现报告</Link>,
-    icon: (
-      <IconFont
-        icon={"#icon-weibiaoti-1-05"}
-        className={"icon-weibiaoti-1-05"}
-        width={"1.5rem"}
-        height={"1.5rem"}
-        viewBox={"-20 -25 100 100"}
-      />
-    ),
-  },
-  {
     key: SITES.dcDi,
-    label: <Link to={`/comprehensive?tab=${SITES.dcDi}`}>懂车帝</Link>,
+    label: "懂车帝",
     icon: (
       <IconFont
         icon={"#icon-dongchedi"}
@@ -190,29 +203,29 @@ const getComponentByTab = (tab, initData) => {
     case SITES.xlWeiBo:
       return <WeiBo initData={initData} />;
     case SITES.zh:
-      return <ZhiHu />;
+      return <ZhiHu initData={initData} />;
     case SITES.itZhiJia:
-      return <ITHome />;
+      return <ITHome initData={initData} />;
     case SITES.txXinWen:
       return <TxNews initData={initData} />;
     case SITES.bdTieBa:
-      return <BdTieBa />;
+      return <BdTieBa initData={initData} />;
     case SITES.dy:
-      return <Dy />;
+      return <Dy initData={initData} />;
     case SITES.ssPai:
-      return <SSPai />;
+      return <SSPai initData={initData} />;
     case SITES.ppXinWen:
-      return <PPXinWen />;
+      return <PPXinWen initData={initData} />;
     case SITES["36kr"]:
-      return <ThirtySixKr />;
+      return <ThirtySixKr initData={initData} />;
     case SITES.fxBaoGao:
       return <FXBaoGao initHotRankings={initData.initHotData.items} />;
     case SITES.dcDi:
-      return <DCDi />;
+      return <DCDi initHotRankings={initData.initHotData.items} />;
     case SITES.xfZuo:
-      return <XFZuo />;
+      return <XFZuo initData={initData} />;
     default:
-      return <TxNews initData={initData}/>;
+      return <TxNews initData={initData} />;
   }
 };
 
@@ -223,41 +236,75 @@ const getComponentByTab = (tab, initData) => {
  */
 const getInitHotDataByTab = async (tab) => {
   switch (tab) {
-    case SITES.allSite:
-      return [];
     case SITES.xlWeiBo:
       return {
         initHotData: { items: await weibo.getHot() },
         hotRankingsTop: await weibo.getTop(),
       };
     case SITES.zh:
-      return <ZhiHu />;
+      return {
+        initHotData: await zhihu.getHotPage(1, PAGE_SIZE),
+      };
     case SITES.itZhiJia:
-      return <ITHome />;
+      return {
+        initHotData: await ithome.getLatestPage(1, PAGE_SIZE),
+      };
     case SITES.txXinWen:
       return {
         initHotData: await qqnews.getHotPage(1, PAGE_SIZE),
         hotRankingsTop: await qqnews.getTop(),
       };
     case SITES.bdTieBa:
-      return <BdTieBa />;
+      return {
+        initHotData: await tieba.getHotPage(1, PAGE_SIZE),
+      };
     case SITES.dy:
-      return <Dy />;
+      return {
+        initHotData: await douyin.getHotPage(1, PAGE_SIZE),
+      };
     case SITES.ssPai:
-      return <SSPai />;
+      return {
+        initHotData: await sspai.getRecommendPage(1, PAGE_SIZE),
+      };
     case SITES.ppXinWen:
-      return <PPXinWen />;
+      return {
+        initHotData: await thepaper.getHotPage(1, PAGE_SIZE),
+      };
     case SITES["36kr"]:
-      return <ThirtySixKr />;
+      return {
+        initHotData: await kr36.getFlashPage(1, PAGE_SIZE),
+      };
     case SITES.fxBaoGao:
       return { initHotData: { items: await fxbaogao.getDaily() } };
     case SITES.dcDi:
-      return <DCDi />;
+      return {
+        initHotData: { items: await dongchedi.getHot() },
+      };
     case SITES.xfZuo:
-      return <XFZuo />;
+      return {
+        initHotData: await xfz.getHotPage(1, PAGE_SIZE),
+      };
     default:
-      return {};
+      return {
+        initHotData: await qqnews.getHotPage(1, PAGE_SIZE),
+        hotRankingsTop: await qqnews.getTop(),
+      };
   }
 };
 
-export { items, getComponentByTab, getInitHotDataByTab };
+/**
+ * 根据isImageEnable选择是否展示icon
+ */
+function getItems() {
+  const isImageEnabled = useSelector(
+    (state) => state.userSetting.isImageEnabled
+  );
+  return isImageEnabled
+    ? items
+    : items.map((i) => {
+        delete i.icon;
+        return i;
+      });
+}
+
+export { getComponentByTab, getInitHotDataByTab, getItems };

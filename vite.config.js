@@ -4,6 +4,11 @@ import path from "path";
 
 // https://vite.dev/config/
 export default defineConfig({
+  css: {
+    modules: {
+      generateScopedName: "[name]__[local]--[hash:base64:5]",
+    },
+  },
   plugins: [react()],
   resolve: {
     alias: {

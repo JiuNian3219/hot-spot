@@ -1,10 +1,11 @@
-import { Tabs, Menu, Flex } from "antd";
-import { items, getComponentByTab } from "./comprehensiveData";
-import { useLoaderData, useLocation } from "react-router";
+import { Tabs, Flex } from "antd";
+import { getItems, getComponentByTab } from "./comprehensiveData";
+import { Navigate, useLoaderData, useNavigate } from "react-router";
+import { SITES } from "@/component/Common/commonData";
 
 export default function Comprehensive() {
   const { tab, initData } = useLoaderData();
-
+  const navigate = useNavigate();
   return (
     <Flex vertical={true} style={{ width: "50rem" }} gap={"0.5rem"}>
       <Tabs
@@ -14,9 +15,10 @@ export default function Comprehensive() {
           boxShadow:
             "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px",
         }}
-        activeKey={tab}
+        activeKey={tab || SITES.fxBaoGao}
         defaultActiveKey="allSite"
-        items={items}
+        items={getItems()}
+        onChange={(key) => navigate(`/comprehensive?tab=${key}`)}
       />
       {getComponentByTab(tab, initData)}
     </Flex>

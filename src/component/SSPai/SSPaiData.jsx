@@ -11,4 +11,9 @@ const items = [
   },
 ];
 
-export { items };
+const TABS = {
+  recommend: "recommend",
+  hottest: "hottest",
+};
+
+export { items, TABS };

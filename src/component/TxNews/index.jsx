@@ -3,7 +3,7 @@ import { Divider, Flex, message, Skeleton, Tabs } from "antd";
 import { useEffect, useRef, useState } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { SITES_URL, sortByOrder } from "../Common/commonData";
-import { items, PAGE_SIZE, TABS } from "./TxNesData";
+import { items, PAGE_SIZE, TABS } from "./TxNewsData";
 import { TxNewsCard } from "./TxNewsCard";
 
 export function TxNews({ initData }) {
@@ -15,7 +15,7 @@ export function TxNews({ initData }) {
   const page = useRef(1);
   const pageTotal = useRef(initData.initHotData.total);
   const [hotRankings, setHotRankings] = useState(
-    sortByOrder(initData.initHotData.items)
+    sortByOrder(initData.initHotData.items || [])
   );
 
   useEffect(() => {
@@ -24,18 +24,19 @@ export function TxNews({ initData }) {
     const fetchData = async () => {
       try {
         let newData;
+        page.current = 1;
         if (tab === TABS.hotSpot) {
-          page.current = 1;
           newData = await qqnews.getHotPage(page.current, PAGE_SIZE);
-          pageTotal.current = newData.total;
         } else if (tab === TABS.hotQuestion) {
-          page.current = 1;
           newData = await qqnews.getHotQaPage(page.current, PAGE_SIZE);
-          pageTotal.current = newData.total;
         }
-        sortByOrder(newData);
+        pageTotal.current = newData.total;
+        sortByOrder(newData.items);
         // 阻止相同渲染
-        if (newData?.items === hotRankings) return;
+        if (
+          newData?.items === hotRankings.slice(-PAGE_SIZE, hotRankings.length)
+        )
+          return;
         if (isMounted && newData) {
           setHotRankings(newData?.items || []);
         }
@@ -65,11 +66,12 @@ export function TxNews({ initData }) {
       } else if (tab === TABS.hotQuestion) {
         newData = await qqnews.getHotQaPage(page.current, PAGE_SIZE);
       }
-      sortByOrder(newData);
+      sortByOrder(newData.items);
       // 阻止相同渲染
-      if (newData?.items === hotRankings) return;
+      if (newData?.items === hotRankings.slice(-PAGE_SIZE, hotRankings.length))
+        return;
       if (newData) {
-        setHotRankings(hotRankings.concat(newData?.items));
+        setHotRankings((prev) => prev.concat(newData?.items));
       }
     } catch (error) {
       const errorMessage = {
@@ -99,7 +101,7 @@ export function TxNews({ initData }) {
       />
       {tab === "hotSpot" && (
         <>
-          <TxNewsCard tab={tab} item={initData.hotRankingsTop[0]} />
+          <TxNewsCard tab={tab} item={initData?.hotRankingsTop[0]} />
           <Divider style={{ margin: "0" }} />
         </>
       )}
@@ -122,7 +124,7 @@ export function TxNews({ initData }) {
                 item={v}
                 style={{
                   borderRadius: `${
-                    i === hotRankings.length && "0 0 0.3rem 0.3rem"
+                    i === hotRankings.length - 1 && "0 0 0.3rem 0.3rem"
                   }`,
                 }}
               />

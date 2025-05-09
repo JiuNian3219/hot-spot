@@ -1,3 +1,4 @@
+import IconFont from "@/component/IconFont";
 const SITES = Object.freeze({
   allSite: "allSite", // 全站
   fxBaoGao: "fxBaoGao", // 发现报告
@@ -40,6 +41,9 @@ const SITES_URL = Object.freeze({
   }, //36氪
 });
 
+// 通常页数大小
+const PAGE_SIZE = 10;
+
 /**
  * 原地按order字段排序（升序）
  * @param {Array} data - 要排序的数组
@@ -54,4 +58,65 @@ function sortByOrder(data) {
     return orderA - orderB;
   });
 }
-export { SITES, SITES_URL, sortByOrder };
+
+/**
+ * 将前三名和置顶换成图标
+ * @param {string} order -排名前三名换图标
+ * @param {boolean} top 是否是置顶
+ * @returns number or icon
+ */
+const getOrderIcon = (order, top) => {
+  if (top) return <IconFont icon={"#icon-zhiding"} />;
+
+  const ORDER = {
+    1: <IconFont icon={"#icon-tongyong-di"} className={"icon-tongyong-di"} />,
+    2: <IconFont icon={"#icon-tongyong-di1"} className={"icon-tongyong-di1"} />,
+    3: <IconFont icon={"#icon-tongyong-di2"} className={"icon-tongyong-di2"} />,
+  };
+  return ORDER[order] ?? order;
+};
+
+/**
+ * 代理突破图片防盗链封锁
+ * @param {string} url
+ * @returns {string} 封装后的url通过代理访问
+ */
+const processImageUrl = (url) => {
+  return "https://images.weserv.nl/?url=" + url;
+};
+
+/**
+ * 安全的除法,保留指定小数
+ * @param {number} a 被除数
+ * @param {number} b  除数
+ * @param {number} decimals 保留位数
+ * @returns 运算后
+ */
+function safeDivide(a, b, decimals = 1) {
+  if (b === 0) return NaN; // 或返回0/Infinity/其他默认值
+  const factor = 10 ** decimals;
+  return Math.round((a / b) * factor) / factor;
+}
+
+/**
+ * 处理number数据转成万为单位
+ * @param {string} number 处理的数据
+ * @returns 处理后的string
+ */
+const formatNumberToWan = (number) => {
+  const unit = 10 * 1000;
+  let result = number;
+  if (Number(number) > unit) {
+    result = String(safeDivide(Number(number), unit)) + "万";
+  }
+  return result;
+};
+export {
+  SITES,
+  SITES_URL,
+  PAGE_SIZE,
+  sortByOrder,
+  getOrderIcon,
+  processImageUrl,
+  formatNumberToWan,
+};

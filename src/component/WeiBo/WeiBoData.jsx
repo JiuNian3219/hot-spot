@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import IconFont from "../IconFont";
 
 const items = [
   {
@@ -21,4 +22,6 @@ const LABEL = Object.freeze({
   沸: "hotter",
 });
 
-export { items, LABEL };
+const PAGE_SIZE = 10;
+
+export { items, LABEL, PAGE_SIZE };

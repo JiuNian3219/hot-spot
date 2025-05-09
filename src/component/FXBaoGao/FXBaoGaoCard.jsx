@@ -1,26 +1,35 @@
 import { Flex, Typography } from "antd";
-import "./FXBaoGaoCard.css";
+import { formatOrderToIcon } from "./FXBaoGaoData";
+import styles from "./FXBaoGaoCard.module.css";
+import { useSelector } from "react-redux";
 
 const { Text, Link, Title } = Typography;
 
 export default function FXBaoGaoCard({ item = {}, style = {} }) {
+  const target = useSelector((state) => state.userSetting.target);
   return (
     <Flex
-      className="report-card"
+      className={styles["report-card"]}
       style={{
         ...style,
       }}
       gap={12}
       align="flex-start">
       {/* 序号展示（左侧） */}
-      <Flex className="order-badge" justify="center" align="center">
-        {item.order}
+      <Flex justify="center" align="center">
+        <img
+          src={formatOrderToIcon[item.order]}
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}></img>
       </Flex>
 
       {/* 主要内容区域（右侧） */}
       <Flex vertical flex={1} style={{ overflow: "hidden" }}>
-        <Link href={item.url} target="_blank" className="report-link">
-          <Title className="report-title">{item.title}</Title>
+        <Link
+          href={item.url}
+          target={target}
+          className={styles["report-link"]}
+          key={item.url}>
+          <Title className={styles["report-title"]}>{item.title}</Title>
         </Link>
 
         {/* </Text> */}
@@ -32,10 +41,10 @@ export default function FXBaoGaoCard({ item = {}, style = {} }) {
           <Text type="secondary">{item.extra_content?.created_at}</Text>
           {item.extra_content?.authors?.[0] && (
             <Link
-              className="author-link"
-              href={item.extra_content.authors[0].url}
-              target="_blank">
-              {item.extra_content.authors[0].name}
+              className={styles["author-link"]}
+              href={item.extra_content?.authors[0].url}
+              target={target}>
+              {item.extra_content?.authors[0].name}
             </Link>
           )}
         </Flex>

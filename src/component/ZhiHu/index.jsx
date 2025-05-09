@@ -1,24 +1,48 @@
-import { Flex, Divider, Skeleton } from "antd";
-import { useState } from "react";
+import { Flex, Divider, Skeleton, message } from "antd";
+import { useState, useRef } from "react";
 import { ZhiHuCard } from "./ZhiHuCard";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { SITES_URL } from "../Common/commonData";
-// TODO需要配置图片，需要数据完善
-export function ZhiHu() {
-  const [data, setData] = useState(Array.from({ length: 20 }));
+import { zhihu } from "@/servers/crawler";
+import { PAGE_SIZE } from "../Common/commonData";
+import { sortByOrder } from "../Common/commonData";
 
-  const fetchMoreData = () => {
-    setTimeout(() => {
-      setData(data.concat(Array.from({ length: 20 })));
-    }, 1500);
+export function ZhiHu({ initData }) {
+  const [messageApi, contextHolder] = message.useMessage();
+  const pageTotal = useRef(initData.initHotData.total);
+  const page = useRef(1);
+  const [hotRankings, setHotRankings] = useState(
+    initData.initHotData?.items || []
+  );
+  const [loading, setLoading] = useState(false);
+
+  const fetchMoreData = async () => {
+    if (loading) return;
+
+    setLoading(true);
+    try {
+      page.current += 1;
+      const newData = await zhihu.getHotPage(page.current, PAGE_SIZE);
+      pageTotal.current = newData.total;
+      sortByOrder(newData.items);
+
+      if (newData?.items?.length) {
+        setHotRankings((prev) => [...prev, ...newData.items]);
+      }
+    } catch (e) {
+      messageApi.error("热榜数据加载失败");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <div>
+      {contextHolder}
       <InfiniteScroll
-        dataLength={data.length}
-        next={() => fetchMoreData()}
-        hasMore={data.length < 50}
+        dataLength={hotRankings.length}
+        next={fetchMoreData}
+        hasMore={hotRankings.length < pageTotal.current}
         loader={<Skeleton avatar paragraph={{ rows: 1 }} active />}
         endMessage={
           <a target="_blank" href={SITES_URL.zh}>
@@ -27,11 +51,14 @@ export function ZhiHu() {
         }
         scrollableTarget="scrollableDiv">
         <Flex vertical={true}>
-          {data.map((_, i) => (
+          {hotRankings.map((v, i) => (
             <div key={"热搜" + i}>
               <ZhiHuCard
+                item={v}
                 style={{
-                  borderRadius: `${i === data.length && "0 0 0.3rem 0.3rem"}`,
+                  borderRadius: `${
+                    i === hotRankings.length - 1 && "0 0 0.3rem 0.3rem"
+                  }`,
                 }}
               />
               <Divider style={{ margin: "0" }} />

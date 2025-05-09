@@ -1,5 +1,3 @@
-import { SITES } from "@/component/Common/commonData";
-import { useLocation } from "react-router";
 import { getInitHotDataByTab } from "./comprehensiveData";
 
 // 根据tab获取数据

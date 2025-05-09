@@ -1,95 +1,186 @@
-import { Flex } from "antd";
+import { Flex, Skeleton, Typography } from "antd";
+import {
+  ClockCircleOutlined,
+  ThunderboltOutlined,
+  MessageOutlined,
+} from "@ant-design/icons";
+import { formatNumberToWan, processImageUrl } from "../Common/commonData";
+import styles from "./SSPaiCard.module.css";
+import { useSelector } from "react-redux";
+import { useEffect, useState } from "react";
+
+const { Text, Title } = Typography;
 
 export function SSPaiCard({ item = {}, style = {} }) {
+  const target = useSelector((state) => state.userSetting.target);
+  const isImageEnabled = useSelector(
+    (state) => state.userSetting.isImageEnabled
+  );
+  const [imageLoading, setImageLoading] = useState(true);
+  const [showImage, setShowImage] = useState(false);
+
+  // 添加50ms的最低加载延迟防止闪烁
+  useEffect(() => {
+    const timer = setTimeout(() => setShowImage(true), 0.05 * 1000);
+    return () => clearTimeout(timer);
+  });
   return (
     <Flex
       style={{
         backgroundColor: "white",
-        boxShadow:
-          "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px",
+        borderRadius: 8,
+        boxShadow: "0 1px 3px rgba(0,0,0,0.1)",
+        padding: 16,
+        transition: "all 0.3s ease",
+        "&:hover": {
+          boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+          transform: "translateY(-2px)",
+        },
         ...style,
-      }}>
-      <Flex flex={12}>
-        <a href={item.url}>
-          <div style={{ position: "relative" }}>
+      }}
+      gap={16}
+      align="flex-start">
+      {/* 左侧图片区域 */}
+      {isImageEnabled && (
+        <a
+          href={item.url}
+          target={target}
+          style={{ display: "block", flexShrink: 0 }}>
+          {showImage && item.extra_content?.photo_url && (
             <div
               style={{
-                display: "none", // 使用 display: none 来隐藏
-                md: {
-                  // 媒体查询，当屏幕宽度大于 768px 时显示
-                  display: "block",
-                },
+                position: "relative",
+                height: "108.9px",
+                width: "185.9px",
+                borderRadius: 4,
+                overflow: "hidden",
+                display: imageLoading ? "none" : "block",
               }}>
-              <img src={item.imageUrl} alt="图片" />
+              <img
+                src={item.extra_content?.photo_url || null}
+                alt={item.title}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                }}
+                preview={false}
+                onLoad={() => setImageLoading(false)}
+                onError={() => setImageLoading(false)}
+              />
+              {item.extra_content.corner && (
+                <img
+                  src={item.extra_content.corner?.icon_url || null}
+                  style={{
+                    position: "absolute",
+                    top: ".5rem",
+                    left: ".5rem",
+                    width: "auto",
+                    height: "1.5rem",
+                  }}
+                  alt="图标"
+                />
+              )}
             </div>
-            <div
+          )}
+
+          {imageLoading && (
+            <Skeleton.Avatar
+              active
               style={{
-                display: "block", // 默认显示
-                md: {
-                  // 媒体查询，当屏幕宽度大于 768px 时隐藏
-                  display: "none",
-                },
-              }}>
-              <img src={item.imageUrl} alt="图片" />
-            </div>
-            <img src={item.icon_url} style={{ position: "absolute" }} />
-          </div>
+                height: "108.9px",
+                width: "185.9px",
+                background: "#f0f0f0",
+                borderRadius: 4,
+              }}
+              shape="square"
+            />
+          )}
         </a>
-        <Flex flex={3} vertical={true}>
-          <a href={item.url} title={item.title}>
-            <div
-              style={{
-                display: "none", // 使用 display: none 来隐藏
-                md: {
-                  // 媒体查询，当屏幕宽度大于 768px 时显示
-                  display: "block",
-                },
-              }}>
-              <h2>{item.title}标题</h2>
-            </div>
-            <div
-              style={{
-                display: "block", // 默认显示
-                md: {
-                  // 媒体查询，当屏幕宽度大于 768px 时隐藏
-                  display: "none",
-                },
-              }}>
-              <h2 style={{ margin: "0" }}>{item.title}标题</h2>
-            </div>
-          </a>
-          <div
+      )}
+
+      {/* 右侧内容区域 */}
+      <Flex vertical flex={1} style={{ height: "100%" }}>
+        {/* 标题 */}
+        <a
+          target={target}
+          className={styles["content-link"]}
+          href={item.url}
+          style={{ textDecoration: "none" }}>
+          <Title
+            key={item.url}
+            className={styles.title}
+            level={5}
             style={{
-              display: "block", // 默认显示
-              md: {
-                // 媒体查询，当屏幕宽度大于 768px 时隐藏
-                display: "none",
-              },
+              margin: 0,
+              color: "#222",
             }}>
-            <p style={{ margin: 0 }}>{item.intro}内容</p>
-          </div>
-          <Flex flex={1} justify="space-between">
-            <Flex>
-              {/* // TODO 需要更正 */}
-              <a href={item?.authors?.[0]?.["url"]} target="_blank">
-                <div>
-                  <img src={item?.authors?.[0]?.["photo_url"]} alt="图片" />
-                  <span>{item?.authors?.[0]?.["name"]}作者</span>
-                </div>
-              </a>
-              <div>
-                <span>时间{item.created_at}</span>
-              </div>
+            {item.title}
+          </Title>
+
+          {/* 简介 */}
+          <Typography.Paragraph
+            ellipsis={{
+              rows: item.title.length > 35 ? 1 : 2,
+            }}
+            style={{
+              margin: "8px 0",
+              color: "#666",
+              fontSize: 14,
+              minHeight: "2rem",
+              maxWidth: item.extra_content?.photo_url ? "35rem" : "50rem",
+            }}>
+            {item.extra_content.intro}
+          </Typography.Paragraph>
+        </a>
+
+        {/* 底部信息栏 */}
+        <Flex
+          justify="space-between"
+          align="center"
+          style={{ marginTop: "auto" }}>
+          {/* 作者信息 */}
+          <Flex align="center" gap={8}>
+            <a
+              href={item.extra_content.authors?.[0]?.url}
+              target={target}
+              rel="noopener noreferrer">
+              <Flex align="center" gap={6}>
+                {isImageEnabled && (
+                  <img
+                    src={item.extra_content.authors?.[0]?.photo_url || null}
+                    alt={item.extra_content.authors?.[0]?.name}
+                    style={{
+                      width: 20,
+                      height: 20,
+                      borderRadius: "50%",
+                    }}
+                  />
+                )}
+                <Text style={{ fontSize: 12 }}>
+                  {item.extra_content.authors?.[0]?.name}
+                </Text>
+              </Flex>
+            </a>
+            <Text type="secondary" style={{ fontSize: 12 }}>
+              <ClockCircleOutlined style={{ marginRight: 4 }} />
+              {item.extra_content.created_at}
+            </Text>
+          </Flex>
+
+          {/* 互动数据 */}
+          <Flex gap={16}>
+            <Flex align="center" gap={4}>
+              <ThunderboltOutlined style={{ color: "#666", fontSize: 14 }} />
+              <Text type="secondary" style={{ fontSize: 12 }}>
+                {formatNumberToWan(item.extra_content.likes)}
+              </Text>
             </Flex>
-            <Flex>
-              <div>
-                <img />
-                <span>点赞{item.likes}</span>
-              </div>
-              <div>
-                <img />
-                <span>评论{item.comment_count}</span>
-              </div>
+            <Flex align="center" gap={4}>
+              <MessageOutlined style={{ color: "#666", fontSize: 14 }} />
+              <Text type="secondary" style={{ fontSize: 12 }}>
+                {formatNumberToWan(item.extra_content.comment_count)}
+              </Text>
             </Flex>
           </Flex>
         </Flex>

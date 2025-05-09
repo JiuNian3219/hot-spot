@@ -11,4 +11,9 @@ const items = [
   },
 ];
 
-export { items };
+const TABS = Object.freeze({
+  hotSpot: "hotSpot",
+  news: "news",
+});
+
+export { items, TABS };

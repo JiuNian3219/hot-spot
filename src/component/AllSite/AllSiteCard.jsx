@@ -1,4 +1,5 @@
 import { Flex } from "antd";
+import { processImageUrl } from "../Common/commonData";
 
 export function AllSiteCard({ item = {}, style = {} }) {
   return (
@@ -51,7 +52,7 @@ export function AllSiteCard({ item = {}, style = {} }) {
           </div>
           <Flex flex={1}>
             <div>
-              <img src={item.imageUrl} alt="图片" />
+              <img src={processImageUrl(item.imageUrl)} alt="图片" />
               <span>{item.site}网站</span>
             </div>
             <div>

@@ -1,16 +1,32 @@
 import { Flex, Image, Typography, Skeleton } from "antd";
 const { Text, Title } = Typography;
-import { useState } from "react";
-import "./TxNewsCard.css";
+import { useState, useEffect } from "react";
+import styles from "./TxNewsCard.module.css";
+import IconFont from "../IconFont";
+import { formatNumberToWan, processImageUrl } from "../Common/commonData";
+import { useSelector } from "react-redux";
 
 export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
+  const target = useSelector((state) => state.userSetting.target);
+  const isImageEnabled = useSelector(
+    (state) => state.userSetting.isImageEnabled
+  );
   const [imageLoading, setImageLoading] = useState(true);
+  const [showImage, setShowImage] = useState(false);
 
   // 响应式图片尺寸
   const imageStyle = {
     xs: { height: "108.9px", width: "185.9px" },
     md: { height: 73, width: 109 },
   };
+
+  // 添加50ms的延迟显示效果
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowImage(true);
+    }, 0.05 * 1000);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <Flex
@@ -19,7 +35,6 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
         backgroundColor: "white",
         height: "8.5rem",
         padding: 16,
-        borderRadius: 8,
         boxShadow:
           "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px",
         ...style,
@@ -27,34 +42,38 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
       {/* 内容区域 */}
       <Flex flex={1} vertical={false}>
         {/* 图片 (响应式显示) */}
-        <a href={item.url} target="_blank" rel="noopener noreferrer">
-          {/* 图片加载动画 */}
-          {imageLoading && item.extra_content?.photo_url && (
-            <Skeleton.Avatar
-              active
-              style={{
-                ...imageStyle.xs,
-                marginRight: "1rem",
-                minWidth: imageStyle.xs.width,
-              }}
-              shape="square"
-            />
-          )}
-          {/* 实际图片 */}
-          <Image
-            src={item.extra_content?.photo_url}
-            alt="新闻配图"
-            style={{
-              ...imageStyle.xs,
-              marginRight: "1rem",
-              display: imageLoading ? "none" : "block",
-              "@media (minWidth: 768px)": imageStyle.md,
-            }}
-            preview={false}
-            onLoad={() => setImageLoading(false)}
-            onError={() => setImageLoading(false)}
-          />
-        </a>
+        {isImageEnabled && (
+          <a href={item.url} target={target} rel="noopener noreferrer">
+            {/* 图片加载动画 */}
+            {imageLoading && item.extra_content?.photo_url && (
+              <Skeleton.Avatar
+                active
+                style={{
+                  ...imageStyle.xs,
+                  marginRight: "1rem",
+                  minWidth: imageStyle.xs.width,
+                }}
+                shape="square"
+              />
+            )}
+            {/* 实际图片 */}
+            {showImage && (
+              <Image
+                src={item.extra_content?.photo_url || null}
+                alt="新闻配图"
+                style={{
+                  ...imageStyle.xs,
+                  marginRight: "1rem",
+                  display: imageLoading ? "none" : "block",
+                  "@media (minWidth: 768px)": imageStyle.md,
+                }}
+                preview={false}
+                onLoad={() => setImageLoading(false)}
+                onError={() => setImageLoading(false)}
+              />
+            )}
+          </a>
+        )}
 
         {/* 文字内容 */}
         <Flex
@@ -69,12 +88,13 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
           <Flex vertical style={{ maxHeight: "5rem" }}>
             {/* 标题 (响应式大小) */}
             <a
-              className="content-link"
+              className={styles["content-link"]}
               href={item.url}
-              target="_blank"
+              target={target}
               rel="noopener noreferrer">
               <Title
-                className="title"
+                key={item.url}
+                className={styles.title}
                 level={5}
                 ellipsis={{ rows: 2, expandable: true }}
                 style={{
@@ -112,12 +132,24 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
             style={{ marginTop: ".5rem" }}>
             <Flex gap={16}>
               {tab === "hotSpot" && (
-                <MetaItem icon="🔥" value={item.extra_content?.hot} />
+                <MetaItem
+                  icon="#icon-dianzan"
+                  value={item.extra_content?.hot}
+                />
               )}
-              <MetaItem icon="👍" value={item.extra_content?.likes} />
-              <MetaItem icon="💬" value={item.extra_content?.comment_count} />
+              <MetaItem
+                icon="#icon-shoucang"
+                value={item.extra_content?.likes}
+              />
+              <MetaItem
+                icon="#icon-pinglun"
+                value={item.extra_content?.comment_count}
+              />
               {tab === "hotSpot" && (
-                <MetaItem icon="↗️" value={item.extra_content?.share_count} />
+                <MetaItem
+                  icon="#icon-zhuanfa"
+                  value={item.extra_content?.share_count}
+                />
               )}
             </Flex>
 
@@ -137,9 +169,14 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
 // 辅助组件 - 元信息项
 const MetaItem = ({ icon, value }) => (
   <Flex gap={4} align="center">
-    <span>{icon}</span>
+    <IconFont
+      icon={icon}
+      width={"1.5rem"}
+      height={"1.5rem"}
+      viewBox={"0 0 100 100"}
+    />
     <Text type="secondary" style={{ fontSize: 12 }}>
-      {value || 0}
+      {formatNumberToWan(value) || 0}
     </Text>
   </Flex>
 );

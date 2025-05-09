@@ -1,0 +1,7 @@
+.title-link:visited .title {
+  color: #8c8c8c !important;
+}
+
+.title-link:hover .title {
+  color: #1890ff !important;
+}
