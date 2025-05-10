@@ -98,6 +98,7 @@ export function ITHome({ initData }) {
       setShowHotRankings((prev) => prev.concat(newData));
       pageTotal.current += PAGE_SIZE;
     } catch (error) {
+      console.log(error);
       const errorMessage = {
         [TABS.hot]: "热评信息加载失败",
         [TABS.newest]: "最新信息加载失败",
@@ -126,11 +127,19 @@ export function ITHome({ initData }) {
             "rgba(0, 0, 0, 0.1) 0px 0px 5px 0px, rgba(0, 0, 0, 0.1) 0px 0px 1px 0px",
         }}
       />
+
       <InfiniteScroll
         dataLength={showHotRankings.length}
         next={fetchMoreData}
         hasMore={showHotRankings.length < pageTotal.current}
-        loader={<Skeleton avatar paragraph={{ rows: 1 }} active />}
+        loader={
+          <Skeleton
+            avatar
+            paragraph={{ rows: 1 }}
+            active
+            style={{ padding: 12 }}
+          />
+        }
         endMessage={
           <a target="_blank" href={SITES_URL.itZhiJia}>
             <Divider plain>查看更多</Divider>

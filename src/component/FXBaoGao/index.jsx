@@ -34,7 +34,7 @@ export default function FXBaoGao({ initHotRankings }) {
         }
         sortByOrder(newData);
         // 阻止相同渲染
-        if (newData === hotRankings) return;
+        if (newData === hotRankings.current) return;
         if (isMounted && newData) {
           hotRankings.current = newData;
           setShowHotRankings(hotRankings.current.slice(0, PAGE_SIZE));
@@ -61,7 +61,7 @@ export default function FXBaoGao({ initHotRankings }) {
   const loaderMoreData = () => {
     setShowHotRankings((prev) =>
       prev.concat(
-        hotRankings.slice(
+        hotRankings.current.slice(
           showHotRankings.length,
           showHotRankings.length + PAGE_SIZE
         )
@@ -90,7 +90,14 @@ export default function FXBaoGao({ initHotRankings }) {
         dataLength={showHotRankings.length}
         next={loaderMoreData}
         hasMore={showHotRankings.length < hotRankings.current.length}
-        loader={<Skeleton avatar paragraph={{ rows: 1 }} active />}
+        loader={
+          <Skeleton
+            avatar
+            paragraph={{ rows: 1 }}
+            active
+            style={{ padding: 12 }}
+          />
+        }
         endMessage={
           <a target="_blank" href={SITES_URL.fxBaoGao}>
             <Divider plain>查看更多</Divider>

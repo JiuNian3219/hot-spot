@@ -79,7 +79,7 @@ export default function Root() {
         {/* </div> */}
       </Content>
       <Footer style={{ textAlign: "center" }}>
-        Ant Design ©{new Date().getFullYear()} Created by Ant UED
+        萍乡学院信息与计算机工程学院，python爬虫作业 基于React,flask,Ant
       </Footer>
     </Layout>
   );

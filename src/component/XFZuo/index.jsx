@@ -108,7 +108,14 @@ export function XFZuo({ initData }) {
         dataLength={hotRankings.length}
         next={fetchMoreData}
         hasMore={hotRankings.length < pageTotal.current}
-        loader={<Skeleton avatar paragraph={{ rows: 1 }} active />}
+        loader={
+          <Skeleton
+            avatar
+            paragraph={{ rows: 1 }}
+            active
+            style={{ padding: 12 }}
+          />
+        }
         endMessage={
           <a target="_blank" href={SITES_URL.xfZuo}>
             <Divider plain>查看更多</Divider>

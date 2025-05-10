@@ -67,14 +67,9 @@ export function TxNews({ initData }) {
       } else if (tab === TABS.hotQuestion) {
         newData = await qqnews.getHotQaPage(page.current, PAGE_SIZE);
       }
-      sortByOrder(newData.items);
+      sortByOrder(newData?.items);
       // 阻止相同渲染
-      if (
-        newData?.items ===
-        setHotRankings(
-          hotRankings.slice(-PAGE_SIZE, hotRankings.current.length)
-        )
-      )
+      if (newData?.items === hotRankings.slice(-PAGE_SIZE, hotRankings.length))
         return;
       if (newData) {
         setHotRankings((prev) => prev.concat(newData?.items));
@@ -88,6 +83,9 @@ export function TxNews({ initData }) {
     }
   };
 
+  console.log(pageTotal.current);
+  console.log(hotRankings);
+  console.log(page.current);
   return (
     <div>
       {contextHolder}
@@ -115,7 +113,14 @@ export function TxNews({ initData }) {
         dataLength={hotRankings?.length}
         next={fetchMoreData}
         hasMore={hotRankings?.length < pageTotal.current}
-        loader={<Skeleton avatar paragraph={{ rows: 1 }} active />}
+        loader={
+          <Skeleton
+            avatar
+            paragraph={{ rows: 1 }}
+            style={{ padding: 12 }}
+            active
+          />
+        }
         endMessage={
           <a target="_blank" href={SITES_URL.txXinWen[tab]}>
             <Divider plain>查看更多</Divider>
