@@ -19,6 +19,8 @@ export default function FXBaoGao({ initHotRankings }) {
 
   useEffect(() => {
     let isMounted = true;
+    // 防止旧数据渲染
+    setShowHotRankings([]);
 
     const fetchData = async () => {
       try {

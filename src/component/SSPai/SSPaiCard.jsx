@@ -3,11 +3,11 @@ import {
   MessageOutlined,
   ThunderboltOutlined,
 } from "@ant-design/icons";
-import { Flex, Skeleton, Typography } from "antd";
-import { useEffect, useState } from "react";
-import { formatNumberToWan, processImageUrl } from "../Common/commonData";
+import { Flex, Typography } from "antd";
+import { formatNumberToWan } from "../Common/commonData";
 import styles from "./SSPaiCard.module.css";
 import { useUser } from "@/hook/useUser/useUser";
+import ProxyImage from "../Common/ProxyImage/ProxyImage";
 
 const { Text, Title } = Typography;
 
@@ -15,14 +15,7 @@ export function SSPaiCard({ item = {}, style = {} }) {
   const { openInNewWindow, listDisplay } = useUser();
   const target = openInNewWindow ? "_blank" : "_self";
   const isImageEnabled = listDisplay === 0 ? true : false;
-  const [imageLoading, setImageLoading] = useState(true);
-  const [showImage, setShowImage] = useState(false);
 
-  // 添加50ms的最低加载延迟防止闪烁
-  useEffect(() => {
-    const timer = setTimeout(() => setShowImage(true), 0.05 * 1000);
-    return () => clearTimeout(timer);
-  });
   return (
     <Flex
       style={{
@@ -45,58 +38,33 @@ export function SSPaiCard({ item = {}, style = {} }) {
           href={item.url}
           target={target}
           style={{ display: "block", flexShrink: 0 }}>
-          {showImage && item.extra_content?.photo_url && (
-            <div
+          <div
+            style={{
+              position: "relative",
+            }}>
+            <ProxyImage
+              originalUrl={item.extra_content?.photo_url}
               style={{
                 position: "relative",
                 height: "108.9px",
                 width: "185.9px",
                 borderRadius: 4,
                 overflow: "hidden",
-                display: imageLoading ? "none" : "block",
-              }}>
-              <img
-                src={processImageUrl(item.extra_content?.photo_url) || null}
-                alt={item.title}
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                }}
-                preview={false}
-                onLoad={() => setImageLoading(false)}
-                onError={() => setImageLoading(false)}
-              />
-              {item.extra_content.corner && (
-                <img
-                  src={
-                    processImageUrl(item.extra_content.corner?.icon_url) || null
-                  }
-                  style={{
-                    position: "absolute",
-                    top: ".5rem",
-                    left: ".5rem",
-                    width: "auto",
-                    height: "1.5rem",
-                  }}
-                  alt="图标"
-                />
-              )}
-            </div>
-          )}
-
-          {imageLoading && (
-            <Skeleton.Avatar
-              active
-              style={{
-                height: "108.9px",
-                width: "185.9px",
-                background: "#f0f0f0",
-                borderRadius: 4,
               }}
-              shape="square"
             />
-          )}
+            {item.extra_content.corner && (
+              <ProxyImage
+                originalUrl={item.extra_content?.corner?.icon_url}
+                style={{
+                  position: "absolute",
+                  top: "0rem",
+                  left: ".5rem",
+                  width: "auto",
+                  height: "1.5rem",
+                }}
+              />
+            )}
+          </div>
         </a>
       )}
 
@@ -148,18 +116,14 @@ export function SSPaiCard({ item = {}, style = {} }) {
               rel="noopener noreferrer">
               <Flex align="center" gap={6}>
                 {isImageEnabled && (
-                  <img
-                    src={
-                      processImageUrl(
-                        item.extra_content.authors?.[0]?.photo_url
-                      ) || null
-                    }
-                    alt={item.extra_content.authors?.[0]?.name}
+                  <ProxyImage
+                    originalUrl={item.extra_content.authors?.[0]?.photo_url}
                     style={{
                       width: 20,
                       height: 20,
                       borderRadius: "50%",
                     }}
+                    alt={item.extra_content.authors?.[0]?.name}
                   />
                 )}
                 <Text style={{ fontSize: 12 }}>

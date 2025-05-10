@@ -21,6 +21,8 @@ export function XFZuo({ initData }) {
 
   useEffect(() => {
     let isMounted = true;
+    //防止切换tab时旧数据渲染
+    setHotRankings([]);
 
     const fetchData = async () => {
       try {

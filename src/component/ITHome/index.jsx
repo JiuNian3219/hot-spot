@@ -15,11 +15,14 @@ export function ITHome({ initData }) {
   const page = useRef(1);
   const pageTotal = useRef(initData.initHotData?.total);
   const hotRankings = useRef(sortByOrder(initData.initHotData?.items));
-  const showHotRankings = useRef(hotRankings.current.slice(0, PAGE_SIZE));
+  const [showHotRankings, setShowHotRankings] = useState(
+    hotRankings.current.slice(0, PAGE_SIZE)
+  );
 
   useEffect(() => {
     let isMounted = true;
-
+    // 防止旧数据显示
+    setShowHotRankings([]);
     const fetchData = async () => {
       try {
         let newData;
@@ -33,7 +36,7 @@ export function ITHome({ initData }) {
 
           sortByOrder(newData?.items);
           pageTotal.current = newData.total;
-          showHotRankings.current = newData?.items || [];
+          setShowHotRankings(newData?.items || []);
           pageTotal.current = newData.total;
           return;
         }
@@ -46,7 +49,7 @@ export function ITHome({ initData }) {
         if (!isMounted || !newData) return;
         sortByOrder(newData);
         hotRankings.current = newData;
-        showHotRankings.current = hotRankings.current || [];
+        setShowHotRankings(hotRankings.current || []);
         pageTotal.current = hotRankings.current.length;
       } catch (error) {
         if (isMounted) {
@@ -83,7 +86,7 @@ export function ITHome({ initData }) {
         )
           return;
         if (newData) {
-          showHotRankings.current.concat(newData?.items);
+          setShowHotRankings((prev) => prev.concat(newData?.items));
           return;
         }
       }
@@ -92,7 +95,7 @@ export function ITHome({ initData }) {
         showHotRankings.length,
         showHotRankings.length + PAGE_SIZE
       );
-      showHotRankings.current.concat(newData?.items);
+      setShowHotRankings((prev) => prev.concat(newData));
       pageTotal.current += PAGE_SIZE;
     } catch (error) {
       const errorMessage = {
@@ -124,9 +127,9 @@ export function ITHome({ initData }) {
         }}
       />
       <InfiniteScroll
-        dataLength={showHotRankings.current.length}
+        dataLength={showHotRankings.length}
         next={fetchMoreData}
-        hasMore={showHotRankings.current.length < pageTotal.current}
+        hasMore={showHotRankings.length < pageTotal.current}
         loader={<Skeleton avatar paragraph={{ rows: 1 }} active />}
         endMessage={
           <a target="_blank" href={SITES_URL.itZhiJia}>
@@ -135,14 +138,13 @@ export function ITHome({ initData }) {
         }
         scrollableTarget="scrollableDiv">
         <Flex vertical={true}>
-          {showHotRankings.current?.map((v, i) => (
+          {showHotRankings?.map((v, i) => (
             <div key={tab + i}>
               <ITHomeCard
                 item={v}
                 style={{
                   borderRadius: `${
-                    i === showHotRankings.current.length - 1 &&
-                    "0 0 0.3rem 0.3rem"
+                    i === showHotRankings.length - 1 && "0 0 0.3rem 0.3rem"
                   }`,
                 }}
               />

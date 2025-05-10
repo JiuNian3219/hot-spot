@@ -22,6 +22,7 @@ export function SSPai({ initData }) {
 
   useEffect(() => {
     let isMounted = true;
+    setHotRankings([]);
 
     const fetchData = async () => {
       try {

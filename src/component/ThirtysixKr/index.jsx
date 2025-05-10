@@ -27,6 +27,7 @@ export function ThirtySixKr({ initData }) {
 
   useEffect(() => {
     let isMounted = true;
+    setHotRankings([]);
 
     const fetchData = async () => {
       try {

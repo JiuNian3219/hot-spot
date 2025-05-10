@@ -2,18 +2,14 @@ import { useEffect, useState, useRef } from "react";
 import { Image as AntdImage, Skeleton } from "antd";
 
 export default function ProxyImage({ originalUrl = null, style, alt = "" }) {
-  const [showSkeleton, setShowSkeleton] = useState(false);
-  const [finalUrl, setFinalUrl] = useState(originalUrl);
+  const [showSkeleton, setShowSkeleton] = useState(true);
+  const [finalUrl, setFinalUrl] = useState(null);
   const loadingTimeout = useRef(null);
 
   useEffect(() => {
     let isActive = true;
     let img = new Image();
     let fallbackImg = new Image();
-
-    // 组件挂载时重置状态
-    setFinalUrl(null);
-    setShowSkeleton(false);
 
     const startLoading = () => {
       // 只有请求超过50ms还没完成才显示骨架屏
@@ -49,7 +45,7 @@ export default function ProxyImage({ originalUrl = null, style, alt = "" }) {
             fallbackImg.src = proxyUrl;
           });
         }
-        console.log(originalLoaded);
+
         if (isActive) {
           setFinalUrl(originalLoaded ? originalUrl : fallbackImg.src);
           completeLoading();
@@ -78,6 +74,7 @@ export default function ProxyImage({ originalUrl = null, style, alt = "" }) {
       style={{
         position: "relative",
         ...style,
+        display: originalUrl ? "block" : "none",
       }}>
       {showSkeleton && (
         <Skeleton.Avatar
@@ -95,7 +92,7 @@ export default function ProxyImage({ originalUrl = null, style, alt = "" }) {
       )}
 
       {finalUrl && (
-        <img
+        <AntdImage
           src={finalUrl}
           alt={alt}
           style={{

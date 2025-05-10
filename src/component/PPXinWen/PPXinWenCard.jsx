@@ -1,6 +1,5 @@
-import { Flex, Image, Skeleton, Typography } from "antd";
-import { useEffect, useState } from "react";
-import { formatNumberToWan, processImageUrl } from "../Common/commonData";
+import { Flex, Typography } from "antd";
+import { formatNumberToWan } from "../Common/commonData";
 import styles from "./PPXinWenCard.module.css";
 import { useUser } from "@/hook/useUser/useUser";
 import ProxyImage from "../Common/ProxyImage/ProxyImage";
