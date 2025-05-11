@@ -73,15 +73,9 @@ const loaderErrorMessage = {
 };
 
 const TOP_THREE = {
-  1: await processImageUrl(
-    "https://static.36krcdn.com/36kr-web/static/ic_no1@3x.31fb23f9.png"
-  ),
-  2: await processImageUrl(
-    "https://static.36krcdn.com/36kr-web/static/ic_no2@3x.d62cf7be.png"
-  ),
-  3: await processImageUrl(
-    "https://static.36krcdn.com/36kr-web/static/ic_no3@3x.a32658e7.png"
-  ),
+  1: "https://static.36krcdn.com/36kr-web/static/ic_no1@3x.31fb23f9.png",
+  2: "https://static.36krcdn.com/36kr-web/static/ic_no2@3x.d62cf7be.png",
+  3: "https://static.36krcdn.com/36kr-web/static/ic_no3@3x.a32658e7.png",
 };
 
 const getCardListByTab = (tab, hotRankings) => {

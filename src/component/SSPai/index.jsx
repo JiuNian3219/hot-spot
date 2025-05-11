@@ -8,7 +8,6 @@ import { sspai } from "@/servers/crawler";
 import { sortByOrder } from "../Common/commonData";
 import { PAGE_SIZE } from "../Common/commonData";
 
-// TODO 根据不同的tab处理不同的数据传入card展示
 export function SSPai({ initData }) {
   const [messageApi, contextHolder] = message.useMessage();
   const [tab, setTab] = useState("recommend");
@@ -23,6 +22,7 @@ export function SSPai({ initData }) {
 
   useEffect(() => {
     let isMounted = true;
+    setHotRankings([]);
 
     const fetchData = async () => {
       try {
@@ -107,7 +107,14 @@ export function SSPai({ initData }) {
         dataLength={hotRankings.length}
         next={fetchMoreData}
         hasMore={hotRankings.length < pageTotal.current}
-        loader={<Skeleton avatar paragraph={{ rows: 1 }} active />}
+        loader={
+          <Skeleton
+            avatar
+            paragraph={{ rows: 1 }}
+            active
+            style={{ padding: 12 }}
+          />
+        }
         endMessage={
           <a target="_blank" href={SITES_URL.ssPai}>
             <Divider plain>查看更多</Divider>

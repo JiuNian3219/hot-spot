@@ -1,8 +1,8 @@
-import { Flex, Image, Skeleton, Typography } from "antd";
-import { useEffect, useState } from "react";
-import { formatNumberToWan, processImageUrl } from "../Common/commonData";
+import { Flex, Typography } from "antd";
+import { formatNumberToWan } from "../Common/commonData";
 import styles from "./PPXinWenCard.module.css";
 import { useUser } from "@/hook/useUser/useUser";
+import ProxyImage from "../Common/ProxyImage/ProxyImage";
 
 const { Text, Title } = Typography;
 
@@ -10,14 +10,7 @@ export function PPXinWenCard({ item = {}, style = {} }) {
   const { openInNewWindow, listDisplay } = useUser();
   const target = openInNewWindow ? "_blank" : "_self";
   const isImageEnabled = listDisplay === 0 ? true : false;
-  const [imageLoading, setImageLoading] = useState(true);
-  const [showImage, setShowImage] = useState(false);
 
-  // 添加50ms的最低加载延迟防止闪烁
-  useEffect(() => {
-    const timer = setTimeout(() => setShowImage(true), 0.05 * 1000);
-    return () => clearTimeout(timer);
-  });
   return (
     <Flex
       style={{
@@ -32,54 +25,15 @@ export function PPXinWenCard({ item = {}, style = {} }) {
         {/* 图片部分 */}
         {isImageEnabled && (
           <a href={item.url} target={target} style={{ flexShrink: 0 }}>
-            {showImage && item.extra_content?.photo_url && (
-              <div
-                style={{
-                  position: "relative",
-                  display: imageLoading ? "none" : "block",
-                }}>
-                <Image
-                  src={processImageUrl(item?.extra_content?.photo_url)}
-                  style={{
-                    width: "100%",
-                    height: "auto",
-                    maxWidth: 186,
-                    aspectRatio: "16/9",
-                    borderRadius: 4,
-                  }}
-                  preview={false}
-                  alt="新闻图片"
-                  onLoad={() => setImageLoading(false)}
-                  onError={() => setImageLoading(false)}
-                />
-                {item.icon_url && (
-                  <img
-                    src={processImageUrl(item.icon_url)}
-                    style={{
-                      position: "absolute",
-                      bottom: 8,
-                      right: 8,
-                      width: 24,
-                      height: 24,
-                    }}
-                    alt="来源图标"
-                  />
-                )}
-              </div>
-            )}
-
-            {imageLoading && (
-              <Skeleton.Avatar
-                active
-                style={{
-                  height: "108.9px",
-                  width: "185.9px",
-                  background: "#f0f0f0",
-                  borderRadius: 4,
-                }}
-                shape="square"
-              />
-            )}
+            <ProxyImage
+              originalUrl={item?.extra_content?.photo_url || null}
+              style={{
+                width: "185.89px",
+                height: "108.89px",
+                borderRadius: 4,
+              }}
+              alt="新闻图片"
+            />
           </a>
         )}
 

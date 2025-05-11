@@ -1,22 +1,12 @@
-import { Flex, Skeleton } from "antd";
-import { useEffect, useState } from "react";
-import { processImageUrl } from "../Common/commonData";
+import { Flex } from "antd";
 import styles from "./XFZuoCard.module.css";
 import { useUser } from "@/hook/useUser/useUser";
+import ProxyImage from "../Common/ProxyImage/ProxyImage";
 export function XFZuoCard({ item = {}, style = {} }) {
   const { openInNewWindow, listDisplay } = useUser();
   const target = openInNewWindow ? "_blank" : "_self";
   const isImageEnabled = listDisplay === 0 ? true : false;
-  const [imageLoading, setImageLoading] = useState(true);
-  const [showImage, setShowImage] = useState(false);
 
-  // 添加100ms的初始加载最低延迟
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowImage(true);
-    }, 0.1 * 1000);
-    return () => clearTimeout(timer);
-  }, []);
   return (
     <Flex
       style={{
@@ -45,51 +35,33 @@ export function XFZuoCard({ item = {}, style = {} }) {
               height: { xs: "160px", md: "120px" },
               width: { xs: "100%", md: "200px" },
             }}>
-            {showImage && item.extra_content.photo_url && (
-              <>
-                <img
-                  src={processImageUrl(item.extra_content.photo_url) || null}
-                  alt="文章配图"
-                  style={{
-                    height: "108.9px",
-                    width: "185.9px",
-                    objectFit: "cover",
-                    borderRadius: "4px",
-                    display: imageLoading ? "none" : "block",
-                  }}
-                  onLoad={() => setImageLoading(false)}
-                  onError={() => setImageLoading(false)}
-                />
-                {item.extra_content.icon_url && (
-                  <img
-                    src={processImageUrl(item.extra_content.icon_url) || null}
-                    style={{
-                      position: "absolute",
-                      bottom: "8px",
-                      right: "8px",
-                      width: "24px",
-                      height: "24px",
-                      display: imageLoading ? "none" : "block",
-                    }}
-                    alt="图标"
-                  />
-                )}
-              </>
-            )}
-          </a>
-        )}
+            <>
+              <ProxyImage
+                originalUrl={item.extra_content?.photo_url || null}
+                style={{
+                  height: "108.9px",
+                  width: "185.9px",
+                  objectFit: "cover",
+                  borderRadius: "4px",
+                }}
+                alt="文章配图"
+              />
 
-        {isImageEnabled && imageLoading && (
-          <Skeleton.Avatar
-            active
-            style={{
-              height: "108.9px",
-              width: "185.9px",
-              background: "#f0f0f0",
-              borderRadius: 4,
-            }}
-            shape="square"
-          />
+              {item.extra_content?.icon_url && (
+                <ProxyImage
+                  originalUrl={item.extra_content?.photo_url || null}
+                  style={{
+                    position: "absolute",
+                    bottom: "8px",
+                    right: "8px",
+                    width: "24px",
+                    height: "24px",
+                  }}
+                  alt="图标"
+                />
+              )}
+            </>
+          </a>
         )}
 
         {/* 内容部分 */}

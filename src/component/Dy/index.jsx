@@ -44,9 +44,7 @@ export function Dy({ initData }) {
         next={fetchMoreData}
         hasMore={hotRankings.length < pageTotal.current}
         loader={
-          <div style={{ padding: "16px 0" }}>
-            <Skeleton active paragraph={{ rows: 1 }} />
-          </div>
+          <Skeleton active paragraph={{ rows: 1 }} style={{ padding: 12 }} />
         }
         endMessage={
           <a target="_blank" href={SITES_URL.dy}>

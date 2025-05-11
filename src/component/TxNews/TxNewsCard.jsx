@@ -1,31 +1,22 @@
-import { Flex, Image, Typography, Skeleton } from "antd";
+import { Flex, Typography } from "antd";
+import {
+  LikeOutlined,
+  MessageOutlined,
+  ExportOutlined,
+  StarOutlined,
+} from "@ant-design/icons";
 const { Text, Title } = Typography;
 import { useState, useEffect } from "react";
 import styles from "./TxNewsCard.module.css";
-import IconFont from "../IconFont";
-import { formatNumberToWan, processImageUrl } from "../Common/commonData";
+import { formatNumberToWan } from "../Common/commonData";
 import { useUser } from "@/hook/useUser/useUser";
+import ProxyImage from "../Common/ProxyImage/ProxyImage";
 
 export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
+  console.log(item);
   const { openInNewWindow, listDisplay } = useUser();
   const target = openInNewWindow ? "_blank" : "_self";
   const isImageEnabled = listDisplay === 0 ? true : false;
-  const [imageLoading, setImageLoading] = useState(true);
-  const [showImage, setShowImage] = useState(false);
-
-  // 响应式图片尺寸
-  const imageStyle = {
-    xs: { height: "108.9px", width: "185.9px" },
-    md: { height: 73, width: 109 },
-  };
-
-  // 添加50ms的延迟显示效果
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowImage(true);
-    }, 0.05 * 1000);
-    return () => clearTimeout(timer);
-  }, []);
 
   return (
     <Flex
@@ -39,38 +30,20 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
         ...style,
       }}>
       {/* 内容区域 */}
-      <Flex flex={1} vertical={false}>
+      <Flex gap={12} flex={1} vertical={false}>
         {/* 图片 (响应式显示) */}
         {isImageEnabled && (
           <a href={item.url} target={target} rel="noopener noreferrer">
-            {/* 图片加载动画 */}
-            {imageLoading && item.extra_content?.photo_url && (
-              <Skeleton.Avatar
-                active
-                style={{
-                  ...imageStyle.xs,
-                  marginRight: "1rem",
-                  minWidth: imageStyle.xs.width,
-                }}
-                shape="square"
-              />
-            )}
-            {/* 实际图片 */}
-            {showImage && (
-              <Image
-                src={item.extra_content?.photo_url || null}
-                alt="新闻配图"
-                style={{
-                  ...imageStyle.xs,
-                  marginRight: "1rem",
-                  display: imageLoading ? "none" : "block",
-                  "@media (minWidth: 768px)": imageStyle.md,
-                }}
-                preview={false}
-                onLoad={() => setImageLoading(false)}
-                onError={() => setImageLoading(false)}
-              />
-            )}
+            <ProxyImage
+              originalUrl={item.extra_content?.photo_url}
+              style={{
+                height: "108.9px",
+                width: "185.9px",
+                borderRadius: "4px",
+                maxHeight: "160px",
+                objectFit: "cover",
+              }}
+            />
           </a>
         )}
 
@@ -119,6 +92,10 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
                   minHeight: "2rem",
                   marginBottom: 0,
                 }}>
+                {tab === "hotQuestion" && item.extra_content?.answerer && (
+                  <Text>{item.extra_content?.answerer + ": "}</Text>
+                )}
+
                 {item.extra_content?.intro || item.extra_content?.answer}
               </Typography.Paragraph>
             </a>
@@ -132,32 +109,34 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
             <Flex gap={16}>
               {tab === "hotSpot" && (
                 <MetaItem
-                  icon="#icon-dianzan"
+                  icon={<LikeOutlined />}
                   value={item.extra_content?.hot}
                 />
               )}
               <MetaItem
-                icon="#icon-shoucang"
+                icon={<StarOutlined />}
                 value={item.extra_content?.likes}
               />
               <MetaItem
-                icon="#icon-pinglun"
+                icon={<MessageOutlined />}
                 value={item.extra_content?.comment_count}
               />
               {tab === "hotSpot" && (
                 <MetaItem
-                  icon="#icon-zhuanfa"
+                  icon={<ExportOutlined />}
                   value={item.extra_content?.share_count}
                 />
               )}
             </Flex>
 
             {/* 作者/回答者 */}
-            <Text type="secondary" style={{ fontSize: 12 }}>
-              {tab === "hotSpot"
-                ? item.extra_content?.authors?.[0]?.name
-                : item.extra_content?.answerer}
-            </Text>
+            {tab === "hotSpot" && (
+              <a target={target} href={item.extra_content?.authors?.[0]?.url}>
+                <Text type="secondary" style={{ fontSize: 12 }}>
+                  {item.extra_content?.authors?.[0]?.name}
+                </Text>
+              </a>
+            )}
           </Flex>
         </Flex>
       </Flex>
@@ -168,12 +147,7 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
 // 辅助组件 - 元信息项
 const MetaItem = ({ icon, value }) => (
   <Flex gap={4} align="center">
-    <IconFont
-      icon={icon}
-      width={"1.5rem"}
-      height={"1.5rem"}
-      viewBox={"0 0 100 100"}
-    />
+    {icon}
     <Text type="secondary" style={{ fontSize: 12 }}>
       {formatNumberToWan(value) || 0}
     </Text>

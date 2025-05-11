@@ -1,4 +1,5 @@
-import IconFont from "@/component/IconFont";
+import IconFont from "@/component/Common/IconFont";
+import { useRef } from "react";
 const SITES = Object.freeze({
   fxBaoGao: "fxBaoGao", // 发现报告
   txXinWen: "txXinWen", // 腾讯新闻
@@ -133,42 +134,30 @@ const getOrderIcon = (order, top) => {
  * @param {string} [options.proxy='https://images.weserv.nl/?url='] - 代理服务地址
  * @returns {Promise<string>} 处理后的URL
  */
-const processImageUrl = (url, options = {}) => {
-  const { timeout = 3000, proxy = "https://images.weserv.nl/?url=" } = options;
+const processImageUrl = async (url, options = {}) => {
+  // const { timeout = 3000, proxy = "https://images.weserv.nl/?url=" } = options;
 
-  // 空URL或已经是代理URL直接返回
-  if (!url || url.startsWith(proxy)) return url;
+  // // 空URL或已经是代理URL直接返回
+  // if (!url || url.startsWith(proxy)) return url;
+  // return new Promise(() => {
+  //   img = new Image();
+  //   img.crossOrigin = "anonymous"; // 允许跨域检测
 
-  (async () => {
-    try {
-      // 创建测试请求
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeout);
+  //   const timer = setTimeout(() => {
+  //     img.onload = img.onerror = null;
+  //     return proxy + url;
+  //   }, timeout);
 
-      const testRes = await fetch(url, {
-        method: "HEAD",
-        signal: controller.signal,
-        credentials: "omit",
-        referrerPolicy: "no-referrer",
-      });
-
-      clearTimeout(timer);
-
-      // 状态码200且Content-Type是图片类型
-      if (
-        testRes.ok &&
-        testRes.headers.get("Content-Type")?.startsWith("image/")
-      ) {
-        return url; // 直接使用原URL
-      }
-    } catch (e) {
-      console.debug(`[ImageProxy] 测试请求失败: ${e.message}`, url);
-    }
-  })();
-
-  // 触发代理
-  const encodedURL = encodeURIComponent(url);
-  return `${proxy}${encodedURL}`;
+  //   img.onload = () => {
+  //     clearTimeout(timer);
+  //     return url;
+  //   };
+  //   img.onerror = () => {
+  //     clearTimeout(timer);
+  //     return proxy + url;
+  //   };
+  // });
+  return url;
 };
 
 /**

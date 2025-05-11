@@ -43,7 +43,14 @@ export function ZhiHu({ initData }) {
         dataLength={hotRankings.length}
         next={fetchMoreData}
         hasMore={hotRankings.length < pageTotal.current}
-        loader={<Skeleton avatar paragraph={{ rows: 1 }} active />}
+        loader={
+          <Skeleton
+            avatar
+            paragraph={{ rows: 1 }}
+            style={{ padding: 12 }}
+            active
+          />
+        }
         endMessage={
           <a target="_blank" href={SITES_URL.zh}>
             <Divider plain>查看更多</Divider>

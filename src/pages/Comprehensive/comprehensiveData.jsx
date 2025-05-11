@@ -1,5 +1,5 @@
 import { SITES } from "@/component/Common/commonData";
-import IconFont from "@/component/IconFont";
+import IconFont from "@/component/Common/IconFont";
 import { WeiBo } from "@/component/WeiBo";
 import { ZhiHu } from "@/component/ZhiHu";
 import { ITHome } from "@/component/ITHome";

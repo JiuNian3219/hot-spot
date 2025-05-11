@@ -2,24 +2,14 @@ import { Divider, Flex, Skeleton, Tag, Typography } from "antd";
 import { formatNumberToWan } from "../Common/commonData";
 import styles from "./ThirtySixKrCard.module.css";
 import { useUser } from "@/hook/useUser/useUser";
-import { useEffect, useState } from "react";
 import { TABS, TOP_THREE } from "./ThirtySixKrData";
+import ProxyImage from "../Common/ProxyImage/ProxyImage";
 const { Text, Title, Paragraph } = Typography;
 
 export function ThirtySixKrCard({ item = {}, style = {}, tab = "webNews" }) {
   const { openInNewWindow, listDisplay } = useUser();
   const target = openInNewWindow ? "_blank" : "_self";
   const isImageEnabled = listDisplay === 0 ? true : false;
-  const [imageLoader, setImageLoader] = useState(true);
-  const [showImage, setShowImage] = useState(false);
-
-  // 最小延迟防止闪烁
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowImage(true);
-    }, 0.05 * 1000);
-    return () => clearTimeout(timer);
-  });
 
   // 根据tab类型获取右侧显示数据
   const getRightContent = () => {
@@ -83,72 +73,53 @@ export function ThirtySixKrCard({ item = {}, style = {}, tab = "webNews" }) {
                 position: "relative",
                 margin: 0,
                 background: "#f5f5f5",
-                height: "108.9px",
-                width: "185.9px",
               }}>
-              {showImage && (
-                <>
-                  <img
-                    src={item?.extra_content?.photo_url || null}
-                    alt={item.title}
-                    preview={false}
+              <>
+                <ProxyImage
+                  originalUrl={item?.extra_content?.photo_url}
+                  style={{
+                    position: "relative",
+                    top: 0,
+                    left: 0,
+                    height: "108.9px",
+                    width: "185.9px",
+                    objectFit: "cover",
+                  }}
+                />
+
+                {tab === TABS.webNews && item.extra_content.keywords && (
+                  <a
+                    href={item.extra_content?.keywords[0].url}
+                    target={target}
                     style={{
                       position: "absolute",
-                      top: 0,
-                      left: 0,
-                      height: "108.9px",
-                      width: "185.9px",
-                      objectFit: "cover",
-                      display: imageLoader ? "none" : "block",
+                      top: 8,
+                      left: 8,
+                      border: "1px solid #fff",
+                      color: "#fff",
+                      backgroundColor: "#373737",
+                      textAlign: "center",
+                      padding: "0 8px",
+                      height: "20px",
+                      lineHeight: "20px",
+                      fontSize: "13px",
+                    }}>
+                    {item.extra_content?.keywords[0].name}
+                  </a>
+                )}
+                {tab !== TABS.webNews && [1, 2, 3].includes(item.order) && (
+                  <ProxyImage
+                    originalUrl={TOP_THREE[item.order] || null}
+                    style={{
+                      position: "absolute",
+                      top: "-.6rem",
+                      left: "-.6rem",
+                      width: "60px",
+                      height: "38px",
                     }}
-                    onLoad={() => setImageLoader(false)}
-                    onError={() => setImageLoader(false)}
                   />
-                  {tab === TABS.webNews && item.extra_content.keywords && (
-                    <a
-                      href={item.extra_content?.keywords[0].url}
-                      target={target}
-                      style={{
-                        position: "absolute",
-                        top: 8,
-                        left: 8,
-                        border: "1px solid #fff",
-                        color: "#fff",
-                        backgroundColor: "#373737",
-                        textAlign: "center",
-                        padding: "0 8px",
-                        height: "20px",
-                        lineHeight: "20px",
-                        fontSize: "13px",
-                      }}>
-                      {item.extra_content?.keywords[0].name}
-                    </a>
-                  )}
-                  {tab !== TABS.webNews && [1, 2, 3].includes(item.order) && (
-                    <img
-                      src={TOP_THREE[item.order] || null}
-                      style={{
-                        position: "absolute",
-                        top: "-.6rem",
-                        left: "-.6rem",
-                        width: "60px",
-                        height: "38px",
-                      }}
-                    />
-                  )}
-                  {imageLoader && (
-                    <Skeleton.Avatar
-                      active
-                      style={{
-                        height: "108.9px",
-                        width: "185.9px",
-                        marginRight: "1rem",
-                      }}
-                      shape="square"
-                    />
-                  )}
-                </>
-              )}
+                )}
+              </>
             </div>
           </a>
         )}

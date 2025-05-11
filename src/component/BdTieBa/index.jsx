@@ -35,9 +35,16 @@ export function BdTieBa({ initData }) {
       <Divider style={{ margin: "0" }} />
       <InfiniteScroll
         dataLength={hotRankings.length}
-        next={() => fetchMoreData()}
+        next={fetchMoreData}
         hasMore={hotRankings.length < initData.initHotData?.total}
-        loader={<Skeleton avatar paragraph={{ rows: 1 }} active />}
+        loader={
+          <Skeleton
+            avatar
+            paragraph={{ rows: 1 }}
+            style={{ padding: 12 }}
+            active
+          />
+        }
         endMessage={
           <a target="_blank" href={SITES_URL.bdTieBa}>
             <Divider plain>查看更多</Divider>
