@@ -83,9 +83,6 @@ export function TxNews({ initData }) {
     }
   };
 
-  console.log(pageTotal.current);
-  console.log(hotRankings);
-  console.log(page.current);
   return (
     <div>
       {contextHolder}
@@ -103,7 +100,7 @@ export function TxNews({ initData }) {
             "rgba(0, 0, 0, 0.1) 0px 0px 5px 0px, rgba(0, 0, 0, 0.1) 0px 0px 1px 0px",
         }}
       />
-      {tab === "hotSpot" && initData?.hotRankingsTop && (
+      {tab === "hotSpot" && initData?.hotRankingsTop?.[0] && (
         <>
           <TxNewsCard tab={tab} item={initData?.hotRankingsTop?.[0]} />
           <Divider style={{ margin: "0" }} />

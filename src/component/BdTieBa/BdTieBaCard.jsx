@@ -1,7 +1,5 @@
-import { Flex, Image, Typography, Skeleton } from "antd";
-import React, { useEffect } from "react";
-import { useState } from "react";
-import { processImageUrl } from "../Common/commonData";
+import { Flex, Typography } from "antd";
+import React from "react";
 import styles from "./BdTieBaCard.module.css";
 import { formatNumberToWan } from "../Common/commonData";
 import { useUser } from "@/hook/useUser/useUser";

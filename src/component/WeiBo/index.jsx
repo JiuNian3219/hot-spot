@@ -14,7 +14,7 @@ export function WeiBo({ initData }) {
   const loaderMoreData = () => {
     setShowHotRankings(
       showHotRankings.concat(
-        hotRankings.slice(
+        hotRankings.current.slice(
           showHotRankings.length,
           showHotRankings.length + PAGE_SIZE
         )
@@ -38,7 +38,7 @@ export function WeiBo({ initData }) {
       <InfiniteScroll
         dataLength={showHotRankings.length}
         next={() => loaderMoreData()}
-        hasMore={showHotRankings.length < hotRankings.length}
+        hasMore={showHotRankings.length < hotRankings.current.length}
         loader={
           <Skeleton
             avatar

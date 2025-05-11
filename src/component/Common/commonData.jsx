@@ -127,40 +127,6 @@ const getOrderIcon = (order, top) => {
 };
 
 /**
- * 智能图片防盗链处理
- * @param {string} url - 原始图片URL
- * @param {object} [options] - 配置项
- * @param {number} [options.timeout=3000] - 测试请求超时(ms)
- * @param {string} [options.proxy='https://images.weserv.nl/?url='] - 代理服务地址
- * @returns {Promise<string>} 处理后的URL
- */
-const processImageUrl = async (url, options = {}) => {
-  // const { timeout = 3000, proxy = "https://images.weserv.nl/?url=" } = options;
-
-  // // 空URL或已经是代理URL直接返回
-  // if (!url || url.startsWith(proxy)) return url;
-  // return new Promise(() => {
-  //   img = new Image();
-  //   img.crossOrigin = "anonymous"; // 允许跨域检测
-
-  //   const timer = setTimeout(() => {
-  //     img.onload = img.onerror = null;
-  //     return proxy + url;
-  //   }, timeout);
-
-  //   img.onload = () => {
-  //     clearTimeout(timer);
-  //     return url;
-  //   };
-  //   img.onerror = () => {
-  //     clearTimeout(timer);
-  //     return proxy + url;
-  //   };
-  // });
-  return url;
-};
-
-/**
  * 安全的除法,保留指定小数
  * @param {number} a 被除数
  * @param {number} b  除数
@@ -228,7 +194,6 @@ export {
   PAGE_SIZE,
   sortByOrder,
   getOrderIcon,
-  processImageUrl,
   formatNumberToWan,
   getSiteIcon,
   getSiteName,

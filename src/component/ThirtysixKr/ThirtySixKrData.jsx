@@ -2,7 +2,6 @@ import { kr36 } from "@/servers/crawler";
 import { PAGE_SIZE } from "../Common/commonData";
 import { TSKrNewsFlashesCard } from "./TSKrNewsFlashesCard";
 import { ThirtySixKrCard } from "./ThirtySixKrCard";
-import { processImageUrl } from "../Common/commonData";
 
 const items = [
   {

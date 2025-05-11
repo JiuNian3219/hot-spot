@@ -98,7 +98,6 @@ export function ITHome({ initData }) {
       setShowHotRankings((prev) => prev.concat(newData));
       pageTotal.current += PAGE_SIZE;
     } catch (error) {
-      console.log(error);
       const errorMessage = {
         [TABS.hot]: "热评信息加载失败",
         [TABS.newest]: "最新信息加载失败",

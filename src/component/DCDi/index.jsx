@@ -14,7 +14,7 @@ export function DCDi({ initHotRankings }) {
   const loaderMoreData = () => {
     setShowHotRankings((prev) =>
       prev.concat(
-        hotRankings.slice(
+        hotRankings.current.slice(
           showHotRankings.length,
           showHotRankings.length + PAGE_SIZE
         )
@@ -27,7 +27,7 @@ export function DCDi({ initHotRankings }) {
       <InfiniteScroll
         dataLength={showHotRankings.length}
         next={loaderMoreData}
-        hasMore={showHotRankings.length < hotRankings.length}
+        hasMore={showHotRankings.length < hotRankings.current.length}
         loader={
           <Skeleton
             avatar
