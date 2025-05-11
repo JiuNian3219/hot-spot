@@ -1,5 +1,5 @@
 import { useUser } from "@/hook/useUser/useUser";
-import { Alert, Button, Card, message, Tag, Empty } from "antd";
+import { Alert, Button, Card, message, Tag, Empty, Flex } from "antd";
 import { useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -199,6 +199,7 @@ export default function UserHome() {
           icon={<PlusCircleOutlined />}
           title="订阅"
           level={2}
+          style={{ marginBottom: "24px" }}
         />
         {subscribed && (
           <span
@@ -231,9 +232,9 @@ export default function UserHome() {
       <SectionHeader
         title="我的订阅"
         level={4}
-        style={{ border: "none" }}
+        style={{ border: "none", margin: "8px 0px" }}
       />
-
+      
       <SubscribeTags
         tags={subscribeItems}
         type="my"
@@ -247,7 +248,7 @@ export default function UserHome() {
       <SectionHeader
         title="全部节点"
         level={4}
-        style={{ border: "none" }}
+        style={{ border: "none", margin: "8px 0px" }}
       />
 
       <SubscribeTags
@@ -260,6 +261,7 @@ export default function UserHome() {
         icon={<DesktopOutlined />}
         title="展示"
         level={2}
+        style={{ margin: "24px 0px" }}
       />
 
       <SettingItem
@@ -268,6 +270,7 @@ export default function UserHome() {
         onChange={handleUpdateOpenInNewWindow}
         options={USER_CONFIG_OPTIONS.WINDOW_OPTIONS.options}
         loading={updating.openInNewWindow}
+        style={{ marginBottom: "16px" }}
       />
 
       <SettingItem

@@ -1,9 +1,9 @@
 import React from "react";
 import { Radio, Spin } from "antd";
 
-export default function SettingItem({ title, value, onChange, options, loading }) {
+export default function SettingItem({ title, value, onChange, options, loading, style={} }) {
   return (
-    <div>
+    <div style={style}>
       <h4>{title}</h4>
       <Radio.Group
         value={value}
