@@ -172,6 +172,7 @@ const items = [
           paddingTop: "0.4rem",
           marginRight: "-0.8rem",
           overflow: "visible",
+          translate: "-0.15rem 0.25rem",
         }}
         src="src/assets/xfZuo.svg"
         alt="小饭桌"
