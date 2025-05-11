@@ -41,9 +41,7 @@ export function XFZuo({ initData }) {
         if (isMounted && newData) {
           setHotRankings(newData?.items || []);
         }
-        console.log("newDAta", tab, newData);
       } catch (error) {
-        console.log(error);
         if (isMounted) {
           const errorMessage = {
             [TABS.hotSpot]: "热点信息获取失败",

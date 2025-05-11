@@ -2,6 +2,7 @@
 import axios from "axios";
 import { ERROR_MESSAGE, ERROR_TYPE } from "./constants";
 import { message } from "antd";
+import { clearUser } from "@/store/modules/userStore";
 
 const instance = axios.create({
   baseURL: "http://localhost:5000",
@@ -21,7 +22,6 @@ instance.interceptors.request.use((config) => {
     }
   });
   config.url = url;
-  console.log("Request URL: ", config);
   return config;
 });
 
@@ -49,23 +49,24 @@ instance.interceptors.response.use(
     });
   },
   (error) => {
-    console.log("Error: ", error);
     let errorMessage = ERROR_MESSAGE[500];
     if (error.response) {
       switch (error.response.status) {
         case 401:
+          // 清除本地用户信息
+          clearUser();
           errorMessage = ERROR_MESSAGE[401];
           message.error(ERROR_MESSAGE[401] + "，正在前往登录页面...");
-          // setTimeout(() => {
-          //   window.location.href = "/user/login";
-          // }, 2000)
+          setTimeout(() => {
+            window.location.href = "/user/login";
+          }, 2000)
           break;
         case 404:
           errorMessage = ERROR_MESSAGE[404];
           message.error(ERROR_MESSAGE[404]);
           break;
         default:
-          message.error(ERROR_MESSAGE[500]);
+          // message.error(ERROR_MESSAGE[500]);
           break;
       }
     }

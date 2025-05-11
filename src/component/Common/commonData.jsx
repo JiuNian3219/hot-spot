@@ -1,6 +1,5 @@
 import IconFont from "@/component/IconFont";
 const SITES = Object.freeze({
-  allSite: "allSite", // 全站
   fxBaoGao: "fxBaoGao", // 发现报告
   txXinWen: "txXinWen", // 腾讯新闻
   xlWeiBo: "xlWeiBo", // 新浪微博
@@ -11,12 +10,11 @@ const SITES = Object.freeze({
   zh: "zh", //知乎
   dcDi: "dcDi", //懂车帝
   itZhiJia: "itZhiJia", //IT之家
-  xfZuo: "xFZuo", //小饭桌
+  xfZuo: "xfZuo", //小饭桌
   "36kr": "36kr", //36氪
 });
 
 const SITES_URL = Object.freeze({
-  allSite: "",
   fxBaoGao: "https://www.fxbaogao.com/", // 发现报告 日榜，周榜，月榜
   txXinWen: {
     hotSpot: "https://news.qq.com/",
@@ -40,6 +38,57 @@ const SITES_URL = Object.freeze({
     hotShouCang: "https://www.36kr.com/hot-list/shoucang/2025-04-29/1",
   }, //36氪
 });
+
+const SITES_INFO = Object.freeze({
+  fxBaoGao: {
+    iconName: "weibiaoti-1-05",
+    name: "发现报告",
+  },
+  txXinWen: {
+    iconName: "tengxunxinwen",
+    name: "腾讯新闻",
+  },
+  zh: {
+    iconName: "zhihu",
+    name: "知乎",
+  },
+  xlWeiBo: {
+    iconName: "xinlangweibo",
+    name: "新浪微博"
+  },
+  dy: {
+    iconName: "douyin",
+    name: "抖音"
+  },
+  ppXinWen: {
+    iconName: "a_pengpaixinwen", 
+    name: "澎湃新闻"
+  },
+  bdTieBa: {
+    iconName: "baidutieba", 
+    name: "百度贴吧"
+  },
+  dcDi: {
+    iconName: "dongchedi", 
+    name: "懂车帝"
+  },
+  xfZuo: {
+    iconName: "xiaofanzhuo", 
+    name: "小饭桌"
+  },
+  "36kr": {
+    iconName: "a-36kr", 
+    name: "36氪"
+  },
+  itZhiJia: {
+    iconName: "itzhijia-copy-copy", 
+    name: "IT之家"
+  },
+  ssPai: {
+    iconName: "sspai", 
+    name: "少数派"
+  }
+})
 
 // 通常页数大小
 const PAGE_SIZE = 10;
@@ -119,7 +168,6 @@ const processImageUrl = (url, options = {}) => {
 
   // 触发代理
   const encodedURL = encodeURIComponent(url);
-  console.log(`${proxy}${encodedURL}`);
   return `${proxy}${encodedURL}`;
 };
 
@@ -149,6 +197,42 @@ const formatNumberToWan = (number) => {
   }
   return result;
 };
+
+/**
+ * 获取网站图标
+ * @param {object} options 配置项
+ * @param {string} options.site 网站名称
+ * @param {number} options.width 图标宽度
+ * @param {number} options.height 图标高度
+ * @param {string} options.viewBox 图标视图框
+ */
+const getSiteIcon = ({ site, width, height, viewBox }) => {
+  const siteInfo = SITES_INFO[site]
+  if (!siteInfo) return null;
+  const { iconName } = siteInfo;
+  if (iconName === "xiaofanzhuo") {
+    return <img style={{ width, height, translate: "-1.5px 2px", }} src="src/assets/xfZuo.svg" alt="小饭桌" />;
+  }
+  return <IconFont icon={`#icon-${iconName}`} className={`icon-${iconName}`} width={width} height={height} viewBox={viewBox} />;
+}
+
+/**
+ * 获取网站名称
+ * @param {string} site 网站名称
+ */
+const getSiteName = (site) => {
+  const siteInfo = SITES_INFO[site];
+  if (!siteInfo) return null;
+  return siteInfo.name;
+}
+
+/**
+ * 获取所有网站key
+ */
+const getAllSitesKey = () => {
+  return Object.values(SITES);
+}
+
 export {
   SITES,
   SITES_URL,
@@ -157,4 +241,7 @@ export {
   getOrderIcon,
   processImageUrl,
   formatNumberToWan,
+  getSiteIcon,
+  getSiteName,
+  getAllSitesKey,
 };

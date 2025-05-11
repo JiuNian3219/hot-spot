@@ -153,8 +153,8 @@ const items = [
     label: "发现报告",
     icon: (
       <IconFont
-        icon={"#icon-a_pengpaixinwen"}
-        className={"icon-a_pengpaixinwen"}
+        icon={"#icon-weibiaoti-1-05"}
+        className={"icon-weibiaoti-1-05"}
         width={"1.5rem"}
         height={"1.5rem"}
         viewBox={"-20 -25 100 100"}

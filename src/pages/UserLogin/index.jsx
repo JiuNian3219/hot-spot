@@ -64,7 +64,6 @@ export default function UserLogin() {
       await form.validateFields(["email"]);
       setSending(true);
       const email = form.getFieldValue("email");
-      console.log(email);
       await user.sendCode(email);
       message.success("验证码发送成功，请注意查收");
 
@@ -94,7 +93,6 @@ export default function UserLogin() {
         navigate("/user");
       }, 2000);
     } catch (error) {
-      console.log(error);
       message.error("登录失败，请稍后再试");
     } finally {
       setLoading(false);

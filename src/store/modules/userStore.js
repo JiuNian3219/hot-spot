@@ -41,8 +41,14 @@ export const logout = createAsyncThunk(
 // 异步 action: 订阅站点
 export const subscribe = createAsyncThunk(
   "user/subscribe",
-  async (ids, { rejectWithValue }) => {
+  async (ids, { getState, rejectWithValue }) => {
     try {
+      const { currentUser } = getState().user;
+      if (!currentUser) {
+        return {
+          subscribed_hotspots: ids,
+        };
+      }
       return await user.subscribe(ids);
     } catch (error) {
       return rejectWithValue(error.message || "订阅失败");
@@ -101,6 +107,13 @@ const userSlice = createSlice({
     // 重置错误状态
     resetError: (state) => {
       state.error = null;
+    },
+    // 清除用户信息
+    clearUser: (state) => {
+      state.currentUser = null;
+      state.subscribes = [];
+      state.listDisplay = 0;
+      state.openInNewWindow = true;
     },
   },
   extraReducers: (builder) => {
@@ -161,7 +174,7 @@ const userSlice = createSlice({
       })
       .addCase(subscribe.fulfilled, (state, action) => {
         state.loading = false;
-        state.subscribes = action.payload?.subscribed_hotspots || state.subscribes;
+        state.subscribes = action.payload?.subscribe_list || state.subscribes;
       })
       .addCase(subscribe.rejected, (state, action) => {
         state.loading = false;
@@ -170,22 +183,16 @@ const userSlice = createSlice({
       
     // 处理更新列表显示模式
       .addCase(updateListDisplay.fulfilled, (state, action) => {
-        console.log("updateListDisplay", action.payload);
-        console.log("state.listDisplay", state.listDisplay);
-        console.log("action.payload?.config.list_display", action.payload?.config.list_display);
         state.listDisplay = action.payload?.config.list_display == undefined ? state.listDisplay : action.payload?.config.list_display;
       })
       
     // 处理更新窗口打开模式
       .addCase(updateOpenInNewWindow.fulfilled, (state, action) => {
-        console.log("updateOpenInNewWindow", action.payload);
-        console.log("state.openInNewWindow", state.openInNewWindow);
-        console.log("action.payload?.config.open_in_new_window", action.payload?.config.open_in_new_window);
         state.openInNewWindow = action.payload?.config.open_in_new_window == undefined ? state.openInNewWindow : action.payload?.config.open_in_new_window;
       });
   },
 });
 
-export const { resetError } = userSlice.actions;
+export const { resetError, clearUser } = userSlice.actions;
 
 export default userSlice.reducer;

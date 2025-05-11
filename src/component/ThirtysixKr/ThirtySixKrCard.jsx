@@ -1,7 +1,9 @@
-import { Divider, Flex, Tag, Typography } from "antd";
+import { Divider, Flex, Skeleton, Tag, Typography } from "antd";
 import { formatNumberToWan } from "../Common/commonData";
 import styles from "./ThirtySixKrCard.module.css";
 import { useUser } from "@/hook/useUser/useUser";
+import { useEffect, useState } from "react";
+import { TABS, TOP_THREE } from "./ThirtySixKrData";
 const { Text, Title, Paragraph } = Typography;
 
 export function ThirtySixKrCard({ item = {}, style = {}, tab = "webNews" }) {

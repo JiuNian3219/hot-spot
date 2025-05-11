@@ -44,7 +44,6 @@ export function SSPai({ initData }) {
           setHotRankings(newData?.items || []);
         }
       } catch (error) {
-        console.log(error);
         if (isMounted) {
           const errorMessage = {
             [TABS.recommend]: "推荐信息获取失败",

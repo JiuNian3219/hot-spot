@@ -129,9 +129,6 @@ const getCardListByTab = (tab, hotRankings) => {
     yesterdayCards.unshift(renderDateHeader("昨天", 11));
   }
   if (todayCards.length === 1) todayCards.pop();
-  console.log(hotRankings);
-  console.log(todayCards, yesterdayCards);
-  console.log([...todayCards, ...yesterdayCards]);
 
   return [...todayCards, ...yesterdayCards];
 };
