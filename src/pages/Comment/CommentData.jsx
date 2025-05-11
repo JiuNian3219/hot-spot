@@ -1,36 +1,25 @@
+"use strict";
+
+import { BdTieBa } from "@/component/BdTieBa";
 import { SITES } from "@/component/Common/commonData";
 import IconFont from "@/component/Common/IconFont";
-import { WeiBo } from "@/component/WeiBo";
-import { ZhiHu } from "@/component/ZhiHu";
-import { ITHome } from "@/component/ITHome";
-import { TxNews } from "@/component/TxNews";
-import { BdTieBa } from "@/component/BdTieBa";
-import { Dy } from "@/component/Dy";
-import { SSPai } from "@/component/SSPai";
-import { PPXinWen } from "@/component/PPXinWen";
-import { ThirtySixKr } from "@/component/ThirtysixKr";
-import FXBaoGao from "@/component/FXBaoGao";
 import { DCDi } from "@/component/DCDi";
+import { Dy } from "@/component/Dy";
+import FXBaoGao from "@/component/FXBaoGao";
+import { ITHome } from "@/component/ITHome";
+import { PPXinWen } from "@/component/PPXinWen";
+import { SSPai } from "@/component/SSPai";
+import { ThirtySixKr } from "@/component/ThirtysixKr";
+import { TxNews } from "@/component/TxNews";
+import { WeiBo } from "@/component/WeiBo";
 import { XFZuo } from "@/component/XFZuo";
-import {
-  fxbaogao,
-  qqnews,
-  weibo,
-  tieba,
-  douyin,
-  sspai,
-  thepaper,
-  zhihu,
-  dongchedi,
-  ithome,
-  xfz,
-  kr36,
-} from "@/servers/crawler";
-import { useSelector } from "react-redux";
+import { ZhiHu } from "@/component/ZhiHu";
 import { useUser } from "@/hook/useUser/useUser";
-const PAGE_SIZE = 10;
+import { PAGE_SITES } from "./pageConfig";
+import { dongchedi, douyin, fxbaogao, ithome, kr36, qqnews, sspai, thepaper, tieba, weibo, xfz, zhihu } from "@/servers/crawler";
+import store from "@/store";
 
-const items = [
+const ALL_SITES = [
   {
     key: SITES.txXinWen,
     label: "腾讯新闻",
@@ -200,7 +189,7 @@ const items = [
  * @param {String} hotRankings - 对应初始数据
  * @returns {JSX.Element} - 返回对应的组件
  */
-const getComponentByTab = (tab, initData) => {
+export const getComponentByTab = (tab, initData) => {
   switch (tab) {
     case SITES.xlWeiBo:
       return <WeiBo initData={initData} />;
@@ -231,12 +220,14 @@ const getComponentByTab = (tab, initData) => {
   }
 };
 
+const PAGE_SIZE = 10;
+
 /**
  * 根据tab获得对应的component,的初始列表数据
  * @param {String} tab
  * @returns {Array} - 返回对应的列表数据
  */
-const getInitHotDataByTab = async (tab) => {
+export const getInitHotDataByTab = async (tab) => {
   switch (tab) {
     case SITES.xlWeiBo:
       return {
@@ -300,7 +291,7 @@ const getInitHotDataByTab = async (tab) => {
 function getItems() {
   const { listDisplay } = useUser();
 
-  return items.map((item) => {
+  return ALL_SITES.map((item) => {
     const cloned = { ...item };
 
     // 根据条件过滤属性
@@ -308,4 +299,55 @@ function getItems() {
   });
 }
 
-export { getComponentByTab, getInitHotDataByTab, getItems };
+/**
+ * 获取过滤后的items
+ * @param {String} pageType - 页面类型
+ */
+export function getFilteredItems(pageType) {
+  const allItems = getItems();
+  const { subscribes } = useUser();
+  if (pageType === "subscribe") {
+    const filteredItems = allItems.filter((item) => subscribes.includes(item.key));
+    return filteredItems.sort((a, b) => {
+      const indexA = subscribes.indexOf(a.key);
+      const indexB = subscribes.indexOf(b.key);
+      return indexA - indexB;
+    })
+  }
+  const allowedSites = PAGE_SITES[pageType] || [];
+  return allItems.filter((item) => allowedSites.includes(item.key));
+}
+
+
+// 通用加载器
+export function pageLoader(pageType) {
+  return async function loader({ request }) {
+    const url = new URL(request.url);
+    const state = store.getState();
+    const subscribes = state.user.subscribes;
+    let allowedSites;
+    // 根据页面类型设置允许的站点
+    if (pageType === "subscribe") {
+      allowedSites = subscribes || [];
+    } else {
+      allowedSites = PAGE_SITES[pageType] || [];
+    }
+    
+    let tab = url.searchParams.get("tab");
+    if (!tab || !allowedSites.includes(tab)) {
+      tab = allowedSites[0] || "txXinWen";
+    }
+    
+    let initData;
+    try {
+      initData = await getInitHotDataByTab(tab);
+    } catch (e) {
+      initData = {
+        initHotData: {},
+        hotRankingsTop: [],
+      };
+    }
+
+    return { tab, initData };
+  };
+}

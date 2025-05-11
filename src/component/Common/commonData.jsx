@@ -1,18 +1,18 @@
 import IconFont from "@/component/Common/IconFont";
 import { useRef } from "react";
 const SITES = Object.freeze({
-  fxBaoGao: "fxBaoGao", // 发现报告
   txXinWen: "txXinWen", // 腾讯新闻
-  xlWeiBo: "xlWeiBo", // 新浪微博
-  bdTieBa: "bdTieBa", // 百度贴吧
-  dy: "dy", // 抖音
-  ssPai: "ssPai", //少数派
-  ppXinWen: "ppXinWen", //澎湃新闻
   zh: "zh", //知乎
-  dcDi: "dcDi", //懂车帝
+  dy: "dy", // 抖音
+  xlWeiBo: "xlWeiBo", // 新浪微博
+  ppXinWen: "ppXinWen", //澎湃新闻
+  bdTieBa: "bdTieBa", // 百度贴吧
+  ssPai: "ssPai", //少数派
+  "36kr": "36kr", //36氪
   itZhiJia: "itZhiJia", //IT之家
   xfZuo: "xfZuo", //小饭桌
-  "36kr": "36kr", //36氪
+  fxBaoGao: "fxBaoGao", // 发现报告
+  dcDi: "dcDi", //懂车帝
 });
 
 const SITES_URL = Object.freeze({

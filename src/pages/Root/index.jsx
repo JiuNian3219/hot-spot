@@ -2,18 +2,25 @@ import { UserOutlined } from "@ant-design/icons";
 import { Avatar, Flex, Layout, Menu, theme } from "antd";
 // import message from "@/store/modules/messageStore";
 import IconFont from "@/component/Common/IconFont";
-import { Link, Outlet } from "react-router";
+import { Link, Outlet, useLocation } from "react-router";
 import { items } from "./RootData";
 import { useUser } from "@/hook/useUser/useUser";
+import { useCallback, useState } from "react";
 
 
 const { Header, Content, Footer } = Layout;
 
 export default function Root() {
   const { isLoggedIn, currentUser } = useUser();
+  const { pathname } = useLocation();
+  const [currentTab, setCurrentTab] = useState(pathname.slice(1) || "comprehensive");
   const {
     token: { colorBgContainer, borderRadiusLG },
   } = theme.useToken();
+
+  const handleMenuClick = useCallback((e) => {
+    setCurrentTab(e.key);
+  }, []);
 
   return (
     <Layout style={{ minHeight: "100vh" }}>
@@ -43,6 +50,8 @@ export default function Root() {
             theme="light"
             mode="horizontal"
             defaultSelectedKeys={["comprehensive"]}
+            selectedKeys={[currentTab]}
+            onClick={handleMenuClick}
             items={items}
             style={{
               display: "flex",

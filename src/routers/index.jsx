@@ -1,10 +1,12 @@
 import Root from "@/pages/Root";
-import Child from "@/pages/Child";
 import { createBrowserRouter } from "react-router-dom";
 import Comprehensive from "@/pages/Comprehensive";
-import comprehensiveLoader from "@/pages/Comprehensive/comprehensiveLA";
+import Technology from "@/pages/Technology";
+import Entertainment from "@/pages/Entertainment";
+import { pageLoader } from "@/pages/Comment/CommentData";
 import UserLogin from "@/pages/UserLogin";
 import UserHome from "@/pages/UserHome";
+import Subscribe from "@/pages/Subscribe";
 
 const routers = createBrowserRouter([
   {
@@ -15,22 +17,37 @@ const routers = createBrowserRouter([
         index: true,
         path: "",
         element: <Comprehensive />,
-        loader: comprehensiveLoader,
+        loader: pageLoader("comprehensive"),
       },
       {
-        path: "Comprehensive",
+        path: "comprehensive",
         element: <Comprehensive />,
-        loader: comprehensiveLoader,
+        loader: pageLoader("comprehensive"),
       },
       {
-        path: "child",
-        element: <Child />,
+        path: "technology",
+        element: <Technology />,
+        loader: pageLoader("technology"),
+      },
+      {
+        path: "entertainment",
+        element: <Entertainment />,
+        loader: pageLoader("entertainment"),
+      },
+      {
+        path: "subscribe",
+        element: <Subscribe />,
+        loader: pageLoader("subscribe"),
       },
       {
         path: "user",
         children: [
           {
             index: true,
+            element: <UserHome />,
+          },
+          {
+            path: "home",
             element: <UserHome />,
           },
           {

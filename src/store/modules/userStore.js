@@ -46,7 +46,7 @@ export const subscribe = createAsyncThunk(
       const { currentUser } = getState().user;
       if (!currentUser) {
         return {
-          subscribed_hotspots: ids,
+          subscribe_list: ids,
         };
       }
       return await user.subscribe(ids);

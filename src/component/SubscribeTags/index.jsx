@@ -75,11 +75,10 @@ export default function SubscribeTags({
           >
             <Tag
               closable
-              color="green"
+              color="geekblue"
               style={{
                 margin: "4px",
                 fontSize: "14px",
-                cursor: draggedItemIndex === index ? "grabbing" : "default",
               }}
               onClose={(e) => {
                 e.preventDefault();

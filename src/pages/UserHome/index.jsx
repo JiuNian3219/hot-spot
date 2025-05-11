@@ -190,6 +190,7 @@ export default function UserHome() {
         <Alert
           message="未登录，修改将保存在本地，登录后可保存至云端"
           type="warning"
+          style={{ marginBottom: "16px" }}
           showIcon
           closable
         />
