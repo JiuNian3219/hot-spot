@@ -13,6 +13,7 @@ import { useUser } from "@/hook/useUser/useUser";
 import ProxyImage from "../Common/ProxyImage/ProxyImage";
 
 export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
+  console.log(item);
   const { openInNewWindow, listDisplay } = useUser();
   const target = openInNewWindow ? "_blank" : "_self";
   const isImageEnabled = listDisplay === 0 ? true : false;
@@ -91,6 +92,10 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
                   minHeight: "2rem",
                   marginBottom: 0,
                 }}>
+                {tab === "hotQuestion" && item.extra_content?.answerer && (
+                  <Text>{item.extra_content?.answerer + ": "}</Text>
+                )}
+
                 {item.extra_content?.intro || item.extra_content?.answer}
               </Typography.Paragraph>
             </a>
@@ -125,11 +130,13 @@ export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
             </Flex>
 
             {/* 作者/回答者 */}
-            <Text type="secondary" style={{ fontSize: 12 }}>
-              {tab === "hotSpot"
-                ? item.extra_content?.authors?.[0]?.name
-                : item.extra_content?.answerer}
-            </Text>
+            {tab === "hotSpot" && (
+              <a target={target} href={item.extra_content?.authors?.[0]?.url}>
+                <Text type="secondary" style={{ fontSize: 12 }}>
+                  {item.extra_content?.authors?.[0]?.name}
+                </Text>
+              </a>
+            )}
           </Flex>
         </Flex>
       </Flex>
