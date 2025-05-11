@@ -16,7 +16,7 @@ export default function Root() {
   } = theme.useToken();
 
   return (
-    <Layout style={{ minHeight: "100vh", boxShadow: "border-box" }}>
+    <Layout style={{ minHeight: "100vh" }}>
       <Header
         style={{
           backgroundColor: "white",
