@@ -6,6 +6,7 @@ import routers from "@/routers";
 import store , { persistor} from "./store";
 import { Provider } from "react-redux";
 import { PersistGate } from 'redux-persist/integration/react';
+import "@/styles/global.css"
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

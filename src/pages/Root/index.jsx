@@ -5,6 +5,8 @@ import IconFont from "@/component/Common/IconFont";
 import { Link, Outlet } from "react-router";
 import { items } from "./RootData";
 import { useUser } from "@/hook/useUser/useUser";
+
+
 const { Header, Content, Footer } = Layout;
 
 export default function Root() {
@@ -14,7 +16,7 @@ export default function Root() {
   } = theme.useToken();
 
   return (
-    <Layout>
+    <Layout style={{ minHeight: "100vh", boxShadow: "border-box" }}>
       <Header
         style={{
           backgroundColor: "white",

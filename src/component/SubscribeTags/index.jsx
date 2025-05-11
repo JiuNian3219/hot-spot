@@ -33,9 +33,9 @@ export default function SubscribeTags({
       <Tag
         key={tag}
         color="blue"
-        style={{ margin: "4px" }}
+        style={{ margin: "4px", fontSize: "14px" }}
       >
-        {getSiteIcon({ site: tag, width: "12px", height: "12px", viewBox: "10 -5 48 48" })}
+        {getSiteIcon({ site: tag, width: "14px", height: "14px", viewBox: "10 -5 48 48" })}
         {getSiteName(tag)}
         <Button
           style={{ marginLeft: "8px", width: "8px", height: "8px" }}
@@ -66,6 +66,7 @@ export default function SubscribeTags({
         color="green"
         style={{
           margin: "4px",
+          fontSize: "14px",
           cursor: draggedItemIndex === index ? "grabbing" : "default",
         }}
         onClose={(e) => {
@@ -81,7 +82,7 @@ export default function SubscribeTags({
             color: draggedItemIndex === index ? "#1890ff" : "inherit" 
           }} 
         />
-        {getSiteIcon({ site: tag, width: "12px", height: "12px", viewBox: "10 -5 48 48" })}
+        {getSiteIcon({ site: tag, width: "14px", height: "14px", viewBox: "10 -5 48 48" })}
         {getSiteName(tag)}
       </Tag>
     </span>
