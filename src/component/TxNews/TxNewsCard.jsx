@@ -13,7 +13,6 @@ import { useUser } from "@/hook/useUser/useUser";
 import ProxyImage from "../Common/ProxyImage/ProxyImage";
 
 export function TxNewsCard({ tab = "hotSpot", item = {}, style = {} }) {
-  console.log(item);
   const { openInNewWindow, listDisplay } = useUser();
   const target = openInNewWindow ? "_blank" : "_self";
   const isImageEnabled = listDisplay === 0 ? true : false;

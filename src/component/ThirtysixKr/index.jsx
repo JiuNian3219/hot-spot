@@ -45,7 +45,6 @@ export function ThirtySixKr({ initData }) {
           setHotRankings(newData?.items || []);
         }
       } catch (error) {
-        console.log(error);
         if (isMounted) {
           messageApi.error(initErrorMessage[tab]);
         }

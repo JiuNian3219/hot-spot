@@ -2,7 +2,6 @@ import { kr36 } from "@/servers/crawler";
 import { PAGE_SIZE } from "../Common/commonData";
 import { TSKrNewsFlashesCard } from "./TSKrNewsFlashesCard";
 import { ThirtySixKrCard } from "./ThirtySixKrCard";
-import { processImageUrl } from "../Common/commonData";
 
 const items = [
   {
@@ -123,9 +122,6 @@ const getCardListByTab = (tab, hotRankings) => {
     yesterdayCards.unshift(renderDateHeader("昨天", 11));
   }
   if (todayCards.length === 1) todayCards.pop();
-  console.log(hotRankings);
-  console.log(todayCards, yesterdayCards);
-  console.log([...todayCards, ...yesterdayCards]);
 
   return [...todayCards, ...yesterdayCards];
 };

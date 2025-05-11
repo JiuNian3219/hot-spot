@@ -7,7 +7,6 @@ import ProxyImage from "../Common/ProxyImage/ProxyImage";
 const { Text, Title, Paragraph } = Typography;
 
 export function ThirtySixKrCard({ item = {}, style = {}, tab = "webNews" }) {
-  console.log(item);
   const { openInNewWindow, listDisplay } = useUser();
   const target = openInNewWindow ? "_blank" : "_self";
   const isImageEnabled = listDisplay === 0 ? true : false;
