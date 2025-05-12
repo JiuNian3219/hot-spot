@@ -38,20 +38,21 @@ const TABS = Object.freeze({
  * 根据tab, page返回初始分页数据
  * @param {String} tab
  * @param {number} page
+ * @param {number} 分页大小
  * @returns {Object} 分页数据
  */
-const getHotDataByTab = async (page, tab) => {
+const getHotDataByTab = async (page, tab, currentPageSize = PAGE_SIZE) => {
   switch (tab) {
     case TABS.newsFlashes:
-      return await kr36.getFlashPage(page, PAGE_SIZE);
+      return await kr36.getFlashPage(page, currentPageSize);
     case TABS.hotRenQi:
-      return await kr36.getHotPage(page, PAGE_SIZE);
+      return await kr36.getHotPage(page, currentPageSize);
     case TABS.hotShouCang:
-      return await kr36.getBookmarkPage(page, PAGE_SIZE);
+      return await kr36.getBookmarkPage(page, currentPageSize);
     case TABS.hotZongHe:
-      return await kr36.getZonghePage(page, PAGE_SIZE);
+      return await kr36.getZonghePage(page, currentPageSize);
     case TABS.webNews:
-      return await kr36.getLatestPage(page, PAGE_SIZE);
+      return await kr36.getLatestPage(page, currentPageSize);
   }
 };
 

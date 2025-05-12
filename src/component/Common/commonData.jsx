@@ -55,41 +55,41 @@ const SITES_INFO = Object.freeze({
   },
   xlWeiBo: {
     iconName: "xinlangweibo",
-    name: "新浪微博"
+    name: "新浪微博",
   },
   dy: {
     iconName: "douyin",
-    name: "抖音"
+    name: "抖音",
   },
   ppXinWen: {
-    iconName: "a_pengpaixinwen", 
-    name: "澎湃新闻"
+    iconName: "a_pengpaixinwen",
+    name: "澎湃新闻",
   },
   bdTieBa: {
-    iconName: "baidutieba", 
-    name: "百度贴吧"
+    iconName: "baidutieba",
+    name: "百度贴吧",
   },
   dcDi: {
-    iconName: "dongchedi", 
-    name: "懂车帝"
+    iconName: "dongchedi",
+    name: "懂车帝",
   },
   xfZuo: {
-    iconName: "xiaofanzhuo", 
-    name: "小饭桌"
+    iconName: "xiaofanzhuo",
+    name: "小饭桌",
   },
   "36kr": {
-    iconName: "a-36kr", 
-    name: "36氪"
+    iconName: "a-36kr",
+    name: "36氪",
   },
   itZhiJia: {
-    iconName: "itzhijia-copy-copy", 
-    name: "IT之家"
+    iconName: "itzhijia-copy-copy",
+    name: "IT之家",
   },
   ssPai: {
-    iconName: "sspai", 
-    name: "少数派"
-  }
-})
+    iconName: "sspai",
+    name: "少数派",
+  },
+});
 
 // 通常页数大小
 const PAGE_SIZE = 10;
@@ -162,14 +162,28 @@ const formatNumberToWan = (number) => {
  * @param {string} options.viewBox 图标视图框
  */
 const getSiteIcon = ({ site, width, height, viewBox }) => {
-  const siteInfo = SITES_INFO[site]
+  const siteInfo = SITES_INFO[site];
   if (!siteInfo) return null;
   const { iconName } = siteInfo;
   if (iconName === "xiaofanzhuo") {
-    return <img style={{ width, height, translate: "-1.5px 2px", }} src="src/assets/xfZuo.svg" alt="小饭桌" />;
+    return (
+      <img
+        style={{ width, height, translate: "-1.5px 2px" }}
+        src="src/assets/xfZuo.svg"
+        alt="小饭桌"
+      />
+    );
   }
-  return <IconFont icon={`#icon-${iconName}`} className={`icon-${iconName}`} width={width} height={height} viewBox={viewBox} />;
-}
+  return (
+    <IconFont
+      icon={`#icon-${iconName}`}
+      className={`icon-${iconName}`}
+      width={width}
+      height={height}
+      viewBox={viewBox}
+    />
+  );
+};
 
 /**
  * 获取网站名称
@@ -179,14 +193,37 @@ const getSiteName = (site) => {
   const siteInfo = SITES_INFO[site];
   if (!siteInfo) return null;
   return siteInfo.name;
-}
+};
 
 /**
  * 获取所有网站key
  */
 const getAllSitesKey = () => {
   return Object.values(SITES);
-}
+};
+
+/**
+ * 处理页数变换
+ * @param {number} pageSize PAGE_SIZE倍数
+ * @param {number} total 总数
+ * @param {number} currentData 当前数据量
+ */
+const processCurrentPage = (pageSize, total, currentData) => {
+  const currentLength = currentData?.length;
+  // 正常pageSize
+  if (pageSize === PAGE_SIZE) {
+    return [currentLength / PAGE_SIZE + 1, PAGE_SIZE];
+  }
+  // 初始值
+  if (currentLength === 0) return [1, pageSize];
+  const currentPage = Math.floor(currentLength / pageSize) + 1;
+  const currentPageSize = currentLength / (currentPage - 1);
+  if (pageSize * currentPage >= total) {
+    // 获得剩下所有数据，需要slice处理
+    return [1, total];
+  }
+  return [currentPage, currentPageSize];
+};
 
 export {
   SITES,
@@ -198,4 +235,5 @@ export {
   getSiteIcon,
   getSiteName,
   getAllSitesKey,
+  processCurrentPage,
 };

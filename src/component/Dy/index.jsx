@@ -1,44 +1,88 @@
-import { Flex, Divider, List, Skeleton, message, Typography } from "antd";
-import { useState, useRef } from "react";
+import { Flex, Divider, Skeleton, message } from "antd";
+import { useState, useRef, useEffect } from "react";
 import { DyCard } from "./DyCard";
 import { SITES_URL, sortByOrder } from "../Common/commonData";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { PAGE_SIZE } from "../Common/commonData";
 import { douyin } from "@/servers/crawler";
+import { processCurrentPage } from "../Common/commonData";
 
 export function Dy({ initData }) {
   const [messageApi, contextHolder] = message.useMessage();
   const pageTotal = useRef(initData.initHotData?.total);
-  const page = useRef(1);
-  const [hotRankings, setHotRankings] = useState(
-    initData.initHotData?.items || []
-  );
-  const [loading, setLoading] = useState(false);
+  const [hotRankings, setHotRankings] = useState([]);
 
-  const fetchMoreData = async () => {
-    if (loading) return;
+  const isLoading = useRef(false);
+  const scrollContainerRef = useRef(null);
+  const cardRef = useRef(null);
 
-    setLoading(true);
+  const fetchMoreData = async (pageSize = PAGE_SIZE) => {
+    if (isLoading.current || hotRankings.length >= pageTotal.current) return;
+    isLoading.current = true;
+
+    const [currentPage, currentPageSize] = processCurrentPage(
+      pageSize,
+      pageTotal.current,
+      hotRankings
+    );
+
     try {
-      page.current += 1;
-      const newData = await douyin.getHotPage(page.current, PAGE_SIZE);
-      pageTotal.current = newData.total;
-
-      sortByOrder(newData.items);
-      if (newData?.items?.length) {
-        setHotRankings((prev) => [...prev, ...newData.items]);
+      const newData = await douyin.getHotPage(currentPage, currentPageSize);
+      if (!newData) return;
+      sortByOrder(newData?.items);
+      // 获得剩余所有数据
+      if (currentPageSize === newData?.total) {
+        newData.items = newData?.items?.slice(
+          hotRankings.length,
+          newData?.total
+        );
       }
+      if (
+        newData.items === hotRankings.slice(-newData?.items, hotRankings.length)
+      )
+        return;
+
+      pageTotal.current = newData.total;
+      setHotRankings((prev) => prev.concat(newData?.items));
     } catch (e) {
+      console.log(e);
       messageApi.error("热榜数据加载失败");
     } finally {
-      setLoading(false);
+      isLoading.current = false;
     }
   };
 
-  return (
-    <div>
-      {contextHolder}
+  // 1. 监听窗口大小变化，并调整容器高度
+  useEffect(() => {
+    const handleResize = () => {
+      if (isLoading.current) return;
 
+      const windowHeight = window.innerHeight;
+      const cardHeight = cardRef?.current?.clientHeight || 100;
+      const containerHeight = cardHeight * hotRankings?.length;
+      const cardNum =
+        Math.ceil((windowHeight - containerHeight) / cardHeight / 10) * 10;
+      if (cardNum >= 10 && containerHeight < windowHeight) {
+        fetchMoreData(cardNum);
+      }
+    };
+
+    // 首次加载时执行
+    handleResize();
+
+    // 监听窗口变化
+    window.addEventListener("resize", handleResize);
+
+    // 组件卸载时移除监听
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+    // 依赖 hotRankings 确保数据更新后重新计算, 依赖isLoading否则会初始加载两次
+  }, [isLoading.current, hotRankings.length]);
+
+  return (
+    <div ref={scrollContainerRef}>
+      {contextHolder}
       <InfiniteScroll
         dataLength={hotRankings.length}
         next={fetchMoreData}
@@ -54,7 +98,7 @@ export function Dy({ initData }) {
         scrollableTarget="scrollableDiv">
         <Flex vertical={true}>
           {hotRankings.map((v, i) => (
-            <div key={"Dy" + i}>
+            <div ref={i === 0 ? cardRef : null} key={"Dy" + i}>
               <DyCard
                 item={v}
                 style={{
