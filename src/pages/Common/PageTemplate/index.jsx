@@ -1,10 +1,9 @@
+import {
+    getComponentByTab,
+    getFilteredItems,
+} from "@/pages/Common/CommonData";
 import { Button, Empty, Flex, Tabs } from "antd";
 import { useLoaderData, useNavigate } from "react-router";
-import {
-  getFilteredItems,
-  getComponentByTab,
-} from "@/pages/Comment/CommentData";
-import { useUser } from "@/hook/useUser/useUser";
 
 export default function PageTemplate({ pageType }) {
   const { tab, initData } = useLoaderData();

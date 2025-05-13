@@ -1,12 +1,12 @@
-import Root from "@/pages/Root";
-import { createBrowserRouter } from "react-router-dom";
+import { pageLoader } from "@/pages/Common/CommonData";
 import Comprehensive from "@/pages/Comprehensive";
-import Technology from "@/pages/Technology";
 import Entertainment from "@/pages/Entertainment";
-import { pageLoader } from "@/pages/Comment/CommentData";
-import UserLogin from "@/pages/UserLogin";
-import UserHome from "@/pages/UserHome";
+import Root from "@/pages/Root";
 import Subscribe from "@/pages/Subscribe";
+import Technology from "@/pages/Technology";
+import UserHome from "@/pages/UserHome";
+import UserLogin from "@/pages/UserLogin";
+import { createBrowserRouter } from "react-router-dom";
 
 const routers = createBrowserRouter([
   {

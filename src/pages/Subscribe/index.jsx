@@ -1,4 +1,4 @@
-import PageTemplate from "../Comment/PageTemplate";
+import PageTemplate from "../Common/PageTemplate";
 
 export default function Subscribe() {
   return <PageTemplate pageType="subscribe" />;
