@@ -100,7 +100,7 @@ export function PPXinWen({ initData }) {
           />
         }
         endMessage={
-          <a target="_blank" href={SITES_URL.ssPai}>
+          <a target="_blank" href={SITES_URL.ppXinWen}>
             <Divider plain>查看更多</Divider>
           </a>
         }
