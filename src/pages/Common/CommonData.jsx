@@ -17,6 +17,7 @@ import { ZhiHu } from "@/component/ZhiHu";
 import { useUser } from "@/hook/useUser/useUser";
 import { PAGE_SITES } from "./pageConfig";
 import { dongchedi, douyin, fxbaogao, ithome, kr36, qqnews, sspai, thepaper, tieba, weibo, xfz, zhihu } from "@/servers/crawler";
+import xfZuoIcon from "@/assets/xfZuo.svg";
 import store from "@/store";
 
 const ALL_SITES = [
@@ -163,7 +164,7 @@ const ALL_SITES = [
           overflow: "visible",
           translate: "-0.15rem 0.25rem",
         }}
-        src="src/assets/xfZuo.svg"
+        src={xfZuoIcon}
         alt="小饭桌"
       />
     ),

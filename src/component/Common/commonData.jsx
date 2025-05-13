@@ -1,5 +1,6 @@
 import IconFont from "@/component/Common/IconFont";
-import { useRef } from "react";
+import xfZuoIcon from "@/assets/xfZuo.svg";
+
 const SITES = Object.freeze({
   txXinWen: "txXinWen", // 腾讯新闻
   zh: "zh", //知乎
@@ -169,7 +170,7 @@ const getSiteIcon = ({ site, width, height, viewBox }) => {
     return (
       <img
         style={{ width, height, translate: "-1.5px 2px" }}
-        src="src/assets/xfZuo.svg"
+        src={xfZuoIcon}
         alt="小饭桌"
       />
     );
