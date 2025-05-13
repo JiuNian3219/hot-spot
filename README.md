@@ -1,12 +1,44 @@
-# React + Vite
+## 今日事一站知项目前端
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### 项目介绍
+本项目是一个前端项目，主要用于展示展示[今日事一站知后端](https://gitee.com/jiunian3419/hot-spot-api-service)项目聚合的热点信息。该项目使用了 React 框架，结合了 Ant Design 组件库，旨在提供一个简洁、美观、易用的用户界面。
 
-Currently, two official plugins are available:
+### 技术栈
+- React：用于构建用户界面
+- React Router：用于处理路由
+- Axios：用于发送 HTTP 请求
+- Redux：用于管理应用状态
+- Ant Design：用于构建用户界面的组件库
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 项目启动
 
-## Expanding the ESLint configuration
+1. 克隆项目到本地
+```bash
+git clone https://gitee.com/jiunian3419/hot-spot.git
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+2. 进入项目目录
+```bash
+cd hot-spot
+```
+
+3. 安装依赖
+```bash
+npm install
+```
+
+4. 启动项目
+
+开发环境启动
+```bash
+npm run dev
+```
+
+生产环境启动
+```bash
+npm run build
+```
+
+```bash
+npm run preview
+```
