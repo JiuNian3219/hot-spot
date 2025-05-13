@@ -5,6 +5,7 @@ import { getInitHotData, items, TABS } from "./ITHomeData";
 import { ITHomeCard } from "./ITHomeCard";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { ithome } from "@/servers/crawler";
+import { processCurrentPage } from "../Common/commonData";
 
 export function ITHome({ initData }) {
   const [messageApi, contextHolder] = message.useMessage();
@@ -12,32 +13,36 @@ export function ITHome({ initData }) {
   const onChange = (key) => {
     setTab(key);
   };
-  const page = useRef(1);
+
   const pageTotal = useRef(initData.initHotData?.total);
   const hotRankings = useRef(sortByOrder(initData.initHotData?.items));
   const [showHotRankings, setShowHotRankings] = useState(
     hotRankings.current.slice(0, PAGE_SIZE)
   );
 
+  const isLoading = useRef(false);
+  const scrollContainerRef = useRef(null);
+  const cardRef = useRef(null);
+
   useEffect(() => {
     let isMounted = true;
+    isLoading.current = true;
     // 防止旧数据显示
     setShowHotRankings([]);
     const fetchData = async () => {
       try {
         let newData;
-        page.current = 1;
+
         // 获得分页数据
         if (tab === TABS.newest) {
-          newData = await ithome.getLatestPage(page.current, PAGE_SIZE);
+          newData = await ithome.getLatestPage(1, PAGE_SIZE);
           // 阻止相同渲染
           if (newData?.items === hotRankings.current) return;
           if (!isMounted || !newData) return;
 
           sortByOrder(newData?.items);
           pageTotal.current = newData.total;
-          setShowHotRankings(newData?.items || []);
-          pageTotal.current = newData.total;
+          setShowHotRankings([]);
           return;
         }
 
@@ -62,6 +67,8 @@ export function ITHome({ initData }) {
           }[tab];
           messageApi.error(errorMessage);
         }
+      } finally {
+        isLoading.current = false;
       }
     };
     fetchData();
@@ -71,32 +78,47 @@ export function ITHome({ initData }) {
     };
   }, [tab, messageApi]);
 
-  const fetchMoreData = async () => {
+  const fetchMoreData = async (pageSize = PAGE_SIZE) => {
+    if (isLoading.current || showHotRankings.length >= pageTotal.current)
+      return;
+    isLoading.current = true;
+
+    const [currentPage, currentPageSize] = processCurrentPage(
+      pageSize,
+      pageTotal.current,
+      showHotRankings
+    );
+
     try {
       let newData;
-      page.current += 1;
       // 获得分页数据
       if (tab === TABS.newest) {
-        newData = await ithome.getLatestPage(page.current, PAGE_SIZE);
+        newData = await ithome.getLatestPage(currentPage, currentPageSize);
+        if (!newData?.items) return;
         sortByOrder(newData?.items);
-        // 阻止相同渲染
+        // 获得剩余所有数据
+        if (currentPageSize === newData?.total) {
+          newData.items = newData?.items?.slice(
+            showHotRankings.length,
+            newData?.total
+          );
+        }
         if (
           newData?.items ===
           hotRankings.current.slice(-PAGE_SIZE, hotRankings.current.length)
         )
           return;
-        if (newData) {
-          setShowHotRankings((prev) => prev.concat(newData?.items));
-          return;
-        }
+        pageTotal.current = newData?.total;
+        setShowHotRankings((prev) => prev.concat(newData?.items));
+        return;
       }
       // 获得hot数组数据
       newData = hotRankings.current.slice(
         showHotRankings.length,
-        showHotRankings.length + PAGE_SIZE
+        showHotRankings.length + currentPageSize
       );
       setShowHotRankings((prev) => prev.concat(newData));
-      pageTotal.current += PAGE_SIZE;
+      pageTotal.current += currentPageSize;
     } catch (error) {
       const errorMessage = {
         [TABS.hot]: "热评信息加载失败",
@@ -106,11 +128,41 @@ export function ITHome({ initData }) {
         [TABS.today]: "日榜加载失败",
       }[tab];
       messageApi.error(errorMessage);
+    } finally {
+      isLoading.current = false;
     }
   };
 
+  // 1. 监听窗口大小变化，并调整容器高度
+  useEffect(() => {
+    const handleResize = () => {
+      if (isLoading.current) return;
+
+      const windowHeight = window.innerHeight;
+      const cardHeight = cardRef?.current?.clientHeight || 100;
+      const containerHeight = cardHeight * showHotRankings?.length;
+      const cardNum =
+        Math.ceil((windowHeight - containerHeight) / cardHeight / 10) * 10;
+      if (cardNum >= 10 && containerHeight < windowHeight) {
+        fetchMoreData(cardNum);
+      }
+    };
+
+    // 首次加载时执行
+    handleResize();
+
+    // 监听窗口变化
+    window.addEventListener("resize", handleResize);
+
+    // 组件卸载时移除监听
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+    // 依赖 hotRankings 确保数据更新后重新计算, 依赖isLoading否则会初始加载两次
+  }, [isLoading.current, showHotRankings.length]);
+
   return (
-    <div>
+    <div ref={scrollContainerRef}>
       {contextHolder}
       <Divider style={{ margin: "0" }} />
       <Tabs
@@ -147,7 +199,7 @@ export function ITHome({ initData }) {
         scrollableTarget="scrollableDiv">
         <Flex vertical={true}>
           {showHotRankings?.map((v, i) => (
-            <div key={tab + i}>
+            <div ref={i === 0 ? cardRef : null} key={tab + i}>
               <ITHomeCard
                 item={v}
                 style={{

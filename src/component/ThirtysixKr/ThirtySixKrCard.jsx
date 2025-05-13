@@ -64,69 +64,78 @@ export function ThirtySixKrCard({ item = {}, style = {}, tab = "webNews" }) {
           ...style,
         }}>
         {isImageEnabled && (
-          <a
-            href={item.url}
-            target={target}
-            style={{ margin: 0, textDecoration: "none", color: "inherit" }}>
-            <div
+          <div
+            style={{
+              position: "relative",
+              margin: 0,
+              background: "#f5f5f5",
+            }}>
+            {/* 主图片链接 */}
+            <a
+              href={item.url}
+              target={target}
               style={{
-                position: "relative",
-                margin: 0,
-                background: "#f5f5f5",
+                display: "block",
+                textDecoration: "none",
+                color: "inherit",
               }}>
-              <>
-                <ProxyImage
-                  originalUrl={item?.extra_content?.photo_url}
-                  style={{
-                    position: "relative",
-                    top: 0,
-                    left: 0,
-                    height: "108.9px",
-                    width: "185.9px",
-                    objectFit: "cover",
-                  }}
-                />
+              <ProxyImage
+                originalUrl={item?.extra_content?.photo_url}
+                style={{
+                  height: "108.9px",
+                  width: "185.9px",
+                  objectFit: "cover",
+                }}
+              />
+            </a>
 
-                {tab === TABS.webNews && item.extra_content.keywords && (
-                  <a
-                    href={item.extra_content?.keywords[0].url}
-                    target={target}
-                    style={{
-                      position: "absolute",
-                      top: 8,
-                      left: 8,
-                      border: "1px solid #fff",
-                      color: "#fff",
-                      backgroundColor: "#373737",
-                      textAlign: "center",
-                      padding: "0 8px",
-                      height: "20px",
-                      lineHeight: "20px",
-                      fontSize: "13px",
-                    }}>
-                    {item.extra_content?.keywords[0].name}
-                  </a>
-                )}
-                {tab !== TABS.webNews && [1, 2, 3].includes(item.order) && (
-                  <ProxyImage
-                    originalUrl={TOP_THREE[item.order] || null}
-                    style={{
-                      position: "absolute",
-                      top: "-.6rem",
-                      left: "-.6rem",
-                      width: "60px",
-                      height: "38px",
-                    }}
-                  />
-                )}
-              </>
-            </div>
-          </a>
+            {/* 关键词标签 - 改为独立链接 */}
+            {tab === TABS.webNews && item.extra_content.keywords && (
+              <a
+                href={item.extra_content?.keywords[0].url}
+                target={target}
+                style={{
+                  position: "absolute",
+                  top: 8,
+                  left: 8,
+                  border: "1px solid #fff",
+                  color: "#fff",
+                  backgroundColor: "#373737",
+                  textAlign: "center",
+                  padding: "0 8px",
+                  height: "20px",
+                  lineHeight: "20px",
+                  fontSize: "13px",
+                  zIndex: 1, // 确保在图片上方
+                }}>
+                {item.extra_content?.keywords[0].name}
+              </a>
+            )}
+
+            {/* 排名图标 */}
+            {tab !== TABS.webNews && [1, 2, 3].includes(item.order) && (
+              <ProxyImage
+                originalUrl={TOP_THREE[item.order] || null}
+                style={{
+                  position: "absolute",
+                  top: "-.6rem",
+                  left: "-.6rem",
+                  width: "60px",
+                  height: "38px",
+                  zIndex: 1,
+                }}
+              />
+            )}
+          </div>
         )}
-        <Flex flex={1} justify="space-between" vertical>
-          {/* 内容区域 */}
 
-          <a className={styles["content-link"]} target={target} href={item.url}>
+        <Flex flex={1} justify="space-between" vertical>
+          {/* 内容区域链接 */}
+          <a
+            className={styles["content-link"]}
+            target={target}
+            href={item.url}
+            style={{ textDecoration: "none", color: "inherit" }}>
             {/* 标题 */}
             <Title
               key={item.url}
@@ -147,6 +156,7 @@ export function ThirtySixKrCard({ item = {}, style = {}, tab = "webNews" }) {
               {item?.extra_content?.intro}
             </Paragraph>
           </a>
+
           {/* 底部元信息 */}
           <Flex justify="space-between" align="center" wrap="wrap" gap={8}>
             <Flex gap={8} wrap="wrap" style={{ margin: 0, fontSize: 12 }}>

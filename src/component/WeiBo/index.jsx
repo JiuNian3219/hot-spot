@@ -1,29 +1,84 @@
 import { Flex, Divider, Skeleton } from "antd";
-import { useState, useRef } from "react";
-import { PAGE_SIZE } from "./WeiBoData";
+import { useState, useRef, useEffect } from "react";
 import { WeiBoCard } from "./WeiBoCard";
 import InfiniteScroll from "react-infinite-scroll-component";
-import { SITES_URL, sortByOrder } from "../Common/commonData";
+import {
+  PAGE_SIZE,
+  SITES_URL,
+  sortByOrder,
+  processCurrentPage,
+} from "../Common/commonData";
 
 export function WeiBo({ initData }) {
   const hotRankings = useRef(sortByOrder(initData.initHotData?.items) || []);
-  const [showHotRankings, setShowHotRankings] = useState(
-    hotRankings.current?.slice(0, PAGE_SIZE)
-  );
+  const [showHotRankings, setShowHotRankings] = useState([]);
 
-  const loaderMoreData = () => {
-    setShowHotRankings(
-      showHotRankings.concat(
+  // 处理动态加载
+  const isLoading = useRef(false);
+  const scrollContainerRef = useRef(null);
+  const cardRef = useRef(null);
+
+  const loaderMoreData = (pageSize = PAGE_SIZE) => {
+    if (
+      isLoading.current ||
+      showHotRankings?.length > hotRankings?.current?.length
+    )
+      return;
+    isLoading.current = true;
+
+    const [currentPage, currentPageSize] = processCurrentPage(
+      pageSize,
+      hotRankings.current?.length,
+      hotRankings.current
+    );
+
+    // 获得剩余所有数据
+    if (currentPageSize === hotRankings.current?.length) {
+      setShowHotRankings(hotRankings.current);
+      return;
+    }
+
+    setShowHotRankings((prev) =>
+      prev.concat(
         hotRankings.current.slice(
-          showHotRankings.length,
-          showHotRankings.length + PAGE_SIZE
+          showHotRankings?.length,
+          showHotRankings?.length + currentPageSize
         )
       )
     );
+    isLoading.current = false;
   };
 
+  // 1. 监听窗口大小变化，并调整容器高度
+  useEffect(() => {
+    const handleResize = () => {
+      if (isLoading.current) return;
+
+      const windowHeight = window.innerHeight;
+      const cardHeight = cardRef?.current?.clientHeight || 50;
+      const containerHeight = cardHeight * showHotRankings?.length;
+      const cardNum =
+        Math.ceil((windowHeight - containerHeight) / cardHeight / 10) * 10;
+      if (cardNum >= 10 && containerHeight < windowHeight) {
+        loaderMoreData(cardNum);
+      }
+    };
+
+    // 首次加载时执行
+    handleResize();
+
+    // 监听窗口变化
+    window.addEventListener("resize", handleResize);
+
+    // 组件卸载时移除监听
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+    // 依赖 showHotRankings 确保数据更新后重新计算, 依赖isLoading否则会初始加载两次
+  }, [isLoading.current, showHotRankings.length]);
+
   return (
-    <div>
+    <div ref={scrollContainerRef}>
       <WeiBoCard
         item={
           Array.isArray(initData.hotRankingsTop) && initData.hotRankingsTop[0]
@@ -37,8 +92,8 @@ export function WeiBo({ initData }) {
 
       <InfiniteScroll
         dataLength={showHotRankings.length}
-        next={() => loaderMoreData()}
-        hasMore={showHotRankings.length < hotRankings.current.length}
+        next={loaderMoreData}
+        hasMore={showHotRankings.length < hotRankings.current?.length}
         loader={
           <Skeleton
             avatar
@@ -55,7 +110,7 @@ export function WeiBo({ initData }) {
         scrollableTarget="scrollableDiv">
         <Flex vertical={true}>
           {showHotRankings.map((v, i) => (
-            <div key={"热搜" + i}>
+            <div ref={i === 0 ? cardRef : null} key={"热搜" + i}>
               <WeiBoCard
                 item={v}
                 style={{

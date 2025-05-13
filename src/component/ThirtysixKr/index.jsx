@@ -7,10 +7,13 @@ import {
   loaderErrorMessage,
   getCardListByTab,
 } from "./ThirtySixKrData";
-import { SITES_URL } from "../Common/commonData";
 import InfiniteScroll from "react-infinite-scroll-component";
-import { sortByOrder } from "../Common/commonData";
-import { PAGE_SIZE } from "../Common/commonData";
+import {
+  PAGE_SIZE,
+  SITES_URL,
+  sortByOrder,
+  processCurrentPage,
+} from "../Common/commonData";
 
 // sticky视乎有问题，没有正确粘连在顶部
 export function ThirtySixKr({ initData }) {
@@ -19,21 +22,22 @@ export function ThirtySixKr({ initData }) {
   const onChange = (key) => {
     setTab(key);
   };
-  const page = useRef(1);
+
   const pageTotal = useRef(initData.initHotData?.total);
-  const [hotRankings, setHotRankings] = useState(
-    sortByOrder(initData.initHotData?.items || [])
-  );
+  const [hotRankings, setHotRankings] = useState([]);
+
+  const isLoading = useRef(false);
+  const scrollContainerRef = useRef(null);
 
   useEffect(() => {
     let isMounted = true;
+    isLoading.current = true;
     setHotRankings([]);
 
     const fetchData = async () => {
       try {
         let newData;
-        page.current = 1;
-        newData = await getHotDataByTab(page.current, tab);
+        newData = await getHotDataByTab(1, tab);
         pageTotal.current = newData.total;
         sortByOrder(newData?.items);
         // 阻止相同渲染
@@ -42,12 +46,14 @@ export function ThirtySixKr({ initData }) {
         )
           return;
         if (isMounted && newData) {
-          setHotRankings(newData?.items || []);
+          setHotRankings([]);
         }
       } catch (error) {
         if (isMounted) {
           messageApi.error(initErrorMessage[tab]);
         }
+      } finally {
+        isLoading.current = false;
       }
     };
     fetchData();
@@ -57,26 +63,71 @@ export function ThirtySixKr({ initData }) {
     };
   }, [tab, messageApi]);
 
-  const fetchMoreData = async () => {
+  const fetchMoreData = async (pageSize = PAGE_SIZE) => {
+    if (isLoading.current || hotRankings.length >= pageTotal.current) return;
+    isLoading.current = true;
+
+    const [currentPage, currentPageSize] = processCurrentPage(
+      pageSize,
+      pageTotal.current,
+      hotRankings
+    );
+
     try {
       let newData;
-      page.current += 1;
-      newData = await getHotDataByTab(page.current, tab);
-      sortByOrder(newData?.items || []);
-      // 阻止相同渲染
-      if (newData?.items === hotRankings.slice(-PAGE_SIZE, hotRankings.length))
-        return;
-      if (newData) {
-        setHotRankings((prev) => prev.concat(newData?.items));
+      newData = await getHotDataByTab(currentPage, tab, currentPageSize);
+      if (!newData?.items) return;
+      sortByOrder(newData?.items);
+      // 获得剩余所有数据
+      if (currentPageSize === newData?.total) {
+        newData.items = newData?.items?.slice(
+          hotRankings.length,
+          newData?.total
+        );
       }
-      pageTotal.current = newData.total;
+      if (
+        newData.items === hotRankings.slice(-newData?.items, hotRankings.length)
+      )
+        return;
+      pageTotal.current = newData?.total;
+      setHotRankings((prev) => prev.concat(newData?.items));
     } catch (error) {
       messageApi.error(loaderErrorMessage[tab]);
+    } finally {
+      isLoading.current = false;
     }
   };
 
+  // 1. 监听窗口大小变化，并调整容器高度
+  useEffect(() => {
+    const handleResize = () => {
+      if (isLoading.current) return;
+
+      const windowHeight = window.innerHeight;
+      const cardHeight = 100;
+      const containerHeight = cardHeight * hotRankings?.length;
+      const cardNum =
+        Math.ceil((windowHeight - containerHeight) / cardHeight / 10) * 10;
+      if (cardNum >= 10 && containerHeight < windowHeight) {
+        fetchMoreData(cardNum);
+      }
+    };
+
+    // 首次加载时执行
+    handleResize();
+
+    // 监听窗口变化
+    window.addEventListener("resize", handleResize);
+
+    // 组件卸载时移除监听
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+    // 依赖 hotRankings 确保数据更新后重新计算, 依赖isLoading否则会初始加载两次
+  }, [isLoading.current, hotRankings.length]);
+
   return (
-    <div>
+    <div ref={scrollContainerRef}>
       {contextHolder}
       <Divider style={{ margin: "0" }} />
       <Tabs
