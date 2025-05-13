@@ -6,7 +6,6 @@ export const PAGE_SITES = {
   technology: [
     SITES.ssPai,
     SITES.itZhiJia,
-    SITES.dcDi,
     SITES.xfz,
     SITES["36kr"],
   ],
